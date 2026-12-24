@@ -1,5 +1,0 @@
-User-agent: *
-Allow: /
-
-# صفحات اختصاصی و محتوای عمومی قابل خزش‌اند؛ صفحات خصوصی با meta robots کنترل می‌شوند.
-Sitemap: https://atrakrahdor.github.io/atrakrahdor/sitemap.xml
