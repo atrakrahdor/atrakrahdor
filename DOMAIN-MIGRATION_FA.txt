@@ -1,0 +1,14 @@
+انتقال دامنهٔ اترک به atrak-rahedor.ir
+
+وضعیت فعلی: دامنه طبق اعلام مالک در حال بررسی است. در این نسخه، canonical و sitemap همچنان روی نشانی فعال GitHub Pages باقی مانده‌اند تا دامنهٔ تأییدنشده باعث ارجاع موتورهای جست‌وجو به میزبان غیرقابل‌دسترسی نشود.
+
+پس از تأیید ثبت دامنه، تنظیم DNS و فعال‌شدن HTTPS:
+1) دامنه را با TXT record اختصاصی که GitHub در تنظیمات حساب نمایش می‌دهد، تأیید کنید.
+2) در مخزن atrakrahdor/atrakrahdor → Settings → Pages، Custom domain را روی atrak-rahedor.ir قرار دهید.
+3) رکوردهای A دامنهٔ ریشه را مطابق مستندات GitHub Pages تنظیم کنید: 185.199.108.153، 185.199.109.153، 185.199.110.153، 185.199.111.153.
+4) برای www رکورد CNAME به atrakrahdor.github.io قرار دهید (در صورت فعال‌کردن www).
+5) پس از بازشدن https://atrak-rahedor.ir/ با گواهی معتبر، در پوشه پروژه اجرا کنید:
+   python tools/set-seo-domain.py --activate atrak-rahedor.ir
+6) خروجی را منتشر کنید، سپس property دامنه و sitemap را در Google Search Console ثبت/به‌روزرسانی کنید.
+
+تا پیش از فعال‌شدن دامنه، CNAME ایجاد نکنید و canonical فعلی GitHub Pages را تغییر ندهید.

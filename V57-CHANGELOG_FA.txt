@@ -1,0 +1,16 @@
+ATRAK V57 — اصلاحات پایداری پیش از انتشار
+
+1) رفع مسیرهای ناموجود منابع و ایجاد نمایشگر مشترک پرسش/ویدئو.
+2) اصلاح ترتیب nav-fix برای wrap کردن توابع نهایی کتابخانه و پلتفرم.
+2a) نرمال‌سازی لینک‌های YouTube و Google Drive در نمایشگر ویدئو.
+3) جلوگیری از ثبت listenerهای UI قدیمی کتابخانه در حالت Pro؛ provider داده حفظ شد.
+4) اصلاح metadata پیش‌نمایش اجتماعی با promo-banner.webp محلی.
+5) جایگزینی سه background asset مفقود با SVGهای محلی.
+6) حذف transition سراسری همهٔ عناصر و حفظ transitionهای اختصاصی.
+7) اولویت بالا برای تصویر اصلی صفحهٔ خانه و حفظ lazy-load تصاویر پایین صفحه.
+8) بازنویسی Service Worker با precache سبک و cache-first navigation/assets.
+9) افزودن 404.html، robots.txt و .nojekyll.
+10) محتوای بانک سؤال و داده‌های فعلی Supabase حذف نشده‌اند.
+
+آزمون‌ها: بررسی نحوی JavaScript/CSS، مسیرهای محلی، JSON، SVG، hash assets و ZIP.
+آزمون تعاملی مرورگر و اتصال زنده Supabase در این محیط انجام نشده است.
