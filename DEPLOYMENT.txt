@@ -1,0 +1,20 @@
+ATRAK V60.2 — RELEASE DEPLOYMENT NOTES
+
+1) Extract the ZIP and upload the CONTENTS to the GitHub Pages publishing branch/root. Do not upload only the ZIP archive.
+2) Keep the repository path and existing page routing unchanged.
+3) The current canonical host remains https://atrakrahdor.github.io/atrakrahdor/ while atrak-rahedor.ir is awaiting registration, DNS and HTTPS activation.
+4) Do not add a CNAME file until the custom domain is approved and its DNS records resolve to GitHub Pages. After DNS is correct and HTTPS is available, follow CUSTOM-DOMAIN-STATUS_FA.md and run tools/set-seo-domain.py --activate atrak-rahedor.ir from the package root.
+5) The new Service Worker cache namespace is atrak-static-v60.2. Offline caching and Web Push both use the same sw.js worker; do not register a second worker for this app scope. On first visit after deployment, the browser should install the new cache and remove prior atrak-static-* caches.
+6) Verify after deployment: homepage, 404 handling, internal SEO pages, desktop/mobile layout, dark/light theme, library readers, video readers, student login, admin authentication, admin saves after refresh, LMS, question bank, news/comments/honors, Supabase sync, chat, and offline repeat navigation.
+7) The exam bank retains draft questions but exposes only records whose sourceReference is populated and whose verificationStatus is approved and publicationStatus is published. Do not approve a question without checking it against the actual textbook edition.
+8) This ZIP does not contain Edge Function source or Supabase RLS definitions. The Supabase project owner must verify them using SUPABASE-SECURITY-CHECKLIST_FA.md before public launch.
+
+Rollback: restore the previous complete release snapshot if a live integration test fails. Do not mix files from different release ZIPs.
+
+
+V60.2 navigation checks:
+- Upload the complete extracted package contents to the repository root; do not upload the ZIP itself as the website root.
+- Keep `js/modules/ui/nav-fix.js` as the final site script.
+- Keep `js/atrak-subject-library-pro.js` before `js/modules/ui/nav-fix.js`.
+- Keep `css/atrak-navigation-v60-2.css` referenced by `index.html`.
+- Test lesson entry, subject-library return, standalone resource-reader return, browser Back/Forward, and the Google Maps route dialog after deployment.
