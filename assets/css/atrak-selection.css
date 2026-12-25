@@ -1,0 +1,17 @@
+/* Atrak: exact selection color sampled from the user's reference image. */
+:root {
+  --atrak-selection-background: #FF5789;
+  --atrak-selection-foreground: #FFFFFF;
+}
+
+::selection, *::selection, html::selection, html *::selection, body::selection, body *::selection {
+  background-color: var(--atrak-selection-background) !important;
+  color: var(--atrak-selection-foreground) !important;
+  text-shadow: none !important;
+}
+
+::-moz-selection, *::-moz-selection, html::-moz-selection, html *::-moz-selection, body::-moz-selection, body *::-moz-selection {
+  background-color: var(--atrak-selection-background) !important;
+  color: var(--atrak-selection-foreground) !important;
+  text-shadow: none !important;
+}

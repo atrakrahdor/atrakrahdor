@@ -1,0 +1,21 @@
+/* Enlarge only the icon beside the home introduction heading. */
+html body #mainAppContent .atrak-home-intro .card-title > .topic-icon-svg {
+  display: inline-block !important;
+  width: 52px !important;
+  height: 52px !important;
+  min-width: 52px !important;
+  min-height: 52px !important;
+  flex: 0 0 52px !important;
+  margin: 0 !important;
+  vertical-align: middle;
+}
+
+@media (max-width: 700px) {
+  html body #mainAppContent .atrak-home-intro .card-title > .topic-icon-svg {
+    width: 48px !important;
+    height: 48px !important;
+    min-width: 48px !important;
+    min-height: 48px !important;
+    flex-basis: 48px !important;
+  }
+}

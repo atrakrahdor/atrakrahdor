@@ -1,0 +1,429 @@
+/* Atrak V54 · Responsive announcement media manager */
+#announcementsCarousel .carousel-slide > picture.atrak-announcement-picture,
+#announcementsCarousel .carousel-slide > .deck-card-face--front > picture.atrak-announcement-picture {
+  position: absolute !important;
+  inset: 0 !important;
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-width: 100% !important;
+  min-height: 100% !important;
+  overflow: hidden !important;
+  border-radius: inherit !important;
+  z-index: 5 !important;
+  pointer-events: none !important;
+}
+#announcementsCarousel .carousel-slide picture.atrak-announcement-picture > img {
+  position: absolute !important;
+  inset: 0 !important;
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-width: 100% !important;
+  min-height: 100% !important;
+  max-width: none !important;
+  object-fit: cover !important;
+  object-position: center !important;
+  z-index: 5 !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: none !important;
+  filter: none !important;
+  border: 0 !important;
+  border-radius: inherit !important;
+  clip-path: inset(0 round 20px) !important;
+  -webkit-clip-path: inset(0 round 20px) !important;
+}
+#announcementsCarousel .carousel-slide picture.atrak-announcement-picture > video {
+  position: absolute !important;
+  inset: 0 !important;
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-width: 100% !important;
+  min-height: 100% !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  object-fit: cover !important;
+  object-position: center !important;
+  z-index: 5 !important;
+  border: 0 !important;
+  border-radius: inherit !important;
+  clip-path: inset(0 round 20px) !important;
+  -webkit-clip-path: inset(0 round 20px) !important;
+}
+
+/* Keep the admin upload layer above both legacy image runtimes and <picture>. */
+html body main#mainAppContent #announcementsCarousel .img-upload-overlay {
+  z-index: 20 !important;
+  pointer-events: auto !important;
+}
+
+.atrak-responsive-announcement-toolbar-button {
+  white-space: nowrap !important;
+  border: 1px solid rgba(255,255,255,.25) !important;
+  background: linear-gradient(135deg,#a83483,#da398e) !important;
+  box-shadow: 0 3px 12px rgba(173,50,128,.16) !important;
+}
+.atrak-responsive-announcement-toolbar-button:hover {
+  filter: brightness(1.06);
+  box-shadow: 0 5px 16px rgba(173,50,128,.24) !important;
+}
+
+.atrak-responsive-announcement-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 22px;
+  background: rgba(24,8,26,.66);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity .22s ease, visibility .22s ease;
+}
+.atrak-responsive-announcement-overlay.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+.atrak-responsive-announcement-modal {
+  width: min(940px,100%);
+  max-height: min(92vh,900px);
+  overflow: auto;
+  padding: clamp(18px,3vw,30px);
+  color: #321437;
+  background: linear-gradient(145deg,#fff 0%,#fff8fc 56%,#f8f2ff 100%);
+  border: 1px solid rgba(255,255,255,.78);
+  border-radius: 24px;
+  box-shadow: 0 28px 90px rgba(14,3,18,.36),inset 0 1px 0 rgba(255,255,255,.9);
+  direction: rtl;
+}
+.atrak-responsive-announcement-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 22px;
+}
+.atrak-responsive-announcement-heading { min-width: 0; }
+.atrak-responsive-announcement-kicker {
+  display: inline-flex;
+  align-items: center;
+  margin-bottom: 8px;
+  padding: 4px 10px;
+  color: #a53d83;
+  background: rgba(211,77,157,.09);
+  border: 1px solid rgba(211,77,157,.13);
+  border-radius: 999px;
+  font: 800 10px/1.6 Arial,sans-serif;
+  letter-spacing: .12em;
+  direction: ltr;
+}
+.atrak-responsive-announcement-heading h2 {
+  margin: 0 0 7px;
+  color: #48194e;
+  font-size: clamp(18px,2.4vw,25px);
+  font-weight: 900;
+  line-height: 1.5;
+}
+.atrak-responsive-announcement-heading p {
+  max-width: 720px;
+  color: #765d7b;
+  font-size: 12px;
+  line-height: 1.9;
+}
+.atrak-responsive-announcement-close {
+  flex: 0 0 38px;
+  width: 38px;
+  height: 38px;
+  border: 1px solid rgba(120,74,128,.14);
+  border-radius: 12px;
+  color: #6a376f;
+  background: rgba(255,255,255,.8);
+  font-size: 25px;
+  line-height: 1;
+  cursor: pointer;
+}
+.atrak-responsive-announcement-toolbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 17px;
+  padding: 12px 14px;
+  border: 1px solid rgba(126,79,137,.12);
+  border-radius: 15px;
+  background: rgba(255,255,255,.7);
+}
+.atrak-responsive-announcement-toolbar label {
+  color: #59335f;
+  font-size: 12px;
+  font-weight: 800;
+}
+.atrak-responsive-announcement-toolbar select {
+  min-width: 150px;
+  height: 38px;
+  padding: 0 12px;
+  color: #48244e;
+  background: #fff;
+  border: 1px solid rgba(144,83,151,.22);
+  border-radius: 10px;
+  outline: none;
+}
+.atrak-responsive-announcement-toolbar select:focus-visible,
+.atrak-responsive-announcement-modal button:focus-visible {
+  outline: 3px solid rgba(217,70,153,.3);
+  outline-offset: 2px;
+}
+.atrak-responsive-announcement-sync {
+  margin-right: auto;
+  color: #79667d;
+  font-size: 11px;
+  font-weight: 700;
+}
+.atrak-responsive-announcement-sync[data-state="success"] { color: #16704c; }
+.atrak-responsive-announcement-sync[data-state="error"] { color: #b42345; }
+.atrak-responsive-announcement-sync[data-state="pending"] { color: #a65d1c; }
+.atrak-responsive-announcement-grid {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 16px;
+}
+.atrak-responsive-announcement-panel {
+  min-width: 0;
+  padding: 15px;
+  border: 1px solid rgba(137,91,144,.15);
+  border-radius: 19px;
+  background: rgba(255,255,255,.76);
+  box-shadow: 0 8px 24px rgba(84,39,88,.055);
+}
+.atrak-responsive-announcement-panel.is-mobile { border-top: 3px solid #d34d9d; }
+.atrak-responsive-announcement-panel.is-desktop { border-top: 3px solid #7d62c7; }
+.atrak-responsive-announcement-panel-head {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin-bottom: 13px;
+}
+.atrak-responsive-announcement-device-icon {
+  display: grid;
+  flex: 0 0 38px;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  color: #a13e85;
+  background: #faeaf4;
+  border: 1px solid #f1d5e7;
+  border-radius: 12px;
+  font-size: 23px;
+  line-height: 1;
+}
+.is-desktop .atrak-responsive-announcement-device-icon {
+  color: #6650aa;
+  background: #f0edfc;
+  border-color: #dfd9f7;
+}
+.atrak-responsive-announcement-panel-head h3 {
+  margin: 0 0 2px;
+  color: #48244e;
+  font-size: 14px;
+  font-weight: 900;
+}
+.atrak-responsive-announcement-panel-head p,
+.atrak-responsive-announcement-panel small {
+  color: #806f84;
+  font-size: 10px;
+  line-height: 1.8;
+}
+.atrak-responsive-announcement-preview {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  margin-bottom: 12px;
+  background: #f2eaf2;
+  border: 1px solid rgba(100,58,108,.12);
+  border-radius: 13px;
+}
+.atrak-responsive-announcement-preview.is-mobile {
+  width: min(100%,210px);
+  aspect-ratio: 4/5;
+  margin-inline: auto;
+}
+.atrak-responsive-announcement-preview.is-desktop {
+  width: 100%;
+  aspect-ratio: 16/9;
+}
+.atrak-responsive-announcement-preview img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.atrak-responsive-announcement-preview > span {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  padding: 3px 8px;
+  color: white;
+  background: rgba(37,13,39,.7);
+  border-radius: 7px;
+  font-size: 9px;
+  font-weight: 800;
+  pointer-events: none;
+}
+.atrak-responsive-announcement-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.atrak-responsive-announcement-modal button {
+  min-height: 36px;
+  padding: 7px 12px;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: filter .16s ease, transform .16s ease, box-shadow .16s ease;
+}
+.atrak-responsive-announcement-modal button:hover:not(:disabled) { filter: brightness(1.04); transform: translateY(-1px); }
+.atrak-responsive-announcement-modal button:disabled { opacity: .58; cursor: wait; }
+.atrak-responsive-announcement-pick {
+  color: #fff;
+  background: linear-gradient(135deg,#b73d8a,#df579f);
+  border: 1px solid rgba(174,49,126,.25);
+  box-shadow: 0 4px 12px rgba(186,61,137,.16);
+}
+.is-desktop .atrak-responsive-announcement-pick {
+  background: linear-gradient(135deg,#6951ae,#8b70d2);
+  border-color: rgba(100,77,173,.25);
+  box-shadow: 0 4px 12px rgba(94,71,160,.15);
+}
+.atrak-responsive-announcement-clear {
+  color: #725d76;
+  background: #f7f3f8;
+  border: 1px solid rgba(130,92,137,.15);
+}
+.atrak-responsive-announcement-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin-top: 17px;
+  padding: 11px 13px;
+  color: #705c75;
+  background: rgba(239,231,247,.66);
+  border: 1px solid rgba(152,113,166,.14);
+  border-radius: 12px;
+  font-size: 11px;
+  line-height: 1.9;
+}
+.atrak-responsive-announcement-note > span:first-child {
+  color: #a23d87;
+  font-size: 15px;
+  font-weight: 900;
+}
+.atrak-responsive-announcement-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 9px;
+  margin-top: 17px;
+  padding-top: 15px;
+  border-top: 1px solid rgba(120,76,128,.12);
+}
+.atrak-responsive-announcement-cancel {
+  color: #715e75;
+  background: #f5f0f6;
+  border: 1px solid rgba(120,76,128,.16);
+}
+.atrak-responsive-announcement-save {
+  min-width: 190px;
+  color: #fff;
+  background: linear-gradient(135deg,#a72e83 0%,#d94491 55%,#a75ac2 100%);
+  border: 1px solid rgba(172,46,129,.28);
+  box-shadow: 0 7px 18px rgba(168,55,131,.2);
+}
+body.atrak-responsive-announcement-open { overflow: hidden; }
+
+[data-theme="dark"] .atrak-responsive-announcement-modal,
+body.dark-mode .atrak-responsive-announcement-modal,
+html.dark-mode .atrak-responsive-announcement-modal {
+  color: #f7eefa;
+  background: linear-gradient(145deg,#261a30 0%,#241a31 55%,#211b37 100%);
+  border-color: rgba(233,203,241,.13);
+}
+[data-theme="dark"] .atrak-responsive-announcement-heading h2,
+body.dark-mode .atrak-responsive-announcement-heading h2,
+html.dark-mode .atrak-responsive-announcement-heading h2,
+[data-theme="dark"] .atrak-responsive-announcement-panel-head h3,
+body.dark-mode .atrak-responsive-announcement-panel-head h3,
+html.dark-mode .atrak-responsive-announcement-panel-head h3 { color: #faeaf8; }
+[data-theme="dark"] .atrak-responsive-announcement-heading p,
+body.dark-mode .atrak-responsive-announcement-heading p,
+html.dark-mode .atrak-responsive-announcement-heading p,
+[data-theme="dark"] .atrak-responsive-announcement-panel-head p,
+body.dark-mode .atrak-responsive-announcement-panel-head p,
+html.dark-mode .atrak-responsive-announcement-panel-head p,
+[data-theme="dark"] .atrak-responsive-announcement-panel small,
+body.dark-mode .atrak-responsive-announcement-panel small,
+html.dark-mode .atrak-responsive-announcement-panel small { color: #c9b8d0; }
+[data-theme="dark"] .atrak-responsive-announcement-toolbar,
+body.dark-mode .atrak-responsive-announcement-toolbar,
+html.dark-mode .atrak-responsive-announcement-toolbar,
+[data-theme="dark"] .atrak-responsive-announcement-panel,
+body.dark-mode .atrak-responsive-announcement-panel,
+html.dark-mode .atrak-responsive-announcement-panel { background: rgba(255,255,255,.045); border-color: rgba(235,211,242,.12); }
+[data-theme="dark"] .atrak-responsive-announcement-toolbar label,
+body.dark-mode .atrak-responsive-announcement-toolbar label,
+html.dark-mode .atrak-responsive-announcement-toolbar label { color: #ead9f0; }
+[data-theme="dark"] .atrak-responsive-announcement-toolbar select,
+body.dark-mode .atrak-responsive-announcement-toolbar select,
+html.dark-mode .atrak-responsive-announcement-toolbar select { color: #f6eafa; background: #30243b; border-color: rgba(229,199,238,.18); }
+[data-theme="dark"] .atrak-responsive-announcement-sync,
+body.dark-mode .atrak-responsive-announcement-sync,
+html.dark-mode .atrak-responsive-announcement-sync { color: #d3bfd8; }
+[data-theme="dark"] .atrak-responsive-announcement-note,
+body.dark-mode .atrak-responsive-announcement-note,
+html.dark-mode .atrak-responsive-announcement-note { color: #d6c5dc; background: rgba(255,255,255,.045); border-color: rgba(233,210,241,.12); }
+[data-theme="dark"] .atrak-responsive-announcement-close,
+body.dark-mode .atrak-responsive-announcement-close,
+html.dark-mode .atrak-responsive-announcement-close,
+[data-theme="dark"] .atrak-responsive-announcement-clear,
+body.dark-mode .atrak-responsive-announcement-clear,
+html.dark-mode .atrak-responsive-announcement-clear,
+[data-theme="dark"] .atrak-responsive-announcement-cancel,
+body.dark-mode .atrak-responsive-announcement-cancel,
+html.dark-mode .atrak-responsive-announcement-cancel { color: #f1dbf2; background: rgba(255,255,255,.07); border-color: rgba(233,210,241,.14); }
+[data-theme="dark"] .atrak-responsive-announcement-footer,
+body.dark-mode .atrak-responsive-announcement-footer,
+html.dark-mode .atrak-responsive-announcement-footer { border-top-color: rgba(233,210,241,.12); }
+
+@media (max-width: 680px) {
+  .atrak-responsive-announcement-overlay { align-items: flex-end; padding: 8px; }
+  .atrak-responsive-announcement-modal { width: 100%; max-height: 94dvh; padding: 16px 13px calc(13px + env(safe-area-inset-bottom)); border-radius: 21px 21px 15px 15px; }
+  .atrak-responsive-announcement-head { gap: 10px; margin-bottom: 15px; }
+  .atrak-responsive-announcement-heading h2 { font-size: 17px; }
+  .atrak-responsive-announcement-heading p { font-size: 10px; }
+  .atrak-responsive-announcement-toolbar { align-items: stretch; }
+  .atrak-responsive-announcement-toolbar label { width: 100%; }
+  .atrak-responsive-announcement-toolbar select { flex: 1; }
+  .atrak-responsive-announcement-sync { width: 100%; margin-right: 0; }
+  .atrak-responsive-announcement-grid { grid-template-columns: 1fr; gap: 12px; }
+  .atrak-responsive-announcement-panel { padding: 12px; }
+  .atrak-responsive-announcement-preview.is-mobile { width: min(68%,210px); }
+  .atrak-responsive-announcement-actions button { flex: 1 1 auto; }
+  .atrak-responsive-announcement-footer { position: sticky; bottom: -1px; background: inherit; }
+  .atrak-responsive-announcement-save { flex: 1; min-width: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .atrak-responsive-announcement-overlay,
+  .atrak-responsive-announcement-modal button { transition: none !important; }
+}
