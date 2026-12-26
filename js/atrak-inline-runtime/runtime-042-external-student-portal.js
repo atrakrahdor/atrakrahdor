@@ -782,10 +782,36 @@
   function openSitePage(route, title) {
     var page = embeddedSitePages.find(function (item) { return item.route === String(route || ''); });
     if (!page) return false;
-    if (state.currentView !== 'site-page') state.sitePageReturnView = state.currentView || 'overview';
-    state.currentSitePage = { route: page.route, title: title || page.title };
-    setMobileNavOpen(false);
-    renderDashboard('site-page');
+    var target = new URL(window.location.pathname, window.location.origin);
+    target.searchParams.set('page', page.route);
+    target.searchParams.delete('student-frame');
+    target.searchParams.delete('student-dashboard');
+    target.searchParams.delete('student-view');
+    target.searchParams.delete('student-feature');
+    window.open(target.toString(), '_blank', 'noopener,noreferrer');
+    return true;
+  }
+
+  function openDashboardViewTab(view) {
+    var allowed = dashboardNavKeys.concat(['subscription']);
+    if (allowed.indexOf(String(view || '')) < 0) return false;
+    var target = new URL(window.location.pathname, window.location.origin);
+    target.searchParams.set('student-dashboard', '1');
+    target.searchParams.set('student-view', String(view));
+    target.searchParams.delete('student-feature');
+    window.open(target.toString(), '_blank', 'noopener,noreferrer');
+    return true;
+  }
+
+  function openDashboardFeatureTab(feature) {
+    var allowed = ['ai','calendar','age','calculator','math-center','lab','route','support','consultation','notifications'];
+    if (allowed.indexOf(String(feature || '')) < 0) return false;
+    var target = new URL(window.location.pathname, window.location.origin);
+    target.searchParams.set('student-feature', String(feature));
+    target.searchParams.delete('student-dashboard');
+    target.searchParams.delete('student-view');
+    target.searchParams.delete('page');
+    window.open(target.toString(), '_blank', 'noopener,noreferrer');
     return true;
   }
   function dashboardDate() {
@@ -851,6 +877,10 @@
       'view-courses':'<path d="m2.5 8.5 9.5-5 9.5 5-9.5 5zM6 11v5.5c3.5 2.5 8.5 2.5 12 0V11M21.5 9v6"/>',
       'virtual-edu':'<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4M10 8.5l5 2.5-5 2.5z"/>',
       maghta:'<path d="m12 3 9 5-9 5-9-5zM3 12l9 5 9-5M3 16l9 5 9-5"/>',
+      'maghta-m1':'<path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v17H6.5A2.5 2.5 0 0 0 4 21zM8 7h8M8 11h7M8 15h5"/>',
+      'maghta-m2':'<path d="m12 2.8 9 4.8-9 4.8-9-4.8zM5 11v5.5c4 3 10 3 14 0V11M21 8v7"/>',
+      'maghta-kardanesh':'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h4v4H7zM14 8h3M14 12h3M7 16h10"/>',
+      'online-school':'<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4M10 8.5l5 2.5-5 2.5z"/>',
       services:'<path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4"/><circle cx="12" cy="12" r="4"/>',
       store:'<path d="M4 8h16l-1 12H5zM8 8V6a4 4 0 0 1 8 0v2"/>',
       faq:'<circle cx="12" cy="12" r="9"/><path d="M9.7 9a2.4 2.4 0 1 1 4.1 1.7c-1.1 1.1-1.8 1.3-1.8 3M12 17.5v.1"/>',
@@ -870,12 +900,11 @@
   }
 
   function dashboardTool(action, icon, title, caption, cls) {
-    var educationalActions = ['view-courses','view-resources','tool-ai','tool-calendar','tool-calculator','tool-math-center','tool-lab'];
-    var glyph = educationalActions.indexOf(action) >= 0 ? dashboardIcon(action) : icon;
+    var glyph = dashboardIcon(action);
     return '<button type="button" class="atrak-ext-tool-card ' + (cls || '') + '" data-ext-action="' + action + '"><span class="atrak-ext-tool-glyph">' + glyph + '</span><b>' + title + '</b><small>' + caption + '</small></button>';
   }
   function dashboardPageTool(route, icon, title, caption, cls) {
-    return '<button type="button" class="atrak-ext-tool-card atrak-ext-page-tool ' + (cls || '') + '" data-ext-site-route="' + route + '"><span class="atrak-ext-tool-glyph">' + icon + '</span><b>' + title + '</b><small>' + caption + '</small></button>';
+    return '<button type="button" class="atrak-ext-tool-card atrak-ext-page-tool ' + (cls || '') + '" data-ext-site-route="' + route + '"><span class="atrak-ext-tool-glyph">' + dashboardIcon(route) + '</span><b>' + title + '</b><small>' + caption + '</small></button>';
   }
   function dashboardNewsImage(value) {
     var url = String(value || '').trim();
@@ -964,8 +993,8 @@
       dashboardTool('tool-route','⌖','مسیریابی تا اترک','موقعیت و مسیر مدرسه','')+
       dashboardTool('tool-consultation','☏','مشاورهٔ آموزشی','گفت‌وگوی راهنمایی','')+
       '</div></section>' +
-      '<section class="atrak-ext-dashboard-site-pages"><div class="atrak-ext-section-heading"><div><span class="atrak-ext-eyebrow">EXPLORE ATRAK</span><h2>همهٔ بخش‌های اترک، در همین محیط</h2></div><small>بدون خروج از داشبورد</small></div><div class="atrak-ext-dashboard-site-pages-grid">' +
-      embeddedSitePages.slice(0,8).map(function(item){return '<button type="button" data-ext-site-route="'+item.route+'"><span>'+item.icon+'</span><b>'+escapeHtml(item.title)+'</b><i>بازکردن ←</i></button>';}).join('') +
+      '<section class="atrak-ext-dashboard-site-pages"><div class="atrak-ext-section-heading"><div><span class="atrak-ext-eyebrow">EXPLORE ATRAK</span><h2>همهٔ بخش‌های اترک</h2></div><small>هر بخش در صفحهٔ اختصاصی خودش باز می‌شود</small></div><div class="atrak-ext-dashboard-site-pages-grid">' +
+      embeddedSitePages.map(function(item){return '<button type="button" data-ext-site-route="'+item.route+'" data-ext-site-title="'+escapeHtml(item.title)+'" title="'+escapeHtml(item.title)+'"><span>'+dashboardIcon(item.route)+'</span><b>'+escapeHtml(item.title)+'</b><i>بازکردن در صفحهٔ جدید ↗</i></button>';}).join('') +
       '</div></section></div>';
   }
 
@@ -1009,7 +1038,7 @@
       return '<div class="atrak-ext-site-embed-head"><div><span class="atrak-ext-eyebrow">ATRAK · INTEGRATED PAGES</span><h1>' + escapeHtml(currentPage.title) + '</h1><p>صفحهٔ اصلی سایت، در همین محیط دانش‌آموزی</p></div><div><button type="button" data-ext-action="site-page-reload">بارگذاری دوباره ↻</button><button type="button" data-ext-action="site-page-back">بازگشت به داشبورد</button></div></div>' +
         '<div class="atrak-ext-site-embed-frame-wrap"><div class="atrak-ext-site-embed-loading" data-ext-site-loading><span></span><b>در حال بارگذاری صفحهٔ اترک…</b><small>محتوای کامل صفحه داخل همین داشبورد باز می‌شود.</small></div><iframe id="atrakExtSiteFrame" title="' + escapeHtml(currentPage.title) + '" loading="eager" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>';
     }
-    if (view === 'support') return '<div class="atrak-ext-view-heading"><span class="atrak-ext-eyebrow">STUDENT SUPPORT</span><h1>پشتیبانی و مشاوره</h1><p>برای راهنمایی آموزشی و پشتیبانی سامانه، مسیر مناسب را انتخاب کن.</p></div><div class="atrak-ext-support-options"><article><span>☏</span><b>پشتیبانی آنلاین</b><p>پرسش دربارهٔ امکانات سایت و مشکلات سامانه</p><button type="button" data-ext-action="tool-support">شروع گفت‌وگو ←</button></article><article><span>✦</span><b>مشاورهٔ آموزشی</b><p>ارتباط با بخش مشاورهٔ آموزشی اترک</p><button type="button" data-ext-action="tool-consultation">شروع مشاوره ←</button></article><article><span>⌁</span><b>مرکز ارتباط با اترک</b><p>پیگیری درخواست و راهنمایی دربارهٔ خدمات مدرسه</p><button type="button" data-ext-action="open-support">ورود به مرکز ارتباط ←</button></article></div>';
+    if (view === 'support') return '<div class="atrak-ext-view-heading"><span class="atrak-ext-eyebrow">STUDENT SUPPORT</span><h1>پشتیبانی و مشاوره</h1><p>برای راهنمایی آموزشی و پشتیبانی سامانه، مسیر مناسب را انتخاب کن.</p></div><div class="atrak-ext-support-options"><article><span class="atrak-ext-support-option-icon">' + dashboardIcon('tool-support') + '</span><b>پشتیبانی آنلاین</b><p>پرسش دربارهٔ امکانات سایت و مشکلات سامانه</p><button type="button" data-ext-action="tool-support">شروع گفت‌وگو ←</button></article><article><span class="atrak-ext-support-option-icon">' + dashboardIcon('tool-consultation') + '</span><b>مشاورهٔ آموزشی</b><p>ارتباط با بخش مشاورهٔ آموزشی اترک</p><button type="button" data-ext-action="tool-consultation">شروع مشاوره ←</button></article><article><span class="atrak-ext-support-option-icon">' + dashboardIcon('support-center') + '</span><b>مرکز ارتباط با اترک</b><p>پیگیری درخواست و راهنمایی دربارهٔ خدمات مدرسه</p><button type="button" data-ext-action="open-support">ورود به مرکز ارتباط ←</button></article></div>';
     if (view === 'subscription') {
       var statusClass=active?'is-active':'is-pending';
       return '<div class="atrak-ext-view-heading"><span class="atrak-ext-eyebrow">MEMBERSHIP</span><h1>اشتراک و خدمات</h1><p>وضعیت فعلی این پیش‌نمایش و شرایط دسترسی</p></div><article class="atrak-ext-plan-card"><div class="atrak-ext-plan-top"><span class="atrak-ext-plan-tag">ATRAK · STUDENT ACCESS</span><span class="atrak-ext-plan-icon">∞</span></div><h2>پروفایل دانش‌آموز آزاد</h2><p>انتخاب پایه و رشته برای نمایش محتوای متناسب انجام شده است؛ این صفحه به معنای خرید یا فعال‌شدن اشتراک نیست.</p><div class="atrak-ext-plan-facts"><span><small>پایه</small><b>'+escapeHtml(profile.grade||'—')+'</b></span><span><small>رشته / شاخه</small><b>'+fieldText+'</b></span><span><small>وضعیت</small><b>پیش‌نمایش محلی</b></span></div><div class="atrak-ext-payment-placeholder"><div><b>درگاه پرداخت هنوز متصل نشده است</b><small>پرداخت و فعال‌سازی اشتراک تا زمان اتصال و تأیید امن سمت سرور غیرفعال است.</small></div><button type="button" disabled aria-disabled="true">پرداخت غیرفعال</button></div><button type="button" class="atrak-ext-secondary-action" data-ext-action="open-store">مشاهدهٔ خدمات و اشتراک‌های اترک ←</button><div class="atrak-ext-discount"><label for="atrakExtDiscountCode">کد تخفیف اعلام‌شده</label><div><input id="atrakExtDiscountCode" type="text" readonly value="atrak.lms.schol.31173159"><button type="button" data-ext-action="copy-discount">کپی کد</button></div><small>تخفیف تا زمان اعلام شرایط و فعال‌سازی درگاه، اعمال نمی‌شود.</small></div></article><div class="atrak-ext-message '+statusClass+'" data-ext-message hidden></div>';
@@ -1227,14 +1256,13 @@
     var unreadBadge = document.querySelector('.atrak-notification-badge');
     var unreadCount = unreadBadge && !unreadBadge.hidden ? dashboardText(unreadBadge.textContent || '', 4) : '';
     var activeNav = state.currentView === 'library' ? 'courses' : state.currentView;
-    var glyphs = { overview:'⌂', courses:'▤', resources:'▧', progress:'▥', announcements:'◉', support:'☏', profile:'⚙' };
     var nav = dashboardNavKeys.map(function (key) {
       return '<button type="button" class="' + (activeNav === key ? 'is-active' : '') + '" data-ext-view="' + key + '">' +
-        '<span class="nav-glyph" aria-hidden="true">' + glyphs[key] + '</span><span>' + viewLabels[key] + '</span><i aria-hidden="true">‹</i></button>';
+        '<span class="nav-glyph" aria-hidden="true">' + dashboardIcon(key) + '</span><span>' + viewLabels[key] + '</span><i aria-hidden="true">↗</i></button>';
     }).join('');
     var siteNav = embeddedSitePages.map(function (item) {
       var activePage = state.currentView === 'site-page' && state.currentSitePage && state.currentSitePage.route === item.route;
-      return '<button type="button" class="' + (activePage ? 'is-active' : '') + '" data-ext-site-route="' + item.route + '" data-ext-site-title="' + escapeHtml(item.title) + '"><span class="atrak-ext-site-nav-icon">' + item.icon + '</span><span>' + escapeHtml(item.title) + '</span><i>‹</i></button>';
+      return '<button type="button" class="' + (activePage ? 'is-active' : '') + '" data-ext-site-route="' + item.route + '" data-ext-site-title="' + escapeHtml(item.title) + '"><span class="atrak-ext-site-nav-icon">' + dashboardIcon(item.route) + '</span><span>' + escapeHtml(item.title) + '</span><i>↗</i></button>';
     }).join('');
     var topbarTitle = state.currentView === 'site-page' && state.currentSitePage ? state.currentSitePage.title : (viewLabels[state.currentView] || 'داشبورد');
     main.innerHTML =
@@ -1248,7 +1276,7 @@
           '<div class="atrak-ext-side-caption atrak-ext-side-pages-caption">صفحات و خدمات سایت</div>' +
           '<nav class="atrak-ext-side-pages" aria-label="صفحات داخلی اترک">' + siteNav + '</nav>' +
           '<div class="atrak-ext-side-bottom">' +
-            '<button type="button" class="atrak-ext-side-service" data-ext-action="subscription"><span>✦</span><span><b>خدمات و اشتراک اترک</b><small>اطلاعات دسترسی و خدمات آموزشی</small></span><i>‹</i></button>' +
+            '<button type="button" class="atrak-ext-side-service" data-ext-action="subscription"><span class="atrak-ext-side-service-icon">' + dashboardIcon('services') + '</span><span><b>خدمات و اشتراک اترک</b><small>اطلاعات دسترسی و خدمات آموزشی</small></span><i>‹</i></button>' +
             '<button type="button" class="atrak-ext-side-support" data-ext-action="tool-support">پشتیبانی آنلاین <b>↗</b></button>' +
             '<div class="atrak-ext-side-version">ATRAK · STUDENT SPACE</div>' +
           '</div>' +
@@ -1258,7 +1286,7 @@
             '<button type="button" class="atrak-ext-topbar-account" data-ext-action="view-profile" aria-label="پروفایل دانش‌آموز"><span>' + escapeHtml((profile.full_name || 'د').slice(0,1)) + '</span></button>' +
             '<button type="button" class="atrak-ext-topbar-notifications" data-ext-action="tool-notifications" aria-label="اعلان‌های اترک"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>' + (unreadCount && unreadCount !== '0' ? '<b>' + escapeHtml(unreadCount) + '</b>' : '') + '</button>' +
             '<button type="button" class="atrak-ext-topbar-theme" data-ext-action="theme-toggle" aria-label="تغییر پوسته" title="تغییر پوسته"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path></svg></button>' +
-            '<button type="button" class="atrak-ext-topbar-date" data-ext-action="tool-calendar"><span>' + escapeHtml(dashboardDate()) + '</span><i>▦</i></button>' +
+            '<button type="button" class="atrak-ext-topbar-date" data-ext-action="tool-calendar"><span>' + escapeHtml(dashboardDate()) + '</span><i>' + dashboardIcon('tool-calendar') + '</i></button>' +
             '<span class="atrak-ext-topbar-spacer"></span><span class="atrak-ext-topbar-current">' + escapeHtml(topbarTitle) + '</span>' +
             '<button type="button" class="atrak-ext-topbar-close" data-ext-close aria-label="بازگشت به سایت">×</button>' +
             '<button type="button" class="atrak-ext-third-menu-toggle" data-ext-action="toggle-nav" aria-controls="atrakExtSidebar" aria-expanded="false" aria-label="بازکردن منوی داشبورد"><span><i></i><i></i><i></i></span></button>' +
@@ -1476,13 +1504,15 @@
       if (action === 'site-page-back') { state.currentSitePage = null; renderDashboard(state.sitePageReturnView || 'overview'); return; }
       if (action === 'site-page-reload') { mountEmbeddedSitePage(true); return; }
       if (action === 'theme-toggle') { applyDashboardTheme(getDashboardTheme() === 'dark' ? 'white' : 'dark'); return; }
+      if (action === 'subscription') { openDashboardViewTab('subscription'); return; }
+      if (action === 'tool-honors') { openSitePage('honors'); return; }
       if (action === 'refresh-news') { state.newsFetchAttempted = false; loadDashboardNews(true); return; }
       var featureActions = {
         'tool-ai':'ai','tool-calendar':'calendar','tool-age':'age','tool-calculator':'calculator',
         'tool-math-center':'math-center','tool-lab':'lab','tool-route':'route','tool-honors':'honors',
         'tool-support':'support','tool-consultation':'consultation','tool-notifications':'notifications'
       };
-      if (featureActions[action]) { launchDashboardFeature(featureActions[action]); return; }
+      if (featureActions[action]) { openDashboardFeatureTab(featureActions[action]); return; }
       if (action === 'open-news-archive') { openSitePage('news-archive'); return; }
       if (action === 'toggle-nav') {
         var dashboardState = document.querySelector('#atrakExtMain .atrak-ext-dashboard');
@@ -1514,8 +1544,7 @@
         renderAuth('login', 'برای ارسال مجدد پیام تأیید، دوباره با همان ایمیل ثبت‌نام را انجام دهید. اگر حساب ساخته شده باشد، پیام وضعیت حساب توسط سامانه نمایش داده می‌شود.', 'info');
         return;
       }
-      if (action === 'subscription') { renderDashboard('subscription'); return; }
-      if (action.indexOf('view-') === 0) { setMobileNavOpen(false); renderDashboard(action.slice(5)); return; }
+      if (action.indexOf('view-') === 0) { setMobileNavOpen(false); openDashboardViewTab(action.slice(5)); return; }
       if (action === 'copy-discount') {
         var code = 'atrak.lms.schol.31173159';
         try {
@@ -1535,7 +1564,7 @@
       return;
     }
     var viewButton = event.target.closest('[data-ext-view]');
-    if (viewButton) { setMobileNavOpen(false); renderDashboard(viewButton.dataset.extView); return; }
+    if (viewButton) { setMobileNavOpen(false); openDashboardViewTab(viewButton.dataset.extView); return; }
   }
 
   async function handleSubmit(event) {
@@ -1618,6 +1647,18 @@
 
   function boot() {
     installHomePreviewEntry();
+
+    var params = new URLSearchParams(window.location.search);
+    if (params.get('student-dashboard') === '1') {
+      openPortal();
+      var requestedView = params.get('student-view') || 'overview';
+      if (state.profile && viewLabels[requestedView]) renderDashboard(requestedView);
+    }
+    var requestedFeature = params.get('student-feature');
+    if (requestedFeature) {
+      window.setTimeout(function () { launchDashboardFeature(requestedFeature); }, 450);
+    }
+
     var host = document.getElementById('mainAppContent');
     if (!host || !window.MutationObserver) return;
     var observer = new MutationObserver(function () { installHomePreviewEntry(); });
