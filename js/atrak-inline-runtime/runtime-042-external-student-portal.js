@@ -439,8 +439,10 @@
   async function handleProfileSave(form) {
     if (state.busy) return;
     var data = new FormData(form);
-    var grade = Number(data.get('grade'));
-    var track = grade <= 9 ? 'عمومی' : String(data.get('field_of_study') || '');
+    var gradeInput = data.get('grade');
+    var grade = gradeInput === null ? Number(state.profile && state.profile.grade) : Number(gradeInput);
+    var fieldInput = data.get('field_of_study');
+    var track = grade <= 9 ? 'عمومی' : String(fieldInput || (state.profile && state.profile.field_of_study) || '');
     var payload = {
       action: 'profile_save',
       full_name: String(data.get('full_name') || '').trim(),
