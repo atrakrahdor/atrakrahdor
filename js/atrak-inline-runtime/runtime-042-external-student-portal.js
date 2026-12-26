@@ -17,7 +17,8 @@
     busy: false,
     currentView: 'overview',
     draftName: '',
-    mode: 'login'
+    mode: 'login',
+    lastTrigger: null
   };
 
   function escapeHtml(value) {
@@ -73,7 +74,9 @@
     return root;
   }
 
-  function openPortal() {
+  function openPortal(trigger) {
+    if (trigger && typeof trigger.focus === 'function') state.lastTrigger = trigger;
+    else if (document.activeElement && document.activeElement !== document.body) state.lastTrigger = document.activeElement;
     var root = getRoot();
     root.classList.add('is-open');
     root.setAttribute('aria-hidden', 'false');
@@ -92,8 +95,9 @@
     root.classList.remove('is-open');
     root.setAttribute('aria-hidden', 'true');
     document.body.classList.remove('atrak-ext-portal-open');
-    var trigger = document.getElementById('atrakExternalStudentEntry');
-    if (trigger) trigger.focus();
+    var trigger = state.lastTrigger;
+    state.lastTrigger = null;
+    if (trigger && document.documentElement.contains(trigger) && typeof trigger.focus === 'function') trigger.focus();
   }
 
   function showMessage(message, type) {
@@ -303,19 +307,17 @@
       '<div class="atrak-ext-onboard-wrap" dir="rtl">' +
         '<div class="atrak-ext-onboard-brand"><span class="atrak-ext-brand-mark">A</span><span><b>ATRAK</b><small>STUDENT PROFILE</small></span></div>' +
         '<div class="atrak-ext-onboard-progress"><span class="done"></span><span class="active"></span><span></span></div>' +
-        '<span class="atrak-ext-eyebrow">مرحلهٔ تکمیل اطلاعات</span>' +
-        '<h1>پروفایل آموزشی خود را بسازید</h1>' +
-        '<p class="atrak-ext-muted">فقط اطلاعات آموزشی را وارد کنید؛ نیازی به ایمیل، رمز عبور یا ساخت حساب نیست.</p>' +
-        '<div class="atrak-ext-message is-info">این یک پیش‌نمایش موقت است. اطلاعات پس از بستن یا تازه‌سازی صفحه ذخیره نمی‌شوند.</div>' +
+        '<span class="atrak-ext-eyebrow">پیش‌نمایش فضای دانش‌آموز آزاد</span>' +
+        '<h1>پایه و رشتهٔ تحصیلی‌ات را انتخاب کن</h1>' +
+        '<p class="atrak-ext-muted">بدون ورود، ایمیل، رمز عبور یا ساخت حساب؛ فقط دو گزینهٔ آموزشی را انتخاب کن.</p>' +
+        '<div class="atrak-ext-message is-info">این پیش‌نمایش موقت است و اطلاعات پس از بستن یا تازه‌سازی صفحه ذخیره نمی‌شوند.</div>' +
         '<form class="atrak-ext-profile-form" data-ext-profile-form>' +
-          '<label class="atrak-ext-field"><span>نام و نام خانوادگی (اختیاری)</span><input name="full_name" type="text" maxlength="80" minlength="3" value="' + escapeHtml(profile.full_name || state.draftName || '') + '" placeholder="نام کامل"></label>' +
-          '<div class="atrak-ext-field-grid">' +
+          '<div class="atrak-ext-field-grid">'
             '<label class="atrak-ext-field"><span>پایهٔ تحصیلی</span><select name="grade" id="atrakExtGrade" required>' +
               [7,8,9,10,11,12].map(function (n) { return '<option value="' + n + '"' + (grade === n ? ' selected' : '') + '>پایهٔ ' + ['هفتم','هشتم','نهم','دهم','یازدهم','دوازدهم'][n-7] + '</option>'; }).join('') +
             '</select></label>' +
             '<label class="atrak-ext-field"><span>رشته / شاخه</span><select name="field_of_study" id="atrakExtField"' + (grade <= 9 ? ' disabled' : '') + ' required>' + trackOptions(grade, field) + '</select></label>' +
           '</div>' +
-          '<label class="atrak-ext-field"><span>نام مدرسه (اختیاری)</span><input name="school_name" type="text" maxlength="100" value="' + escapeHtml(profile.school_name || '') + '" placeholder="نام مدرسهٔ محل تحصیل"></label>' +
           '<div class="atrak-ext-message" data-ext-message hidden></div>' +
           '<div class="atrak-ext-profile-note"><b>حالت پیش‌نمایش</b><span>در این مرحله فقط ظاهر داشبورد را می‌بینید؛ حساب واقعی یا اشتراک خریداری‌شده ایجاد نمی‌شود.</span></div>' +
           '<button class="atrak-ext-primary" type="submit"><span>مشاهدهٔ داشبورد</span><b>←</b></button>' +
@@ -628,26 +630,24 @@
     }
   }
 
-  function installSchoolLoginEntry() {
-    var form = document.getElementById('studentLoginForm');
-    var heading = document.querySelector('#studentLoginModal .lms-form-heading');
-    if (!form || !heading || document.getElementById('atrakExternalStudentEntry')) return;
+  function installDirectPreviewEntry() {
+    var links = document.querySelector('.atrak-second-navbar-links');
+    if (!links || document.getElementById('atrakExternalStudentEntry')) return;
     var button = document.createElement('button');
     button.type = 'button';
     button.id = 'atrakExternalStudentEntry';
-    button.className = 'atrak-ext-entry-button';
-    button.innerHTML = '<span class="entry-icon">↗</span><span><b>دانش‌آموز آزاد هستید؟</b><small>مشاهدهٔ پیش‌نمایش داشبورد</small></span><i>←</i>';
-    button.addEventListener('click', openPortal);
-    heading.appendChild(button);
+    button.className = 'atrak-second-nav-item atrak-ext-preview-menu-entry';
+    button.setAttribute('aria-haspopup', 'dialog');
+    button.innerHTML = 'انتخاب پایه و رشته';
+    button.addEventListener('click', function () {
+      if (typeof window.closeAtrakMobileMenu === 'function') window.closeAtrakMobileMenu();
+      openPortal(button);
+    });
+    links.appendChild(button);
   }
 
   function boot() {
-    installSchoolLoginEntry();
-    var observer = new MutationObserver(function () {
-      installSchoolLoginEntry();
-    });
-    var modal = document.getElementById('studentLoginModal');
-    if (modal) observer.observe(modal, { childList: true, subtree: true });
+    installDirectPreviewEntry();
   }
 
   window.openExternalStudentPortal = openPortal;
