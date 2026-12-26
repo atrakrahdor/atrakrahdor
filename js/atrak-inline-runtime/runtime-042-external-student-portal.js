@@ -104,7 +104,7 @@
     if (state.profile && Number(state.profile.grade) >= 7 && Number(state.profile.grade) <= 12) {
       renderDashboard('overview');
       loadSharedCourseImages();
-      loadDashboardNews();
+      loadDashboardNews(true);
     } else renderOnboarding();
     var closeButton = root.querySelector('[data-ext-close]');
     if (closeButton) closeButton.focus();
@@ -1026,7 +1026,6 @@
   }
 
   function launchDashboardFeature(feature) {
-    closePortal();
     window.setTimeout(function () {
       try {
         if (feature === 'ai') {
@@ -1051,8 +1050,7 @@
           if (typeof window.atrakOpenRouteFinder === 'function') window.atrakOpenRouteFinder();
           else { var route = document.getElementById('atrakRouteOpen'); if (route) route.click(); }
         } else if (feature === 'honors') {
-          if (typeof window.navigateTo === 'function') window.navigateTo('honors');
-          else window.location.href = '?page=honors';
+          openSitePage('honors');
         } else if (feature === 'support') {
           if (typeof window.toggleChatModal === 'function') window.toggleChatModal();
         } else if (feature === 'consultation') {
@@ -1177,6 +1175,18 @@
   }
 
   async function handleClick(event) {
+    var sitePageButton = event.target.closest('[data-ext-site-route]');
+    if (sitePageButton) {
+      openSitePage(sitePageButton.getAttribute('data-ext-site-route'), sitePageButton.getAttribute('data-ext-site-title'));
+      return;
+    }
+    var newsButton = event.target.closest('[data-ext-news-open]');
+    if (newsButton) {
+      var newsId = newsButton.getAttribute('data-ext-news-open');
+      state.currentNewsItem = dashboardNewsItems().find(function (item) { return String(item.id) === String(newsId); }) || null;
+      if (state.currentNewsItem) renderDashboard('news-detail');
+      return;
+    }
     var close = event.target.closest('[data-ext-close]');
     if (close) { closePortal(); return; }
     var actionButton = event.target.closest('[data-ext-action]');
@@ -1200,6 +1210,7 @@
       }
       if (action === 'back-courses') { renderDashboard(state.libraryReturnView || 'courses'); return; }
       if (action === 'back-announcements') { state.currentNewsItem = null; renderDashboard('announcements'); return; }
+      if (action === 'open-site-home') { openSitePage('home','صفحهٔ اصلی اترک'); return; }
       if (action === 'site-page-back') { state.currentSitePage = null; renderDashboard(state.sitePageReturnView || 'overview'); return; }
       if (action === 'site-page-reload') { mountEmbeddedSitePage(true); return; }
       if (action === 'theme-toggle') { if (typeof window.toggleTheme === 'function') window.toggleTheme(event); return; }
@@ -1210,30 +1221,16 @@
         'tool-support':'support','tool-consultation':'consultation','tool-notifications':'notifications'
       };
       if (featureActions[action]) { launchDashboardFeature(featureActions[action]); return; }
-      if (action === 'open-news-archive') {
-        closePortal();
-        if (typeof window.navigateTo === 'function') window.navigateTo('news-archive');
-        else window.location.href = '?page=news-archive';
-        return;
-      }
+      if (action === 'open-news-archive') { openSitePage('news-archive'); return; }
       if (action === 'toggle-nav') {
         var dashboardState = document.querySelector('#atrakExtMain .atrak-ext-dashboard');
         setMobileNavOpen(!(dashboardState && dashboardState.classList.contains('is-mobile-nav-open')));
         return;
       }
       if (action === 'close-nav') { setMobileNavOpen(false); return; }
-      if (action === 'open-school-support') {
-        closePortal();
-        if (typeof window.navigateTo === 'function') window.navigateTo('support');
-        else window.location.href = '?page=support';
-        return;
-      }
-      if (action === 'open-store') {
-        closePortal();
-        if (typeof window.navigateTo === 'function') window.navigateTo('store');
-        else window.location.href = '?page=store';
-        return;
-      }
+      if (action === 'open-school-support') { openSitePage('support'); return; }
+      if (action === 'open-store') { openSitePage('store'); return; }
+      if (action === 'open-support') { openSitePage('support-center'); return; }
       if (action === 'close') {
         closePortal();
         return;
@@ -1307,6 +1304,14 @@
 
   function handleInput(event) {
     if (!event.target) return;
+    if (event.target.id === 'atrakExtNewsSearch') {
+      var query = String(event.target.value || '').trim().toLowerCase();
+      var newsResults = document.getElementById('atrakExtNewsResults');
+      if (newsResults) newsResults.innerHTML = dashboardNewsList(dashboardNewsItems().filter(function (item) {
+        return (String(item.title || '') + ' ' + dashboardText(item.content || '', 500)).toLowerCase().indexOf(query) >= 0;
+      }));
+      return;
+    }
     if (event.target.id === 'atrakExtResourceSearch' || event.target.id === 'atrakExtResourceType') {
       var results = document.getElementById('atrakExtResourceResults');
       var search = document.getElementById('atrakExtResourceSearch');
@@ -1362,6 +1367,27 @@
     var observer = new MutationObserver(function () { installHomePreviewEntry(); });
     observer.observe(host, { childList: true, subtree: true });
   }
+
+  window.addEventListener('atrak:news-loaded', function () {
+    state.newsUpdatedAt = Date.now();
+    state.newsFetchError = '';
+    var root = document.getElementById(ROOT_ID);
+    if (root && root.classList.contains('is-open') && ['overview','announcements','news-detail'].indexOf(state.currentView) >= 0) {
+      if (state.currentNewsItem) {
+        var refreshed = dashboardNewsItems().find(function (item) { return String(item.id) === String(state.currentNewsItem.id); });
+        if (refreshed) state.currentNewsItem = refreshed;
+      }
+      renderDashboard(state.currentView);
+    }
+  });
+  window.addEventListener('atrak:news-saved', function () {
+    state.newsUpdatedAt = Date.now();
+    state.newsFetchError = '';
+    var root = document.getElementById(ROOT_ID);
+    if (root && root.classList.contains('is-open') && ['overview','announcements','news-detail'].indexOf(state.currentView) >= 0) {
+      renderDashboard(state.currentView);
+    }
+  });
 
   window.openExternalStudentPortal = openPortal;
   window.closeExternalStudentPortal = closePortal;
