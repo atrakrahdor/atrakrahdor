@@ -686,8 +686,9 @@
     if (r.action === 'videos') { current.category = 'video'; current.questionGroup = ''; renderCategory(); renderResources(); return; }
     if (r.action === 'questions') { current.category = 'question'; current.questionGroup = ''; renderCategory(); renderResources(); var bank = document.getElementById('asl3QuestionBank'); if (bank) bank.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
     var url = safeUrl(r.url);
-    // Video lessons open in the dedicated reader page, not in an in-page modal.
-    if (r.type === 'video' || r.format === 'ویدئو' || /aparat\.com\/video\/video\/embed/i.test(url || '')) {
+    // All video sources, including plain YouTube links, use the dedicated reader page.
+    var directVideoUrl = /\.(mp4|webm|ogg|mov|m4v)(?:[?#]|$)/i.test(url || '');
+    if (r.type === 'video' || r.format === 'ویدئو' || /aparat\.com\/video\/video\/embed/i.test(url || '') || youtubeEmbed(url) || directVideoUrl) {
       if (url) openStandaloneReader('video', r);
       return;
     }
