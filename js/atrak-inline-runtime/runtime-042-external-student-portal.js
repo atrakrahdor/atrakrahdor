@@ -506,6 +506,7 @@
 
   function openCourseLibrary(course, category, questionGroup) {
     if (!course) return;
+    state.libraryReturnView = state.currentView === 'resources' ? 'resources' : 'courses';
     state.currentCourse = course;
     state.libraryCategory = category || '';
     state.libraryQuestionGroup = questionGroup || '';
@@ -607,7 +608,7 @@
       if (mount && course) {
         var api = window.AtrakSubjectLibrary;
         if (api && typeof api.openInContainer === 'function') {
-          api.openInContainer(course.id, course.name, mount, function () { renderDashboard('courses'); }, function () {
+          api.openInContainer(course.id, course.name, mount, function () { renderDashboard(state.libraryReturnView || 'courses'); }, function () {
             var notice = 'مرکز آزمون اصلی اترک در این پیش‌نمایش مستقل اجرا نمی‌شود؛ منابع همین درس در کتابخانه قابل مشاهده‌اند.';
             if (typeof window.showToast === 'function') window.showToast(notice);
             else window.alert(notice);
@@ -750,7 +751,7 @@
         }
         return;
       }
-      if (action === 'back-courses') { renderDashboard('courses'); return; }
+      if (action === 'back-courses') { renderDashboard(state.libraryReturnView || 'courses'); return; }
       if (action === 'open-school-support') {
         closePortal();
         if (typeof window.navigateTo === 'function') window.navigateTo('support');
