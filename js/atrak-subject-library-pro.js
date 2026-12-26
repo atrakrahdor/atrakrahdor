@@ -562,7 +562,10 @@
       '<div class="asl2-admin-status" id="asl2AdminStatus" role="status">پیش‌نویس‌ها فقط در همین مرورگر ذخیره می‌شوند. برای انتشار عمومی، فایل خروجی را در مخزن GitHub جایگزین کن.</div></section>';
   }
   function render() {
-    var host = document.getElementById('mainAppContent'); if (!host || !current) return;
+    var host = current && current.mountElement && current.mountElement.nodeType === 1 && current.mountElement.isConnected
+      ? current.mountElement
+      : document.getElementById('mainAppContent');
+    if (!host || !current) return;
     var id = current.lessonId, name = current.lessonName, level = subjectLevel(id), count = lessonCount(id, current.resources);
     host.innerHTML = '<section class="asl2-shell" dir="rtl" aria-label="کتابخانهٔ اختصاصی درس">' +
       '<header class="asl2-hero"><div class="asl2-hero-top"><button class="asl2-back" type="button" data-asl2-act="back">' + icon('arrow') + ' بازگشت به درس</button><span class="asl2-brand"><i></i> ATRAK LEARNING LIBRARY</span></div>' +
@@ -604,10 +607,15 @@
       libraryRoot.style.setProperty('transform', 'none', 'important');
     }
     renderCategory(); buildFilterOptions(); renderTagsFilter(); renderQuestionGroups(); renderResources(); updateStats(); renderRecent(); renderDirectBook(); renderContinue(); renderChapters(); renderAdmin();
-    try { if (typeof state !== 'undefined' && state) state.currentView = 'subject-library'; } catch (e) {}
-    try { if (typeof updateBreadcrumbs === 'function') updateBreadcrumbs(); } catch (e) {}
-    /* Do not leave the new view below the previous page's scroll position. */
-    window.scrollTo(0, 0);
+    if (!current.mountElement) {
+      try { if (typeof state !== 'undefined' && state) state.currentView = 'subject-library'; } catch (e) {}
+      try { if (typeof updateBreadcrumbs === 'function') updateBreadcrumbs(); } catch (e) {}
+      /* Do not leave the new view below the previous page's scroll position. */
+      window.scrollTo(0, 0);
+    } else {
+      var scrollHost = current.mountElement.closest('.atrak-ext-dashboard-content');
+      if (scrollHost) scrollHost.scrollTop = 0;
+    }
   }
   function renderTagsFilter() {
     var host = document.getElementById('asl2TagsFilter'); if (!host) return;
@@ -685,8 +693,16 @@
       return;
     }
     var dedicatedPage = safeResourcePage(r.pageUrl || '');
-    if (dedicatedPage) { window.location.assign(dedicatedPage); return; }
-    if (r.action === 'question-item' || r.type === 'question') { openStandaloneReader('question', r); return; }
+    if (dedicatedPage) {
+      if (current.mountElement) window.open(dedicatedPage, '_blank', 'noopener,noreferrer');
+      else window.location.assign(dedicatedPage);
+      return;
+    }
+    if (r.action === 'question-item' || r.type === 'question') {
+      if (current.mountElement) showQuestionReader(r);
+      else openStandaloneReader('question', r);
+      return;
+    }
     if (!url) return;
     if (r.officialDirect) {
       var download = document.createElement('a');
@@ -849,6 +865,12 @@
   }
   function backToLesson() {
     if (!current) return;
+    var onBack = current.onBack;
+    if (typeof onBack === 'function') {
+      current = null;
+      try { onBack(); } catch (error) { console.error('[Atrak Library] Embedded back handler failed:', error); }
+      return;
+    }
     var id = current.lessonId; current = null;
     var parent = '';
     var middle = id.match(/^(m1-p[789])-lesson\d+$/); if (middle) parent = middle[1];
@@ -902,7 +924,7 @@
     lessonName = String(lessonName || window.currentLessonName || 'درس').trim();
     if (!lessonId) return;
     window.currentLessonId = lessonId; window.currentLessonName = lessonName;
-    current = { lessonId: lessonId, lessonName: lessonName, category: ALL, questionGroup: '', chapter: String(options.chapter || ''), questionSourceId: String(options.questionSourceId || ''), format: ALL, difficulty: ALL, status: 'all', query: '', sort: 'featured', view: 'grid', questionResources: [], questionsLoading: true, resources: getResources(lessonId, lessonName) };
+    current = { lessonId: lessonId, lessonName: lessonName, category: ALL, questionGroup: '', chapter: String(options.chapter || ''), questionSourceId: String(options.questionSourceId || ''), format: ALL, difficulty: ALL, status: 'all', query: '', sort: 'featured', view: 'grid', questionResources: [], questionsLoading: true, resources: getResources(lessonId, lessonName), mountElement: options.mountElement && options.mountElement.nodeType === 1 ? options.mountElement : null, onBack: typeof options.onBack === 'function' ? options.onBack : null, onExam: typeof options.onExam === 'function' ? options.onExam : null };
     render();
     var sequence = ++questionLoadSequence;
     renderQuestionGroups();
@@ -936,7 +958,11 @@
     }
     var act = el.getAttribute('data-asl2-act'), id = el.getAttribute('data-asl2-id'), r = id ? safeResource(id) : null;
     if (act === 'back') backToLesson();
-    else if (act === 'exam') { if (typeof window.atrakOpenExamForBook === 'function') window.atrakOpenExamForBook(current.lessonId, current.lessonName, current.chapter); else if (typeof window.navigateTo === 'function') window.navigateTo('exam-center'); }
+    else if (act === 'exam') {
+      if (current.onExam) { try { current.onExam(current.lessonId, current.lessonName, current.chapter); } catch (error) { console.error('[Atrak Library] Embedded exam handler failed:', error); } }
+      else if (typeof window.atrakOpenExamForBook === 'function') window.atrakOpenExamForBook(current.lessonId, current.lessonName, current.chapter);
+      else if (typeof window.navigateTo === 'function') window.navigateTo('exam-center');
+    }
     else if (act === 'open' || act === 'recent') { if (!r) return; closeDetails(); openResource(r); }
     else if (act === 'details') showDetails(r);
     else if (act === 'favorite') { if (r) { toggleFavorite(r.id); if (document.getElementById('asl2DetailModal') && document.getElementById('asl2DetailModal').classList.contains('is-open')) showDetails(r); } }
@@ -987,8 +1013,15 @@
   window.AtrakSubjectLibrary = Object.assign({}, window.AtrakSubjectLibrary || {}, {
     open: openLibrary,
     openSection: function (category, questionGroup, chapterValue) { return selectLibrarySection(category || ALL, questionGroup || '', true, chapterValue || ''); },
-    refresh: function () { if (current) openLibrary(current.lessonId, current.lessonName); },
-    getCurrent: function () { return current ? { lessonId: current.lessonId, lessonName: current.lessonName, resourceCount: current.resources.length, category: current.category, questionGroup: current.questionGroup, chapter: current.chapter } : null; }
+    refresh: function () { if (current) openLibrary(current.lessonId, current.lessonName, { mountElement: current.mountElement, onBack: current.onBack, onExam: current.onExam, chapter: current.chapter }); },
+    openInContainer: function (lessonId, lessonName, mountElement, onBack, onExam, options) {
+      if (!mountElement || mountElement.nodeType !== 1) return false;
+      var settings = Object.assign({}, options || {}, { mountElement: mountElement, onBack: onBack, onExam: onExam });
+      openLibrary(lessonId, lessonName, settings);
+      if (settings.category) selectLibrarySection(settings.category, settings.questionGroup || '', false, settings.chapter || '');
+      return true;
+    },
+    getCurrent: function () { return current ? { lessonId: current.lessonId, lessonName: current.lessonName, resourceCount: current.resources.length, category: current.category, questionGroup: current.questionGroup, chapter: current.chapter, embedded: !!current.mountElement } : null; }
   });
 
   // Compatibility bridge: every legacy lesson entry now opens its matching shelf
