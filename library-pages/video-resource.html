@@ -70,7 +70,8 @@
 
       function safeSource(value) {
         try {
-          var u = new URL(String(value || ''), window.location.href);
+          var siteRoot = new URL('../', window.location.href);
+          var u = new URL(String(value || ''), siteRoot);
           if (u.protocol !== 'https:' && u.protocol !== 'http:') return '';
           return u.href;
         } catch (error) { return ''; }
