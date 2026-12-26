@@ -1177,26 +1177,5 @@ html::-moz-selection, html *::-moz-selection, body::-moz-selection, body *::-moz
 <script data-standalone-source="js/atrak-external-student-course-map.js" defer src="js/atrak-external-student-course-map.js?v=course-map-covers-20261226-1"></script>
 <script data-atrak-runtime="042" data-standalone-source="js/atrak-inline-runtime/runtime-042-external-student-portal.js" defer src="js/atrak-inline-runtime/runtime-042-external-student-portal.js?v=student-dashboard-full-reference-rebuild-20261226-9"></script>
 <script data-atrak-runtime="043" data-standalone-source="js/atrak-lazy-media.js" defer src="js/atrak-lazy-media.js?v=lazy-media-first-viewport-20261226-1"></script>
-
-<style id="atrak-motion-soft-slow-v1">
-/* Site-wide calmer motion. This changes presentation only, not loading, timers, or app logic. */
-:where(html, body, body *, body *::before, body *::after) {
-  transition-duration: 1.15s !important;
-  transition-timing-function: cubic-bezier(.22,.61,.36,1) !important;
-}
-:where(html, body, body *, body *::before, body *::after) {
-  animation-duration: 5.5s !important;
-  animation-timing-function: ease-in-out !important;
-}
-html { scroll-behavior: smooth; }
-@media (prefers-reduced-motion: reduce) {
-  :where(html, body, body *, body *::before, body *::after) {
-    transition-duration: .01ms !important;
-    animation-duration: .01ms !important;
-    animation-iteration-count: 1 !important;
-  }
-  html { scroll-behavior: auto; }
-}
-</style>
 </body>
 </html>
