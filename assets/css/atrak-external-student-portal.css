@@ -2049,3 +2049,53 @@ body.atrak-ext-portal-open [data-atrak-notification-button]{visibility:hidden!im
 #atrakExternalStudentPortal[data-ext-theme="white"] .atrak-ext-dashboard-foot {
   color:#8793a7!important;border-top-color:#e7edf4!important;
 }
+
+
+/* Final white-mode override for all visible dashboard cards/panels.
+   Higher-scoped selectors and cache-busted stylesheet ensure the navy
+   premium base layer cannot bleed through in white mode. */
+#atrakExternalStudentPortal[data-ext-theme="white"] .atrak-ext-dashboard .atrak-ext-tool-grid>.atrak-ext-tool-card,
+#atrakExternalStudentPortal[data-ext-theme="white"] .atrak-ext-dashboard .atrak-ext-extra-tools-grid>.atrak-ext-tool-card,
+#atrakExternalStudentPortal[data-ext-theme="white"] .atrak-ext-dashboard .atrak-ext-reference-grid>.atrak-ext-reference-panel,
+#atrakExternalStudentPortal[data-ext-theme="white"] .atrak-ext-dashboard .atrak-ext-overview-bottom>.atrak-ext-reference-panel,
+#atrakExternalStudentPortal[data-ext-theme="white"] .atrak-ext-dashboard .atrak-ext-dashboard-site-pages-grid>button,
+#atrakExternalStudentPortal[data-ext-theme="white"] .atrak-ext-dashboard .atrak-ext-announcement-list>.atrak-ext-announcement-card,
+#atrakExternalStudentPortal[data-ext-theme="white"] .atrak-ext-dashboard .atrak-ext-news-list>.atrak-ext-news-item,
+#atrakExternalStudentPortal[data-ext-theme="white"] .atrak-ext-dashboard .atrak-ext-dashboard-recent-list>button,
+#atrakExternalStudentPortal[data-ext-theme="white"] .atrak-ext-dashboard .atrak-ext-course-grid>.atrak-ext-course-card,
+#atrakExternalStudentPortal[data-ext-theme="white"] .atrak-ext-dashboard .atrak-ext-resource-grid>.atrak-ext-resource-card,
+#atrakExternalStudentPortal[data-ext-theme="white"] .atrak-ext-dashboard .atrak-ext-progress-grid>article {
+  background:#fff!important;
+  background-image:none!important;
+  color:#34435b!important;
+  border-color:#e5eaf2!important;
+  box-shadow:0 5px 18px rgba(35,51,77,.045)!important;
+}
+#atrakExternalStudentPortal[data-ext-theme="white"] .atrak-ext-dashboard .atrak-ext-reference-panel :is(h1,h2,h3,h4,b,strong),
+#atrakExternalStudentPortal[data-ext-theme="white"] .atrak-ext-dashboard .atrak-ext-tool-card b,
+#atrakExternalStudentPortal[data-ext-theme="white"] .atrak-ext-dashboard .atrak-ext-dashboard-site-pages-grid>button b,
+#atrakExternalStudentPortal[data-ext-theme="white"] .atrak-ext-dashboard .atrak-ext-announcement-card b,
+#atrakExternalStudentPortal[data-ext-theme="white"] .atrak-ext-dashboard .atrak-ext-news-item b {
+  color:#34435b!important;
+}
+#atrakExternalStudentPortal[data-ext-theme="white"] .atrak-ext-dashboard .atrak-ext-reference-panel :is(p,small),
+#atrakExternalStudentPortal[data-ext-theme="white"] .atrak-ext-dashboard .atrak-ext-tool-card small,
+#atrakExternalStudentPortal[data-ext-theme="white"] .atrak-ext-dashboard .atrak-ext-announcement-card p,
+#atrakExternalStudentPortal[data-ext-theme="white"] .atrak-ext-dashboard .atrak-ext-news-item p {
+  color:#7e8ba0!important;
+}
+#atrakExternalStudentPortal[data-ext-theme="white"] .atrak-ext-dashboard .atrak-ext-mini-calendar,
+#atrakExternalStudentPortal[data-ext-theme="white"] .atrak-ext-dashboard .atrak-ext-mini-calendar .atrak-ext-mini-days {
+  background:#fff!important;
+  background-image:none!important;
+  border-color:#e5eaf2!important;
+  color:#465670!important;
+}
+#atrakExternalStudentPortal[data-ext-theme="white"] .atrak-ext-dashboard .atrak-ext-progress-ring>div {
+  background:#fff!important;
+  color:#34435b!important;
+}
+#atrakExternalStudentPortal[data-ext-theme="white"] .atrak-ext-dashboard .atrak-ext-feature-resource-cover {
+  background:#f1f5fa!important;
+  color:#6480a6!important;
+}
