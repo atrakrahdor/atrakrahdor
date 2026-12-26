@@ -706,6 +706,9 @@
   function dashboardTool(action, icon, title, caption, cls) {
     return '<button type="button" class="atrak-ext-tool-card ' + (cls || '') + '" data-ext-action="' + action + '"><span class="atrak-ext-tool-glyph">' + icon + '</span><b>' + title + '</b><small>' + caption + '</small></button>';
   }
+  function dashboardPageTool(route, icon, title, caption, cls) {
+    return '<button type="button" class="atrak-ext-tool-card atrak-ext-page-tool ' + (cls || '') + '" data-ext-site-route="' + route + '"><span class="atrak-ext-tool-glyph">' + icon + '</span><b>' + title + '</b><small>' + caption + '</small></button>';
+  }
   function dashboardNewsImage(value) {
     var url = String(value || '').trim();
     if (/^https:\/\//i.test(url)) return url;
@@ -776,9 +779,13 @@
       dashboardTool('tool-math-center','∑','ابزارهای ریاضی','آمار، نمودار و معادلات','tool-sky')+
       dashboardTool('view-resources','▤','کتابخانه و منابع','کتاب، جزوه و ویدئو','tool-gold')+
       dashboardTool('view-courses','▶','درس‌های من','درس‌های پایه و رشته','tool-blue')+
+      dashboardPageTool('virtual-edu','◫','آموزش مجازی','راهنمای آموزش آنلاین','tool-violet')+
+      dashboardPageTool('monitoring','◉','نظارت آموزشی','فرایندها و پیگیری آموزشی','tool-cyan')+
+      dashboardPageTool('store','▣','فروشگاه و خدمات','اشتراک‌ها و خدمات اترک','tool-teal')+
+      dashboardPageTool('faq','?','سؤالات متداول','راهنمای پاسخ‌ها','tool-sky')+
       '</div></section><div class="atrak-ext-reference-grid">' +
       '<section class="atrak-ext-reference-panel atrak-ext-progress-panel"><div class="atrak-ext-panel-heading"><div><span class="atrak-ext-eyebrow">LEARNING PROGRESS</span><h2>پیشرفت تحصیلی</h2></div><button type="button" data-ext-action="view-progress">گزارش کامل ←</button></div><div class="atrak-ext-progress-visual"><div class="atrak-ext-progress-ring" style="--progress-angle:'+(progress.percent*3.6)+'deg"><div><b>'+progress.percent+'٪</b><small>پیشرفت منابع</small></div></div><div class="atrak-ext-progress-facts"><div><span class="fact-green">✓</span><span><b>'+progress.completed+'</b><small>منبع تکمیل‌شده</small></span></div><div><span class="fact-violet">✦</span><span><b>'+progress.saved+'</b><small>منبع نشان‌شده</small></span></div><div><span class="fact-gold">▤</span><span><b>'+courses.length+'</b><small>درس در مسیر آموزشی</small></span></div></div></div><div class="atrak-ext-progress-foot"><span>مجموع منابع قابل پیگیری: '+allResources.length+'</span><b>'+(progress.total?progress.percent+'٪ تکمیل‌شده':'آمادهٔ شروع')+'</b></div></section>' +
-      '<section class="atrak-ext-reference-panel atrak-ext-news-panel"><div class="atrak-ext-panel-heading"><div><span class="atrak-ext-eyebrow">ATRAK UPDATES</span><h2>آخرین اطلاعیه‌ها</h2></div><button type="button" data-ext-action="view-announcements">مشاهدهٔ همه ←</button></div>'+dashboardNews(news)+'</section>' +
+      '<section class="atrak-ext-reference-panel atrak-ext-news-panel"><div class="atrak-ext-panel-heading"><div><span class="atrak-ext-eyebrow">ATRAK UPDATES</span><h2>آخرین اطلاعیه‌ها</h2><small class="atrak-ext-news-live-status">'+escapeHtml(dashboardNewsUpdatedLabel())+'</small></div><span><button type="button" data-ext-action="refresh-news" title="دریافت تازه‌ترین خبرها">↻</button><button type="button" data-ext-action="view-announcements">مشاهدهٔ همه ←</button></span></div>'+dashboardNews(news)+'</section>' +
       '<section class="atrak-ext-reference-panel atrak-ext-calendar-panel"><div class="atrak-ext-panel-heading"><div><span class="atrak-ext-eyebrow">OFFICIAL CALENDAR</span><h2>تقویم و رویدادها</h2></div><span class="atrak-ext-calendar-icon">▦</span></div><div class="atrak-ext-calendar-date"><b>'+escapeHtml(dashboardDate())+'</b><small>ساعت رسمی ایران · Asia/Tehran</small></div>'+dashboardMiniCalendar()+'<button type="button" class="atrak-ext-panel-primary" data-ext-action="tool-calendar">بازکردن تقویم اترک ←</button></section></div>' +
       '<div class="atrak-ext-overview-bottom"><section class="atrak-ext-reference-panel atrak-ext-learning-panel"><div class="atrak-ext-panel-heading"><div><span class="atrak-ext-eyebrow">CONTINUE LEARNING</span><h2>پیشنهاد یادگیری</h2></div><button type="button" data-ext-action="view-courses">همهٔ درس‌ها ←</button></div>'+featured+'</section>' +
       '<section class="atrak-ext-reference-panel atrak-ext-activity-panel"><div class="atrak-ext-panel-heading"><div><span class="atrak-ext-eyebrow">RECENT ACTIVITY</span><h2>آخرین فعالیت‌های آموزشی</h2></div><button type="button" data-ext-action="view-progress">جزئیات</button></div>'+dashboardRecent(progress)+'</section></div>' +
@@ -787,6 +794,9 @@
       dashboardTool('tool-lab','⚗','آزمایشگاه مجازی','تجربهٔ آزمایش‌های تعاملی','')+
       dashboardTool('tool-route','⌖','مسیریابی تا اترک','موقعیت و مسیر مدرسه','')+
       dashboardTool('tool-consultation','☏','مشاورهٔ آموزشی','گفت‌وگوی راهنمایی','')+
+      '</div></section>' +
+      '<section class="atrak-ext-dashboard-site-pages"><div class="atrak-ext-section-heading"><div><span class="atrak-ext-eyebrow">EXPLORE ATRAK</span><h2>همهٔ بخش‌های اترک، در همین محیط</h2></div><small>بدون خروج از داشبورد</small></div><div class="atrak-ext-dashboard-site-pages-grid">' +
+      embeddedSitePages.slice(0,8).map(function(item){return '<button type="button" data-ext-site-route="'+item.route+'"><span>'+item.icon+'</span><b>'+escapeHtml(item.title)+'</b><i>بازکردن ←</i></button>';}).join('') +
       '</div></section></div>';
   }
 
