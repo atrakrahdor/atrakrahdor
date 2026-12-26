@@ -640,10 +640,16 @@
     button.setAttribute('aria-haspopup', 'dialog');
     button.innerHTML = 'انتخاب پایه و رشته';
     button.addEventListener('click', function () {
-      if (typeof window.closeAtrakMobileMenu === 'function') window.closeAtrakMobileMenu();
-      openPortal(button);
+      var focusTarget = button;
+      if (window.matchMedia && window.matchMedia('(max-width: 760px)').matches) {
+        if (typeof window.closeAtrakMobileMenu === 'function') window.closeAtrakMobileMenu();
+        focusTarget = document.getElementById('atrakMobileMenuToggle') || button;
+      }
+      openPortal(focusTarget);
     });
-    links.appendChild(button);
+    var firstNavItem = links.querySelector('.atrak-second-nav-item');
+    if (firstNavItem && firstNavItem.parentNode === links) firstNavItem.insertAdjacentElement('afterend', button);
+    else links.appendChild(button);
   }
 
   function boot() {
