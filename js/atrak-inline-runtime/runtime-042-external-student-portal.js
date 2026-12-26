@@ -870,10 +870,12 @@
   }
 
   function dashboardTool(action, icon, title, caption, cls) {
-    return '<button type="button" class="atrak-ext-tool-card ' + (cls || '') + '" data-ext-action="' + action + '"><span class="atrak-ext-tool-glyph">' + dashboardIcon(action) + '</span><b>' + title + '</b><small>' + caption + '</small></button>';
+    var educationalActions = ['view-courses','view-resources','tool-ai','tool-calendar','tool-calculator','tool-math-center','tool-lab'];
+    var glyph = educationalActions.indexOf(action) >= 0 ? dashboardIcon(action) : icon;
+    return '<button type="button" class="atrak-ext-tool-card ' + (cls || '') + '" data-ext-action="' + action + '"><span class="atrak-ext-tool-glyph">' + glyph + '</span><b>' + title + '</b><small>' + caption + '</small></button>';
   }
   function dashboardPageTool(route, icon, title, caption, cls) {
-    return '<button type="button" class="atrak-ext-tool-card atrak-ext-page-tool ' + (cls || '') + '" data-ext-site-route="' + route + '"><span class="atrak-ext-tool-glyph">' + dashboardIcon(route) + '</span><b>' + title + '</b><small>' + caption + '</small></button>';
+    return '<button type="button" class="atrak-ext-tool-card atrak-ext-page-tool ' + (cls || '') + '" data-ext-site-route="' + route + '"><span class="atrak-ext-tool-glyph">' + icon + '</span><b>' + title + '</b><small>' + caption + '</small></button>';
   }
   function dashboardNewsImage(value) {
     var url = String(value || '').trim();
@@ -1228,11 +1230,11 @@
     var glyphs = { overview:'⌂', courses:'▤', resources:'▧', progress:'▥', announcements:'◉', support:'☏', profile:'⚙' };
     var nav = dashboardNavKeys.map(function (key) {
       return '<button type="button" class="' + (activeNav === key ? 'is-active' : '') + '" data-ext-view="' + key + '">' +
-        '<span class="nav-glyph" aria-hidden="true">' + dashboardIcon(key) + '</span><span>' + viewLabels[key] + '</span><i aria-hidden="true">‹</i></button>';
+        '<span class="nav-glyph" aria-hidden="true">' + glyphs[key] + '</span><span>' + viewLabels[key] + '</span><i aria-hidden="true">‹</i></button>';
     }).join('');
     var siteNav = embeddedSitePages.map(function (item) {
       var activePage = state.currentView === 'site-page' && state.currentSitePage && state.currentSitePage.route === item.route;
-      return '<button type="button" class="' + (activePage ? 'is-active' : '') + '" data-ext-site-route="' + item.route + '" data-ext-site-title="' + escapeHtml(item.title) + '"><span class="atrak-ext-site-nav-icon">' + dashboardIcon(item.route) + '</span><span>' + escapeHtml(item.title) + '</span><i>‹</i></button>';
+      return '<button type="button" class="' + (activePage ? 'is-active' : '') + '" data-ext-site-route="' + item.route + '" data-ext-site-title="' + escapeHtml(item.title) + '"><span class="atrak-ext-site-nav-icon">' + item.icon + '</span><span>' + escapeHtml(item.title) + '</span><i>‹</i></button>';
     }).join('');
     var topbarTitle = state.currentView === 'site-page' && state.currentSitePage ? state.currentSitePage.title : (viewLabels[state.currentView] || 'داشبورد');
     main.innerHTML =
