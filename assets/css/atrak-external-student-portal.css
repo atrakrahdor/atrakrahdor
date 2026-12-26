@@ -345,3 +345,7 @@ html[data-theme="dark"] .atrak-ext-resource-type{background:rgba(190,63,131,.18)
 html[data-theme="dark"] .atrak-ext-course-counts span{background:#303249;color:#d4c7d7}
 @media(max-width:700px){.atrak-ext-course-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.atrak-ext-course-card{padding:12px}.atrak-ext-resource-toolbar{grid-template-columns:1fr}.atrak-ext-resource-grid{grid-template-columns:1fr}.atrak-ext-course-summary{gap:7px}.atrak-ext-course-summary>span{padding:10px}.atrak-ext-course-summary b{font-size:16px}.atrak-ext-progress-grid{gap:7px}.atrak-ext-progress-grid article{padding:11px}.atrak-ext-progress-grid b{font-size:18px}}
 @media(max-width:420px){.atrak-ext-course-grid{grid-template-columns:1fr}.atrak-ext-course-card{padding:14px}.atrak-ext-course-summary small{font-size:8px}.atrak-ext-recent-list button{align-items:flex-start;flex-direction:column}}
+
+
+/* Library overlays must sit above the external portal backdrop while a resource is open. */
+body.atrak-ext-portal-open .asl2-detail-modal,body.atrak-ext-portal-open .asl2-preview-modal,body.atrak-ext-portal-open .asl3-question-modal{z-index:1000010!important}
