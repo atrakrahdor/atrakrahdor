@@ -393,6 +393,7 @@
   var dashboardNavKeys = ['overview','courses','resources','progress','announcements','support','profile'];
   var embeddedSitePages = [
     { route:'home', title:'صفحهٔ اصلی اترک', icon:'⌂' },
+    { route:'services', title:'خدمات اترک', icon:'✦' },
     { route:'maghta', title:'مقاطع تحصیلی', icon:'▤' },
     { route:'maghta-m1', title:'متوسطهٔ اول', icon:'▧' },
     { route:'maghta-m2', title:'متوسطهٔ دوم', icon:'▥' },
@@ -965,6 +966,9 @@
               window.setTimeout(resize,180);
             } catch (error) {}
           }, true);
+        }
+        if (route.route === 'services' && child && typeof child.navigateTo === 'function') {
+          window.setTimeout(function () { try { child.navigateTo('services'); resize(); } catch (error) {} }, 120);
         }
         if (loading) loading.hidden = true;
         resize();
