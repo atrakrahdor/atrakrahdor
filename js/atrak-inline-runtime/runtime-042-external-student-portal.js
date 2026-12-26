@@ -851,18 +851,110 @@
   }
 
   function loadDashboardNews(force) {
-    if (state.newsFetchAttempted) return;
+    if (state.newsFetchPromise && !force) return state.newsFetchPromise;
+    if (!force && state.newsUpdatedAt && Date.now() - state.newsUpdatedAt < 60000) return Promise.resolve(true);
+    if (typeof window.loadAtrakNewsFromCloud !== 'function') {
+      state.newsFetchError = 'loader-unavailable';
+      return Promise.resolve(false);
+    }
     state.newsFetchAttempted = true;
-    if (!force && Array.isArray(window.__atrakNewsCloudItems) && window.__atrakNewsCloudItems.length) return;
-    if (typeof window.loadAtrakNewsFromCloud !== 'function') return;
-    Promise.resolve(window.loadAtrakNewsFromCloud({ migrateLegacy: false })).then(function () {
+    state.newsFetchError = '';
+    state.newsFetchPromise = Promise.resolve().then(function () {
+      return window.loadAtrakNewsFromCloud({ migrateLegacy: false });
+    }).then(function (loaded) {
+      state.newsUpdatedAt = Date.now();
+      state.newsFetchError = loaded ? '' : 'feed-unavailable';
+      return loaded;
+    }).catch(function (error) {
+      state.newsFetchError = 'fetch-failed';
+      console.warn('دریافت تازهٔ اطلاعیه‌ها برای داشبورد دانش‌آموز ناموفق بود:', error);
+      return false;
+    }).finally(function () {
+      state.newsFetchPromise = null;
       var root = document.getElementById(ROOT_ID);
-      if (root && root.classList.contains('is-open') && (state.currentView === 'overview' || state.currentView === 'announcements')) {
+      if (root && root.classList.contains('is-open') && ['overview','announcements','news-detail'].indexOf(state.currentView) >= 0) {
         renderDashboard(state.currentView);
       }
-    }).catch(function (error) {
-      console.warn('دریافت اطلاعیه‌ها برای داشبورد دانش‌آموز ناموفق بود:', error);
     });
+    return state.newsFetchPromise;
+  }
+
+  function mountEmbeddedSitePage(forceReload) {
+    var frame = document.getElementById('atrakExtSiteFrame');
+    var page = state.currentSitePage;
+    if (!frame || !page) return;
+    var route = embeddedSitePages.find(function (item) { return item.route === page.route; });
+    if (!route) {
+      var failed = document.querySelector('#atrakExtMain [data-ext-site-loading]');
+      if (failed) failed.innerHTML = '<b>این صفحه در دسترس نیست.</b>';
+      return;
+    }
+    var pageUrl = new URL(window.location.pathname, window.location.origin);
+    pageUrl.searchParams.set('page', route.route);
+    pageUrl.searchParams.set('student-frame', '1');
+    var target = pageUrl.toString();
+    var loading = document.querySelector('#atrakExtMain [data-ext-site-loading]');
+    if (loading) loading.hidden = false;
+    frame.onload = function () {
+      try {
+        var doc = frame.contentDocument;
+        var child = frame.contentWindow;
+        if (!doc || !doc.head || !doc.body) throw new Error('محتوای صفحه بارگذاری نشد.');
+        if (!doc.getElementById('atrakStudentFrameStyle')) {
+          var style = doc.createElement('style');
+          style.id = 'atrakStudentFrameStyle';
+          style.textContent =
+            'html,body{height:auto!important;min-height:0!important;margin:0!important;padding:0!important;overflow-x:hidden!important;background:#f4f7fc!important;}' +
+            '.top-navbar,.atrak-second-navbar,#pageNavigationBar,.main-footer,.copyright-bar,#atrakSeoStaticContent,#studentLmsAccessNotice,.chat-toggle-floating,.consultation-toggle-floating,#atrakMobileToolsDock,.floating-top-button,#floatingTopButton,.atrak-route-trigger,#atrakRouteOpen,#atrakVirtualLabLauncher,#atrakMathCenterLauncher,#atrakEngineeringCalculatorLauncher,#atrakCalendarLauncher,#atrakAgeLauncher,#atrakAiLauncher,[data-atrak-notification-button],#atrakExternalStudentEntry{display:none!important;}' +
+            '#mainAppContent{width:100%!important;max-width:none!important;margin:0!important;padding:clamp(12px,2vw,24px)!important;min-height:0!important;height:auto!important;box-sizing:border-box!important;}' +
+            'body>.main-wrapper{padding-top:0!important;}';
+          doc.head.appendChild(style);
+        }
+        var resize = function () {
+          try {
+            var height = Math.max(doc.documentElement.scrollHeight || 0, doc.body.scrollHeight || 0, 620);
+            frame.style.height = Math.min(12000, height + 24) + 'px';
+          } catch (error) {}
+        };
+        resize();
+        [180,650,1500].forEach(function (delay) { window.setTimeout(resize, delay); });
+        if (child && child.addEventListener) child.addEventListener('resize', resize, {passive:true});
+        if (child && child.MutationObserver && doc.body && !doc.body.dataset.atrakStudentResizeObserver) {
+          doc.body.dataset.atrakStudentResizeObserver = '1';
+          var resizeObserver = new child.MutationObserver(function () { window.setTimeout(resize,80); });
+          resizeObserver.observe(doc.body, {childList:true,subtree:true,attributes:true,characterData:true});
+        }
+        if (!doc.documentElement.dataset.atrakStudentLinkHandler) {
+          doc.documentElement.dataset.atrakStudentLinkHandler = '1';
+          doc.addEventListener('click', function (event) {
+            var link = event.target && event.target.closest ? event.target.closest('a[href]') : null;
+            if (!link || link.getAttribute('target') === '_blank') return;
+            try {
+              var linkUrl = new URL(link.href, child.location.href);
+              if (linkUrl.origin !== window.location.origin || !linkUrl.searchParams.has('page')) return;
+              event.preventDefault();
+              event.stopPropagation();
+              var nextRoute = linkUrl.searchParams.get('page');
+              if (typeof child.navigateTo === 'function') child.navigateTo(nextRoute);
+              else frame.src = linkUrl.toString();
+              window.setTimeout(resize,180);
+            } catch (error) {}
+          }, true);
+        }
+        if (loading) loading.hidden = true;
+        resize();
+      } catch (error) {
+        if (loading) loading.innerHTML = '<b>نمایش صفحه ممکن نشد.</b><small>صفحه را دوباره بارگذاری کن.</small>';
+        console.warn('Student embedded page setup failed:', error);
+      }
+    };
+    frame.onerror = function () {
+      if (loading) loading.innerHTML = '<b>بارگذاری صفحه انجام نشد.</b><button type="button" data-ext-action="site-page-reload">تلاش دوباره</button>';
+    };
+    if (forceReload || frame.dataset.route !== route.route || !frame.getAttribute('src')) {
+      frame.dataset.route = route.route;
+      frame.src = target;
+    }
   }
 
   function renderDashboard(view) {
