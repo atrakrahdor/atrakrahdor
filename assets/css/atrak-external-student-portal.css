@@ -1518,3 +1518,35 @@ body.atrak-ext-portal-open #atrakRouteOpen,
 body.atrak-ext-portal-open .chat-toggle-floating,
 body.atrak-ext-portal-open .consultation-toggle-floating,
 body.atrak-ext-portal-open [data-atrak-notification-button]{visibility:hidden!important;pointer-events:none!important}
+
+
+/* Dashboard-local theme repair: hard-scope palette to the student portal overlay. */
+#atrakExternalStudentPortal[data-ext-theme="dark"] .atrak-ext-shell,
+#atrakExternalStudentPortal[data-ext-theme="dark"] #atrakExtMain,
+#atrakExternalStudentPortal[data-ext-theme="dark"] .atrak-ext-dashboard {
+  background:#171b2b!important;color:#e9eaf3!important;
+}
+#atrakExternalStudentPortal[data-ext-theme="dark"] .atrak-ext-dashboard-content {
+  background:radial-gradient(ellipse at 92% 4%,rgba(180,75,136,.10),transparent 25rem),linear-gradient(180deg,#1b2032 0%,#171b2b 100%)!important;
+  color:#e9eaf3!important;
+}
+#atrakExternalStudentPortal[data-ext-theme="dark"] .atrak-ext-third-navbar,
+#atrakExternalStudentPortal[data-ext-theme="dark"] .atrak-ext-view-heading,
+#atrakExternalStudentPortal[data-ext-theme="dark"] .atrak-ext-view-content {
+  background-color:#20263a!important;border-color:rgba(255,255,255,.09)!important;color:#f0edf5!important;
+}
+#atrakExternalStudentPortal[data-ext-theme="dark"] .atrak-ext-dashboard-content :is(h1,h2,h3,h4,b,strong,label,.atrak-ext-third-crumb),
+#atrakExternalStudentPortal[data-ext-theme="dark"] .atrak-ext-dashboard-content :is(p,small,span,li) {
+  color:inherit;
+}
+#atrakExternalStudentPortal[data-ext-theme="dark"] .atrak-ext-dashboard-content :is(article,.atrak-ext-card,.atrak-ext-welcome,.atrak-ext-profile-card,.atrak-ext-support-card,.atrak-ext-plan-card,.atrak-ext-progress-card,.atrak-ext-recent-card,.atrak-ext-course-card,.atrak-ext-feature-grid article,.atrak-ext-resource-card,.atrak-ext-progress-grid article,.atrak-ext-course-summary>span) {
+  background-color:#252b40!important;border-color:rgba(255,255,255,.09)!important;color:#e9eaf3!important;
+}
+#atrakExternalStudentPortal[data-ext-theme="dark"] .atrak-ext-dashboard-content :is(input,textarea,select,button) {
+  color-scheme:dark;background-color:#252b40!important;border-color:rgba(255,255,255,.12)!important;color:#e9eaf3!important;
+}
+#atrakExternalStudentPortal[data-ext-theme="dark"] .atrak-ext-dashboard-content :is(a,.atrak-ext-course-enter) {color:#efb6d6!important;}
+#atrakExternalStudentPortal[data-ext-theme="light"] .atrak-ext-dashboard,
+#atrakExternalStudentPortal[data-ext-theme="light"] .atrak-ext-dashboard-content {
+  color-scheme:light;
+}
