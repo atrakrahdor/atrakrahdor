@@ -3465,3 +3465,204 @@ body.atrak-ext-portal-open [data-atrak-notification-button]{visibility:hidden!im
   #atrakExternalStudentPortal .atrak-ext-dashboard-site-pages-grid>button>span {width:34px;height:34px}
   #atrakExternalStudentPortal .atrak-ext-dashboard-site-pages-grid>button>span svg {width:19px;height:19px}
 }
+
+
+/* Atrak library layout refinement — remove the outer frame and restore breathing room. */
+/* Keep the library itself on the page canvas; only the individual learning
+   components should read as surfaces. Scope this to the library view only. */
+html body #mainAppContent:has(.asl2-shell) {
+  width:min(calc(100% - 48px),1480px)!important;
+  max-width:1480px!important;
+  margin:0 auto 42px!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
+html body #mainAppContent:has(.asl2-shell) > .asl2-shell,
+#atrakExternalStudentPortal #atrakExtLearningMount > .asl2-shell {
+  width:100%!important;
+  max-width:none!important;
+  margin:14px auto 48px!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
+#atrakExternalStudentPortal .atrak-ext-view-content:has(#atrakExtLearningMount) {
+  width:min(100%,1580px)!important;
+  max-width:1580px!important;
+  margin:0 auto!important;
+  padding:24px clamp(18px,2.8vw,42px) 48px!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
+#atrakExternalStudentPortal #atrakExtLearningMount {
+  width:100%!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
+
+/* Clear visual rhythm: generous section spacing without adding another frame. */
+.asl2-shell > .asl2-hero {
+  margin-bottom:26px!important;
+  border-radius:22px!important;
+}
+.asl2-shell > .asl2-direct-book-host {
+  margin:22px 0 27px!important;
+}
+.asl2-shell > .asl2-exam-entry {
+  margin:24px 0 32px!important;
+  padding:22px 24px!important;
+  border:1px solid var(--a2-line)!important;
+  border-radius:19px!important;
+  background:var(--a2-card)!important;
+  box-shadow:0 9px 24px rgba(34,24,52,.045)!important;
+}
+.asl2-shell > .asl2-continue {
+  margin:25px 0 36px!important;
+}
+.asl2-shell > .asl2-categories-wrap {
+  margin:0 0 34px!important;
+}
+.asl2-shell .asl2-section-head {
+  margin:0 0 17px!important;
+}
+.asl2-shell .asl2-section-head h2 {
+  font-size:20px!important;
+  letter-spacing:-.25px;
+}
+.asl2-shell .asl2-section-head p {
+  font-size:11px!important;
+  line-height:1.9;
+}
+.asl2-shell .asl2-categories {
+  gap:12px!important;
+}
+.asl2-shell .asl2-category {
+  min-height:68px!important;
+  padding:11px 13px!important;
+  gap:10px!important;
+  border-radius:15px!important;
+  box-shadow:0 6px 17px rgba(34,24,52,.035)!important;
+}
+.asl2-shell .asl2-category b {
+  font-size:11px!important;
+  line-height:1.7!important;
+}
+.asl2-shell .asl3-question-bank {
+  margin:25px 0 31px!important;
+  padding:22px 23px!important;
+  border:1px solid var(--a2-line)!important;
+  border-radius:19px!important;
+  background:var(--a2-card)!important;
+  box-shadow:0 8px 23px rgba(34,24,52,.04)!important;
+}
+.asl2-shell .asl3-question-tabs {
+  gap:10px!important;
+}
+.asl2-shell .asl2-status-tabs {
+  gap:8px!important;
+  margin:18px 0 13px!important;
+  padding-bottom:10px!important;
+}
+.asl2-shell .asl2-status-tabs button {
+  min-height:36px!important;
+  padding:7px 12px!important;
+  border-radius:10px!important;
+}
+.asl2-shell .asl2-toolbar {
+  gap:10px!important;
+  padding:12px!important;
+  border:1px solid var(--a2-line)!important;
+  border-radius:17px!important;
+  background:var(--a2-card)!important;
+  box-shadow:0 8px 24px rgba(34,24,52,.04)!important;
+}
+.asl2-shell .asl2-results-head {
+  margin:29px 3px 15px!important;
+}
+.asl2-shell .asl2-resource-grid {
+  gap:17px!important;
+  row-gap:20px!important;
+}
+.asl2-shell .asl2-card {
+  border-radius:18px!important;
+  box-shadow:0 8px 23px rgba(34,24,52,.045)!important;
+  transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease!important;
+}
+.asl2-shell .asl2-card:hover {
+  transform:translateY(-2px)!important;
+  box-shadow:0 13px 28px rgba(34,24,52,.075)!important;
+}
+@media(max-width:900px) {
+  html body #mainAppContent:has(.asl2-shell) {
+    width:calc(100% - 28px)!important;
+  }
+  #atrakExternalStudentPortal .atrak-ext-view-content:has(#atrakExtLearningMount) {
+    padding:18px 16px 38px!important;
+  }
+  .asl2-shell > .asl2-exam-entry {
+    padding:17px!important;
+  }
+  .asl2-shell .asl3-question-bank {
+    padding:18px!important;
+  }
+}
+@media(max-width:600px) {
+  html body #mainAppContent:has(.asl2-shell) {
+    width:calc(100% - 18px)!important;
+  }
+  #atrakExternalStudentPortal .atrak-ext-view-content:has(#atrakExtLearningMount) {
+    padding:12px 9px 30px!important;
+  }
+  .asl2-shell > .asl2-hero {
+    margin-bottom:19px!important;
+    border-radius:17px!important;
+  }
+  .asl2-shell > .asl2-exam-entry {
+    margin:17px 0 23px!important;
+    padding:14px!important;
+    border-radius:15px!important;
+  }
+  .asl2-shell > .asl2-continue {
+    margin:18px 0 26px!important;
+  }
+  .asl2-shell > .asl2-categories-wrap {
+    margin-bottom:25px!important;
+  }
+  .asl2-shell .asl2-categories {
+    gap:9px!important;
+  }
+  .asl2-shell .asl2-category {
+    min-height:58px!important;
+    padding:8px 9px!important;
+    border-radius:12px!important;
+  }
+  .asl2-shell .asl3-question-bank {
+    margin:18px 0 23px!important;
+    padding:14px!important;
+    border-radius:15px!important;
+  }
+  .asl2-shell .asl2-toolbar {
+    padding:9px!important;
+    gap:8px!important;
+    border-radius:13px!important;
+  }
+  .asl2-shell .asl2-resource-grid {
+    gap:12px!important;
+  }
+  .asl2-shell .asl2-card {
+    border-radius:14px!important;
+  }
+}
+
