@@ -460,3 +460,22 @@ html.dark-mode .atrak-responsive-announcement-footer { border-top-color: rgba(23
   }
 }
 
+
+
+/* Desktop width containment: include padding inside the announcement frame width. */
+@media (min-width:761px) {
+  html body main#mainAppContent section.atrak-announcements-shell {
+    box-sizing:border-box!important;
+    width:100%!important;
+    max-width:100%!important;
+    min-width:0!important;
+  }
+
+  html body main#mainAppContent #announcementsCarousel {
+    box-sizing:border-box!important;
+    width:100%!important;
+    max-width:100%!important;
+    min-width:0!important;
+  }
+}
+
