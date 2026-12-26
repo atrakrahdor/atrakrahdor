@@ -251,3 +251,9 @@ body.atrak-ext-portal-open { overflow: hidden !important; }
 @media (prefers-reduced-motion: reduce) {
   .atrak-ext-overlay *, .atrak-ext-overlay *:before, .atrak-ext-overlay *:after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
+
+/* Direct access to the external-student preview, without opening the official login dialog. */
+.atrak-ext-preview-menu-entry { color: #a32f73 !important; border: 1px solid rgba(163,47,115,.20) !important; background: linear-gradient(105deg, rgba(189,75,135,.075), rgba(214,190,139,.10)) !important; }
+.atrak-ext-preview-menu-entry:hover { background: rgba(189,75,135,.13) !important; }
+html[data-theme="dark"] .atrak-ext-preview-menu-entry { color: #ffd8ec !important; border-color: rgba(244,114,182,.24) !important; background: rgba(190,63,131,.16) !important; }
+.atrak-ext-preview-menu-entry:focus-visible { outline: 2px solid #ba4a89; outline-offset: 2px; }
