@@ -3346,3 +3346,122 @@ body.atrak-ext-portal-open [data-atrak-notification-button]{visibility:hidden!im
 @media(max-width:420px) {
   #atrakExternalStudentPortal .atrak-ext-dashboard .atrak-ext-course-grid {grid-template-columns:1fr!important}
 }
+
+
+/* Consistent, polished SVG icon system for every student-portal navigation item. */
+#atrakExternalStudentPortal .atrak-ext-dashboard .nav-glyph,
+#atrakExternalStudentPortal .atrak-ext-dashboard .atrak-ext-tool-glyph,
+#atrakExternalStudentPortal .atrak-ext-dashboard .atrak-ext-site-nav-icon,
+#atrakExternalStudentPortal .atrak-ext-dashboard .atrak-ext-support-option-icon,
+#atrakExternalStudentPortal .atrak-ext-dashboard .atrak-ext-side-service-icon {
+  display:inline-grid;
+  place-items:center;
+  flex:0 0 auto;
+  line-height:0;
+  overflow:hidden;
+}
+#atrakExternalStudentPortal .atrak-ext-dashboard .nav-glyph svg,
+#atrakExternalStudentPortal .atrak-ext-dashboard .atrak-ext-tool-glyph svg,
+#atrakExternalStudentPortal .atrak-ext-dashboard .atrak-ext-site-nav-icon svg,
+#atrakExternalStudentPortal .atrak-ext-dashboard .atrak-ext-support-option-icon svg,
+#atrakExternalStudentPortal .atrak-ext-dashboard .atrak-ext-side-service-icon svg,
+#atrakExternalStudentPortal .atrak-ext-dashboard .atrak-ext-topbar-date i svg,
+#atrakExternalStudentPortal .atrak-ext-dashboard-site-pages-grid>button>span svg {
+  display:block;
+  width:21px;
+  height:21px;
+  stroke:currentColor;
+  stroke-width:1.75;
+  overflow:visible;
+}
+#atrakExternalStudentPortal .atrak-ext-dashboard .nav-glyph {
+  width:34px;
+  height:34px;
+  border:1px solid rgba(112,155,210,.16);
+  border-radius:11px;
+  background:rgba(86,145,214,.10);
+}
+#atrakExternalStudentPortal .atrak-ext-dashboard .nav-glyph svg {width:18px;height:18px}
+#atrakExternalStudentPortal .atrak-ext-dashboard .atrak-ext-tool-glyph {
+  width:42px;
+  height:42px;
+  border:1px solid rgba(116,164,221,.20);
+  border-radius:13px;
+  background:rgba(104,151,216,.10);
+}
+#atrakExternalStudentPortal .atrak-ext-dashboard .atrak-ext-tool-glyph svg {width:22px;height:22px}
+#atrakExternalStudentPortal .atrak-ext-dashboard .atrak-ext-site-nav-icon {
+  width:30px;
+  height:30px;
+  border:1px solid rgba(119,163,219,.18);
+  border-radius:10px;
+  background:rgba(104,151,216,.10);
+}
+#atrakExternalStudentPortal .atrak-ext-dashboard .atrak-ext-site-nav-icon svg {width:18px;height:18px}
+#atrakExternalStudentPortal .atrak-ext-dashboard-site-pages-grid>button>span {
+  width:39px;
+  height:39px;
+  border:1px solid rgba(120,169,231,.20);
+  border-radius:12px;
+  background:rgba(93,157,230,.12);
+  color:#83bfff;
+}
+#atrakExternalStudentPortal .atrak-ext-dashboard-site-pages-grid>button>span svg {width:22px;height:22px}
+#atrakExternalStudentPortal .atrak-ext-dashboard .atrak-ext-support-option-icon {
+  width:42px;
+  height:42px;
+  margin-bottom:10px;
+  border:1px solid rgba(112,157,220,.20);
+  border-radius:13px;
+  background:rgba(93,157,230,.10);
+  color:#5d94d3;
+}
+#atrakExternalStudentPortal .atrak-ext-dashboard .atrak-ext-side-service-icon {
+  width:30px;
+  height:30px;
+  border-radius:10px;
+  background:rgba(104,151,216,.12);
+  color:#8bc5ff;
+}
+#atrakExternalStudentPortal .atrak-ext-dashboard .atrak-ext-side-service-icon svg {width:18px;height:18px}
+#atrakExternalStudentPortal .atrak-ext-dashboard .atrak-ext-topbar-date i {
+  display:inline-grid;
+  place-items:center;
+  line-height:0;
+  font-style:normal;
+}
+#atrakExternalStudentPortal .atrak-ext-dashboard .atrak-ext-topbar-date i svg {width:17px;height:17px}
+#atrakExternalStudentPortal .atrak-ext-dashboard .atrak-ext-tool-glyph,
+#atrakExternalStudentPortal .atrak-ext-dashboard .atrak-ext-site-nav-icon,
+#atrakExternalStudentPortal .atrak-ext-dashboard .atrak-ext-support-option-icon,
+#atrakExternalStudentPortal .atrak-ext-dashboard .atrak-ext-side-service-icon,
+#atrakExternalStudentPortal .atrak-ext-dashboard .nav-glyph {
+  transition:background .18s ease,border-color .18s ease,color .18s ease;
+}
+#atrakExternalStudentPortal .atrak-ext-dashboard .atrak-ext-tool-card:hover .atrak-ext-tool-glyph,
+#atrakExternalStudentPortal .atrak-ext-dashboard-site-pages-grid>button:hover>span {
+  border-color:rgba(69,145,225,.38);
+  background:rgba(89,157,235,.16);
+}
+#atrakExternalStudentPortal[data-ext-theme="white"] .atrak-ext-dashboard .nav-glyph,
+#atrakExternalStudentPortal[data-ext-theme="white"] .atrak-ext-dashboard .atrak-ext-site-nav-icon,
+#atrakExternalStudentPortal[data-ext-theme="white"] .atrak-ext-dashboard .atrak-ext-support-option-icon,
+#atrakExternalStudentPortal[data-ext-theme="white"] .atrak-ext-dashboard .atrak-ext-side-service-icon {
+  background:#f0f5fc;
+  border-color:#e2eaf5;
+  color:#52749f;
+}
+#atrakExternalStudentPortal[data-ext-theme="dark"] .atrak-ext-dashboard .nav-glyph,
+#atrakExternalStudentPortal[data-ext-theme="dark"] .atrak-ext-dashboard .atrak-ext-site-nav-icon,
+#atrakExternalStudentPortal[data-ext-theme="dark"] .atrak-ext-dashboard .atrak-ext-support-option-icon,
+#atrakExternalStudentPortal[data-ext-theme="dark"] .atrak-ext-dashboard .atrak-ext-side-service-icon {
+  background:#243650;
+  border-color:rgba(160,190,228,.16);
+  color:#a9ccf7;
+}
+@media(max-width:700px) {
+  #atrakExternalStudentPortal .atrak-ext-dashboard .atrak-ext-tool-glyph {width:37px;height:37px;border-radius:11px}
+  #atrakExternalStudentPortal .atrak-ext-dashboard .atrak-ext-tool-glyph svg {width:20px;height:20px}
+  #atrakExternalStudentPortal .atrak-ext-dashboard-site-pages-grid>button>span {width:34px;height:34px}
+  #atrakExternalStudentPortal .atrak-ext-dashboard-site-pages-grid>button>span svg {width:19px;height:19px}
+}
