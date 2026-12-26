@@ -20,7 +20,9 @@
     currentView: 'overview',
     draftName: '',
     mode: 'login',
-    lastTrigger: null
+    lastTrigger: null,
+    sharedCourseImages: null,
+    sharedCourseImagesPromise: null
   };
 
   function escapeHtml(value) {
@@ -92,8 +94,10 @@
     state.membership = null;
     state.accessStatus = 'preview';
     state.currentCourse = null;
-    if (state.profile && Number(state.profile.grade) >= 7 && Number(state.profile.grade) <= 12) renderDashboard('overview');
-    else renderOnboarding();
+    if (state.profile && Number(state.profile.grade) >= 7 && Number(state.profile.grade) <= 12) {
+      renderDashboard('overview');
+      loadSharedCourseImages();
+    } else renderOnboarding();
     var closeButton = root.querySelector('[data-ext-close]');
     if (closeButton) closeButton.focus();
   }
@@ -444,6 +448,85 @@
     return ({book:'کتاب',note:'جزوه',video:'ویدیو',question:'پرسش',link:'منبع تکمیلی'})[type] || 'منبع';
   }
 
+  function parseSharedImageMap(value) {
+    if (value && typeof value === 'object' && !Array.isArray(value)) return value;
+    try {
+      var parsed = JSON.parse(String(value || '{}'));
+      return parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed : {};
+    } catch (error) {
+      return {};
+    }
+  }
+
+  function getCourseImageStorageKey(course) {
+    var id = String(course && course.id || '');
+    var middle = id.match(/^m1-p([789])-lesson([0-9]+)$/);
+    if (middle) return 'img-m1-p' + middle[1] + '-' + middle[2];
+    // در متوسطهٔ دوم، شناسهٔ کارت LMS همان شناسهٔ درس است.
+    return String(course && (course.imageKey || course.id) || '');
+  }
+
+  function getCourseCardImage(course) {
+    var images = state.sharedCourseImages;
+    if (!images) {
+      try { images = parseSharedImageMap(localStorage.getItem('atrak_saved_images')); }
+      catch (error) { images = {}; }
+    }
+    var key = getCourseImageStorageKey(course);
+    var uploaded = String(images && images[key] || '').trim();
+    if (uploaded) {
+      try {
+        var uploadedUrl = new URL(uploaded, window.location.href);
+        var pathname = uploadedUrl.pathname.toLowerCase();
+        var isVideo = ['.mp4', '.webm', '.mov', '.m4v', '.ogg'].some(function (ext) { return pathname.endsWith(ext); });
+        if ((uploadedUrl.protocol === 'https:' || uploadedUrl.protocol === 'http:') && !isVideo) return uploadedUrl.href;
+      } catch (error) {}
+    }
+    return String(course && course.image || '');
+  }
+
+  function loadSharedCourseImages() {
+    // ابتدا cache محلی را نمایش می‌دهیم؛ سپس نسخهٔ مشترک Supabase را می‌خوانیم.
+    try {
+      state.sharedCourseImages = parseSharedImageMap(localStorage.getItem('atrak_saved_images'));
+    } catch (error) {
+      state.sharedCourseImages = {};
+    }
+    if (state.sharedCourseImagesPromise) return state.sharedCourseImagesPromise;
+
+    state.sharedCourseImagesPromise = (async function () {
+      try {
+        var projectUrl = typeof SUPABASE_URL !== 'undefined' ? String(SUPABASE_URL || '').replace(/\/$/, '') : '';
+        var publicKey = typeof SUPABASE_ANON_KEY !== 'undefined' ? String(SUPABASE_ANON_KEY || '') : '';
+        var rowId = typeof SUPABASE_ROW_ID !== 'undefined' ? String(SUPABASE_ROW_ID || 'main') : 'main';
+        if (!projectUrl || !publicKey) return;
+
+        var response = await fetch(projectUrl + '/rest/v1/site_state?id=eq.' + encodeURIComponent(rowId) + '&select=data', {
+          method: 'GET',
+          headers: { apikey: publicKey },
+          cache: 'no-store'
+        });
+        if (!response.ok) throw new Error('خواندن تصاویر مشترک درس‌ها انجام نشد: ' + response.status);
+        var rows = await response.json();
+        var data = rows && rows[0] && rows[0].data;
+        if (!data || data.images == null) return;
+
+        var raw = typeof data.images === 'string' ? data.images : JSON.stringify(data.images);
+        var images = parseSharedImageMap(raw);
+        state.sharedCourseImages = images;
+        try { localStorage.setItem('atrak_saved_images', JSON.stringify(images)); } catch (error) {}
+
+        var root = document.querySelector('#atrakExtMain .atrak-ext-dashboard');
+        if (root && state.currentView === 'courses') renderDashboard('courses');
+      } catch (error) {
+        console.warn('دریافت تصویرهای مشترک LMS برای داشبورد دانش‌آموز آزاد ناموفق بود:', error);
+      } finally {
+        state.sharedCourseImagesPromise = null;
+      }
+    })();
+    return state.sharedCourseImagesPromise;
+  }
+
   function renderCourseCards(courses) {
     if (!courses || !courses.length) {
       var field = String((state.profile || {}).field_of_study || '');
@@ -465,7 +548,7 @@
       return '<article class="atrak-ext-course-card" style="--course-card-index:' + Math.min(index, 15) + '">' +
         '<button class="atrak-ext-course-cover" type="button" data-ext-course-open data-ext-course-id="' + escapeHtml(course.id) + '" aria-label="ورود به درس ' + escapeHtml(course.name) + '">' +
           '<span class="atrak-ext-course-cover-grade">' + escapeHtml(level) + '</span>' +
-          (course.image ? '<img src="' + escapeHtml(course.image) + '" alt="تصویر کتاب ' + escapeHtml(course.name) + '" loading="lazy" decoding="async">' : '<span class="atrak-ext-course-cover-fallback" aria-hidden="true">AT</span>') +
+          (getCourseCardImage(course) ? '<img src="' + escapeHtml(getCourseCardImage(course)) + '" alt="تصویر کتاب ' + escapeHtml(course.name) + '" loading="lazy" decoding="async">' : '<span class="atrak-ext-course-cover-fallback" aria-hidden="true">AT</span>') +
           '<span class="atrak-ext-course-cover-open">مشاهدهٔ درس <b>←</b></span>' +
         '</button>' +
         '<div class="atrak-ext-course-card-body">' +
