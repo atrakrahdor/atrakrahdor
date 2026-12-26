@@ -25,6 +25,7 @@
     sharedCourseImagesPromise: null,
     newsFetchAttempted: false,
     newsFetchPromise: null,
+    newsLoading: false,
     newsRefreshTimer: null,
     newsUpdatedAt: 0,
     newsFetchError: '',
@@ -733,6 +734,7 @@
     return '';
   }
   function dashboardNewsUpdatedLabel() {
+    if (state.newsLoading) return 'در حال دریافت تازه‌ترین خبرها…';
     if (state.newsFetchError) return 'دریافت تازهٔ خبرها ناموفق بود';
     if (!state.newsUpdatedAt) return 'در انتظار دریافت آخرین خبرها';
     try { return 'آخرین دریافت: ' + new Intl.DateTimeFormat('fa-IR',{hour:'2-digit',minute:'2-digit',timeZone:'Asia/Tehran'}).format(new Date(state.newsUpdatedAt)); }
@@ -885,6 +887,7 @@
     }
     state.newsFetchAttempted = true;
     state.newsFetchError = '';
+    state.newsLoading = true;
     state.newsFetchPromise = Promise.resolve().then(function () {
       return window.loadAtrakNewsFromCloud({ migrateLegacy: false });
     }).then(function (loaded) {
@@ -897,6 +900,7 @@
       return false;
     }).finally(function () {
       state.newsFetchPromise = null;
+      state.newsLoading = false;
       var root = document.getElementById(ROOT_ID);
       if (root && root.classList.contains('is-open') && ['overview','announcements','news-detail'].indexOf(state.currentView) >= 0) {
         renderDashboard(state.currentView);
@@ -943,6 +947,33 @@
           } catch (error) {}
         };
         resize();
+        function syncEmbeddedRouteTitle() {
+          try {
+            var routeKey = new URL(child.location.href).searchParams.get('page') || 'home';
+            var routeInfo = embeddedSitePages.find(function (item) { return item.route === routeKey; });
+            var title = routeInfo ? routeInfo.title : (routeKey === 'news-detail' ? 'جزئیات خبر' : 'صفحهٔ اترک');
+            if (state.currentSitePage) {
+              state.currentSitePage.route = routeKey;
+              state.currentSitePage.title = title;
+            }
+            var pageHeading = document.querySelector('#atrakExtMain .atrak-ext-site-embed-head h1');
+            var topHeading = document.querySelector('#atrakExtMain .atrak-ext-topbar-current');
+            if (pageHeading) pageHeading.textContent = title;
+            if (topHeading) topHeading.textContent = title;
+            frame.title = title;
+          } catch (error) {}
+        }
+        if (child && child.navigateTo && !child.__atrakStudentRouteWrapped) {
+          var originalNavigateTo = child.navigateTo;
+          child.navigateTo = function () {
+            var result = originalNavigateTo.apply(this, arguments);
+            window.setTimeout(syncEmbeddedRouteTitle, 60);
+            return result;
+          };
+          child.__atrakStudentRouteWrapped = true;
+        }
+        if (child && child.addEventListener) child.addEventListener('popstate', syncEmbeddedRouteTitle);
+        syncEmbeddedRouteTitle();
         [180,650,1500].forEach(function (delay) { window.setTimeout(resize, delay); });
         if (child && child.addEventListener) child.addEventListener('resize', resize, {passive:true});
         if (child && child.MutationObserver && doc.body && !doc.body.dataset.atrakStudentResizeObserver) {
