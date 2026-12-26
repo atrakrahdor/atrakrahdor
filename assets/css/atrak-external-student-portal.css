@@ -262,10 +262,10 @@ body.atrak-ext-portal-open { overflow: hidden !important; }
 .atrak-ext-home-preview-button:hover{filter:brightness(1.05);transform:translateY(-1px)}
 .atrak-ext-home-preview-button b{font-size:16px}
 .atrak-ext-home-preview-button:focus-visible{outline:2px solid #ba4a89;outline-offset:3px}
-html[data-theme="dark"] .atrak-ext-home-preview{border-color:rgba(244,114,182,.19);background:linear-gradient(112deg,rgba(35,30,47,.97),rgba(51,30,49,.97) 58%,rgba(49,43,39,.97));box-shadow:0 10px 28px rgba(0,0,0,.12)}
-html[data-theme="dark"] .atrak-ext-home-preview h2{color:#fff0f7}
-html[data-theme="dark"] .atrak-ext-home-preview p{color:#c9b8c5}
-html[data-theme="dark"] .atrak-ext-home-preview-kicker{color:#efadd0}
+#atrakExternalStudentPortal[data-ext-theme="dark"] .atrak-ext-home-preview{border-color:rgba(244,114,182,.19);background:linear-gradient(112deg,rgba(35,30,47,.97),rgba(51,30,49,.97) 58%,rgba(49,43,39,.97));box-shadow:0 10px 28px rgba(0,0,0,.12)}
+#atrakExternalStudentPortal[data-ext-theme="dark"] .atrak-ext-home-preview h2{color:#fff0f7}
+#atrakExternalStudentPortal[data-ext-theme="dark"] .atrak-ext-home-preview p{color:#c9b8c5}
+#atrakExternalStudentPortal[data-ext-theme="dark"] .atrak-ext-home-preview-kicker{color:#efadd0}
 @media(max-width:600px){.atrak-ext-home-preview{width:calc(100% - 18px);margin:13px auto 22px;padding:15px 14px;gap:12px;border-radius:15px;align-items:stretch;flex-direction:column}.atrak-ext-home-preview-copy{align-items:flex-start}.atrak-ext-home-preview h2{font-size:15px}.atrak-ext-home-preview p{font-size:10px}.atrak-ext-home-preview-button{width:100%;min-height:41px}}
 
 
@@ -333,16 +333,16 @@ html[data-theme="dark"] .atrak-ext-home-preview-kicker{color:#efadd0}
 .atrak-ext-library-mount{min-width:0;width:100%;overflow:visible}
 .atrak-ext-library-mount .asl2-shell{max-width:none;margin:0 auto 20px}
 .atrak-ext-library-mount .asl2-hero{border-radius:17px}
-html[data-theme="dark"] .atrak-ext-course-summary>span,html[data-theme="dark"] .atrak-ext-course-card,html[data-theme="dark"] .atrak-ext-resource-card,html[data-theme="dark"] .atrak-ext-progress-grid article,html[data-theme="dark"] .atrak-ext-progress-card,html[data-theme="dark"] .atrak-ext-recent-card,html[data-theme="dark"] .atrak-ext-overview-progress{border-color:rgba(244,114,182,.15);background:#22243a}
-html[data-theme="dark"] .atrak-ext-course-summary b,html[data-theme="dark"] .atrak-ext-course-card h3,html[data-theme="dark"] .atrak-ext-resource-card h3,html[data-theme="dark"] .atrak-ext-progress-grid b,html[data-theme="dark"] .atrak-ext-recent-card h2,html[data-theme="dark"] .atrak-ext-recent-list b{color:#f9eaf2}
-html[data-theme="dark"] .atrak-ext-course-card>p,html[data-theme="dark"] .atrak-ext-resource-card p,html[data-theme="dark"] .atrak-ext-course-summary small,html[data-theme="dark"] .atrak-ext-progress-grid small{color:#b4a9ba}
-html[data-theme="dark"] .atrak-ext-resource-toolbar input,html[data-theme="dark"] .atrak-ext-resource-toolbar select,html[data-theme="dark"] .atrak-ext-recent-list button,html[data-theme="dark"] .atrak-ext-library-heading>button{border-color:rgba(244,114,182,.17);background:#292c42;color:#f5eaf2}
-html[data-theme="dark"] .atrak-ext-local-banner{background:rgba(190,63,131,.16);color:#e2bfd3}
-html[data-theme="dark"] .atrak-ext-local-banner b{color:#f1b1d1}
-html[data-theme="dark"] .atrak-ext-empty{border-color:rgba(244,114,182,.2);background:rgba(34,36,58,.65);color:#c5b7c8}
-html[data-theme="dark"] .atrak-ext-empty>b{color:#f6e8f0}
-html[data-theme="dark"] .atrak-ext-resource-type{background:rgba(190,63,131,.18);color:#f1b1d1}
-html[data-theme="dark"] .atrak-ext-course-counts span{background:#303249;color:#d4c7d7}
+#atrakExternalStudentPortal[data-ext-theme="dark"] .atrak-ext-course-summary>span,#atrakExternalStudentPortal[data-ext-theme="dark"] .atrak-ext-course-card,#atrakExternalStudentPortal[data-ext-theme="dark"] .atrak-ext-resource-card,#atrakExternalStudentPortal[data-ext-theme="dark"] .atrak-ext-progress-grid article,#atrakExternalStudentPortal[data-ext-theme="dark"] .atrak-ext-progress-card,#atrakExternalStudentPortal[data-ext-theme="dark"] .atrak-ext-recent-card,#atrakExternalStudentPortal[data-ext-theme="dark"] .atrak-ext-overview-progress{border-color:rgba(244,114,182,.15);background:#22243a}
+#atrakExternalStudentPortal[data-ext-theme="dark"] .atrak-ext-course-summary b,#atrakExternalStudentPortal[data-ext-theme="dark"] .atrak-ext-course-card h3,#atrakExternalStudentPortal[data-ext-theme="dark"] .atrak-ext-resource-card h3,#atrakExternalStudentPortal[data-ext-theme="dark"] .atrak-ext-progress-grid b,#atrakExternalStudentPortal[data-ext-theme="dark"] .atrak-ext-recent-card h2,#atrakExternalStudentPortal[data-ext-theme="dark"] .atrak-ext-recent-list b{color:#f9eaf2}
+#atrakExternalStudentPortal[data-ext-theme="dark"] .atrak-ext-course-card>p,#atrakExternalStudentPortal[data-ext-theme="dark"] .atrak-ext-resource-card p,#atrakExternalStudentPortal[data-ext-theme="dark"] .atrak-ext-course-summary small,#atrakExternalStudentPortal[data-ext-theme="dark"] .atrak-ext-progress-grid small{color:#b4a9ba}
+#atrakExternalStudentPortal[data-ext-theme="dark"] .atrak-ext-resource-toolbar input,#atrakExternalStudentPortal[data-ext-theme="dark"] .atrak-ext-resource-toolbar select,#atrakExternalStudentPortal[data-ext-theme="dark"] .atrak-ext-recent-list button,#atrakExternalStudentPortal[data-ext-theme="dark"] .atrak-ext-library-heading>button{border-color:rgba(244,114,182,.17);background:#292c42;color:#f5eaf2}
+#atrakExternalStudentPortal[data-ext-theme="dark"] .atrak-ext-local-banner{background:rgba(190,63,131,.16);color:#e2bfd3}
+#atrakExternalStudentPortal[data-ext-theme="dark"] .atrak-ext-local-banner b{color:#f1b1d1}
+#atrakExternalStudentPortal[data-ext-theme="dark"] .atrak-ext-empty{border-color:rgba(244,114,182,.2);background:rgba(34,36,58,.65);color:#c5b7c8}
+#atrakExternalStudentPortal[data-ext-theme="dark"] .atrak-ext-empty>b{color:#f6e8f0}
+#atrakExternalStudentPortal[data-ext-theme="dark"] .atrak-ext-resource-type{background:rgba(190,63,131,.18);color:#f1b1d1}
+#atrakExternalStudentPortal[data-ext-theme="dark"] .atrak-ext-course-counts span{background:#303249;color:#d4c7d7}
 @media(max-width:700px){.atrak-ext-course-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.atrak-ext-course-card{padding:12px}.atrak-ext-resource-toolbar{grid-template-columns:1fr}.atrak-ext-resource-grid{grid-template-columns:1fr}.atrak-ext-course-summary{gap:7px}.atrak-ext-course-summary>span{padding:10px}.atrak-ext-course-summary b{font-size:16px}.atrak-ext-progress-grid{gap:7px}.atrak-ext-progress-grid article{padding:11px}.atrak-ext-progress-grid b{font-size:18px}}
 @media(max-width:420px){.atrak-ext-course-grid{grid-template-columns:1fr}.atrak-ext-course-card{padding:14px}.atrak-ext-course-summary small{font-size:8px}.atrak-ext-recent-list button{align-items:flex-start;flex-direction:column}}
 
@@ -736,32 +736,32 @@ body.atrak-ext-portal-open .asl2-detail-modal,body.atrak-ext-portal-open .asl2-p
 .atrak-ext-dashboard ::selection{background:rgba(190,95,151,.2);color:#27324b}
 
 /* Dark mode — restrained midnight/navy surface with Atrak pink accents. */
-html[data-theme="dark"] .atrak-ext-dashboard{
+#atrakExternalStudentPortal[data-ext-theme="dark"] .atrak-ext-dashboard{
   --ext-ink:#f3edf4;--ext-muted:#b1aabb;
   background:#171b2d;color:#f3edf4;
 }
-html[data-theme="dark"] .atrak-ext-dashboard-content{
+#atrakExternalStudentPortal[data-ext-theme="dark"] .atrak-ext-dashboard-content{
   background:radial-gradient(ellipse at 92% 4%,rgba(163,70,126,.13),transparent 25rem),linear-gradient(180deg,#1c2033,#181c2d);
 }
-html[data-theme="dark"] .atrak-ext-third-navbar{background:rgba(28,32,51,.93);border-color:rgba(255,255,255,.07)}
-html[data-theme="dark"] .atrak-ext-third-brand b,html[data-theme="dark"] .atrak-ext-third-crumb>b{color:#f4eaf1}
-html[data-theme="dark"] .atrak-ext-third-brand small,html[data-theme="dark"] .atrak-ext-third-crumb>span{color:#a9a2b3}
-html[data-theme="dark"] .atrak-ext-third-status{border-color:rgba(255,255,255,.09);background:rgba(255,255,255,.04);color:#c3b9c8}
-html[data-theme="dark"] .atrak-ext-third-navbar .atrak-ext-icon-btn,html[data-theme="dark"] .atrak-ext-third-menu-toggle{border-color:rgba(255,255,255,.1);background:#292e45;color:#e8dce9}
-html[data-theme="dark"] .atrak-ext-courses-hero{border-color:rgba(236,156,203,.2)}
-html[data-theme="dark"] .atrak-ext-course-summary>span,html[data-theme="dark"] .atrak-ext-course-card,html[data-theme="dark"] .atrak-ext-feature-grid article,html[data-theme="dark"] .atrak-ext-welcome,html[data-theme="dark"] .atrak-ext-profile-card,html[data-theme="dark"] .atrak-ext-support-card,html[data-theme="dark"] .atrak-ext-plan-card,html[data-theme="dark"] .atrak-ext-progress-card,html[data-theme="dark"] .atrak-ext-recent-card{
+#atrakExternalStudentPortal[data-ext-theme="dark"] .atrak-ext-third-navbar{background:rgba(28,32,51,.93);border-color:rgba(255,255,255,.07)}
+#atrakExternalStudentPortal[data-ext-theme="dark"] .atrak-ext-third-brand b,#atrakExternalStudentPortal[data-ext-theme="dark"] .atrak-ext-third-crumb>b{color:#f4eaf1}
+#atrakExternalStudentPortal[data-ext-theme="dark"] .atrak-ext-third-brand small,#atrakExternalStudentPortal[data-ext-theme="dark"] .atrak-ext-third-crumb>span{color:#a9a2b3}
+#atrakExternalStudentPortal[data-ext-theme="dark"] .atrak-ext-third-status{border-color:rgba(255,255,255,.09);background:rgba(255,255,255,.04);color:#c3b9c8}
+#atrakExternalStudentPortal[data-ext-theme="dark"] .atrak-ext-third-navbar .atrak-ext-icon-btn,#atrakExternalStudentPortal[data-ext-theme="dark"] .atrak-ext-third-menu-toggle{border-color:rgba(255,255,255,.1);background:#292e45;color:#e8dce9}
+#atrakExternalStudentPortal[data-ext-theme="dark"] .atrak-ext-courses-hero{border-color:rgba(236,156,203,.2)}
+#atrakExternalStudentPortal[data-ext-theme="dark"] .atrak-ext-course-summary>span,#atrakExternalStudentPortal[data-ext-theme="dark"] .atrak-ext-course-card,#atrakExternalStudentPortal[data-ext-theme="dark"] .atrak-ext-feature-grid article,#atrakExternalStudentPortal[data-ext-theme="dark"] .atrak-ext-welcome,#atrakExternalStudentPortal[data-ext-theme="dark"] .atrak-ext-profile-card,#atrakExternalStudentPortal[data-ext-theme="dark"] .atrak-ext-support-card,#atrakExternalStudentPortal[data-ext-theme="dark"] .atrak-ext-plan-card,#atrakExternalStudentPortal[data-ext-theme="dark"] .atrak-ext-progress-card,#atrakExternalStudentPortal[data-ext-theme="dark"] .atrak-ext-recent-card{
   border-color:rgba(255,255,255,.08);background:#252a40;color:#f3edf4;
 }
-html[data-theme="dark"] .atrak-ext-course-summary b,html[data-theme="dark"] .atrak-ext-course-section-head h2,html[data-theme="dark"] .atrak-ext-course-card h3,html[data-theme="dark"] .atrak-ext-feature-grid article>b,html[data-theme="dark"] .atrak-ext-welcome-top h1,html[data-theme="dark"] .atrak-ext-recent-card h2{color:#f3eaf1}
-html[data-theme="dark"] .atrak-ext-course-cover{border-color:rgba(255,255,255,.08);background:#30344a}
-html[data-theme="dark"] .atrak-ext-course-card:hover{border-color:rgba(215,125,179,.4);background:#2a2e47}
-html[data-theme="dark"] .atrak-ext-course-enter{border-color:rgba(220,145,187,.18);background:#342b43;color:#f0c1db}
-html[data-theme="dark"] .atrak-ext-course-enter:hover{background:#a43b78;color:#fff}
-html[data-theme="dark"] .atrak-ext-course-counts span{background:#343951;color:#d0c8d6}
-html[data-theme="dark"] .atrak-ext-course-section-index{border-color:rgba(255,255,255,.09);background:#292e45;color:#c3b5c8}
-html[data-theme="dark"] .atrak-ext-view-heading h1,html[data-theme="dark"] .atrak-ext-course-section-head h2{color:#f3edf4}
-html[data-theme="dark"] .atrak-ext-profile-form input,html[data-theme="dark"] .atrak-ext-profile-form select{border-color:rgba(255,255,255,.1);background:#2c3149;color:#f5eaf2}
-html[data-theme="dark"] .atrak-ext-local-banner{border-color:rgba(225,144,191,.16);background:rgba(166,65,122,.14);color:#dfc4d4}
+#atrakExternalStudentPortal[data-ext-theme="dark"] .atrak-ext-course-summary b,#atrakExternalStudentPortal[data-ext-theme="dark"] .atrak-ext-course-section-head h2,#atrakExternalStudentPortal[data-ext-theme="dark"] .atrak-ext-course-card h3,#atrakExternalStudentPortal[data-ext-theme="dark"] .atrak-ext-feature-grid article>b,#atrakExternalStudentPortal[data-ext-theme="dark"] .atrak-ext-welcome-top h1,#atrakExternalStudentPortal[data-ext-theme="dark"] .atrak-ext-recent-card h2{color:#f3eaf1}
+#atrakExternalStudentPortal[data-ext-theme="dark"] .atrak-ext-course-cover{border-color:rgba(255,255,255,.08);background:#30344a}
+#atrakExternalStudentPortal[data-ext-theme="dark"] .atrak-ext-course-card:hover{border-color:rgba(215,125,179,.4);background:#2a2e47}
+#atrakExternalStudentPortal[data-ext-theme="dark"] .atrak-ext-course-enter{border-color:rgba(220,145,187,.18);background:#342b43;color:#f0c1db}
+#atrakExternalStudentPortal[data-ext-theme="dark"] .atrak-ext-course-enter:hover{background:#a43b78;color:#fff}
+#atrakExternalStudentPortal[data-ext-theme="dark"] .atrak-ext-course-counts span{background:#343951;color:#d0c8d6}
+#atrakExternalStudentPortal[data-ext-theme="dark"] .atrak-ext-course-section-index{border-color:rgba(255,255,255,.09);background:#292e45;color:#c3b5c8}
+#atrakExternalStudentPortal[data-ext-theme="dark"] .atrak-ext-view-heading h1,#atrakExternalStudentPortal[data-ext-theme="dark"] .atrak-ext-course-section-head h2{color:#f3edf4}
+#atrakExternalStudentPortal[data-ext-theme="dark"] .atrak-ext-profile-form input,#atrakExternalStudentPortal[data-ext-theme="dark"] .atrak-ext-profile-form select{border-color:rgba(255,255,255,.1);background:#2c3149;color:#f5eaf2}
+#atrakExternalStudentPortal[data-ext-theme="dark"] .atrak-ext-local-banner{border-color:rgba(225,144,191,.16);background:rgba(166,65,122,.14);color:#dfc4d4}
 
 /* Tablet and phone layout: the third header remains visible and the sidebar
    becomes an accessible right-side hamburger drawer instead of bottom tabs. */
@@ -875,7 +875,7 @@ html[data-theme="dark"] .atrak-ext-local-banner{border-color:rgba(225,144,191,.1
 }
 .atrak-ext-third-theme svg{width:17px;height:17px}
 .atrak-ext-third-theme:hover{color:#a53576;background:#fff5fa;border-color:#e9c8da;transform:rotate(12deg)}
-html[data-theme="dark"] .atrak-ext-third-theme{background:#292e45;border-color:rgba(255,255,255,.1);color:#e5c4d7}
+#atrakExternalStudentPortal[data-ext-theme="dark"] .atrak-ext-third-theme{background:#292e45;border-color:rgba(255,255,255,.1);color:#e5c4d7}
 @media(max-width:700px){
   .atrak-ext-third-navbar{grid-template-columns:40px minmax(0,1fr) 77px}
   .atrak-ext-dashboard-header>.atrak-ext-third-brand{flex-direction:row;align-items:center}
@@ -959,7 +959,7 @@ html[data-theme="dark"] .atrak-ext-third-theme{background:#292e45;border-color:r
 .atrak-ext-feature-grid article>button:hover{background:#1874ed!important}
 .atrak-ext-dashboard-foot{color:#94add5!important;border-color:rgba(114,157,221,.15)!important}
 .atrak-ext-dashboard-foot button{color:#f2c95a!important}
-html[data-theme="dark"] .atrak-ext-dashboard-hero{background:radial-gradient(ellipse at 15% 50%,rgba(99,165,255,.32),transparent 36%),linear-gradient(105deg,#163d7a 0%,#0b2450 54%,#174b99 100%)}
+#atrakExternalStudentPortal[data-ext-theme="dark"] .atrak-ext-dashboard-hero{background:radial-gradient(ellipse at 15% 50%,rgba(99,165,255,.32),transparent 36%),linear-gradient(105deg,#163d7a 0%,#0b2450 54%,#174b99 100%)}
 @media(max-width:700px){.atrak-ext-dashboard-hero{min-height:118px;padding:17px;border-radius:14px}.atrak-ext-dashboard-hero-art{width:75px;height:80px}.atrak-ext-dashboard-hero-art b{font-size:64px}.atrak-ext-dashboard-hero-copy h2{font-size:18px}.atrak-ext-dashboard-hero-copy p{font-size:9px}.atrak-ext-shortcut-strip{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.atrak-ext-shortcut-strip>button{min-height:83px;padding:11px}.atrak-ext-view-content{padding-top:12px!important}}
 @media(max-width:420px){.atrak-ext-dashboard-hero-art{display:none}.atrak-ext-dashboard-hero-copy h2{font-size:17px}}
 
