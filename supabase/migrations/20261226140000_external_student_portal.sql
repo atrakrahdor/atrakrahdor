@@ -83,3 +83,48 @@ grant all on table public.external_student_profiles to service_role;
 grant all on table public.external_student_memberships to service_role;
 grant all on table private.external_student_payment_orders to service_role;
 grant all on table private.external_student_discount_codes to service_role;
+
+
+-- Entitlements are tied to the exact grade/track selected in the profile.
+alter table public.external_student_memberships
+  add constraint external_student_membership_grade_field_consistency
+  check (
+    (grade between 7 and 9 and field_of_study = 'عمومی')
+    or (grade between 10 and 12 and field_of_study <> 'عمومی')
+  );
+
+do $$
+begin
+  if not exists (
+    select 1 from pg_constraint
+    where conname = 'external_student_memberships_payment_order_fk'
+      and conrelid = 'public.external_student_memberships'::regclass
+  ) then
+    alter table public.external_student_memberships
+      add constraint external_student_memberships_payment_order_fk
+      foreign key (payment_order_id)
+      references private.external_student_payment_orders(id)
+      on delete set null;
+  end if;
+end $$;
+
+create unique index if not exists external_student_memberships_payment_order_uidx
+  on public.external_student_memberships(payment_order_id)
+  where payment_order_id is not null;
+
+-- Explicit deny policies document that browser roles cannot read or write these records.
+do $$
+begin
+  if not exists (select 1 from pg_policies where schemaname='public' and tablename='external_student_profiles' and policyname='deny_direct_access_external_student_profiles') then
+    execute 'create policy deny_direct_access_external_student_profiles on public.external_student_profiles for all to anon, authenticated using (false) with check (false)';
+  end if;
+  if not exists (select 1 from pg_policies where schemaname='public' and tablename='external_student_memberships' and policyname='deny_direct_access_external_student_memberships') then
+    execute 'create policy deny_direct_access_external_student_memberships on public.external_student_memberships for all to anon, authenticated using (false) with check (false)';
+  end if;
+  if not exists (select 1 from pg_policies where schemaname='private' and tablename='external_student_payment_orders' and policyname='deny_direct_access_external_payment_orders') then
+    execute 'create policy deny_direct_access_external_payment_orders on private.external_student_payment_orders for all to anon, authenticated using (false) with check (false)';
+  end if;
+  if not exists (select 1 from pg_policies where schemaname='private' and tablename='external_student_discount_codes' and policyname='deny_direct_access_external_discount_codes') then
+    execute 'create policy deny_direct_access_external_discount_codes on private.external_student_discount_codes for all to anon, authenticated using (false) with check (false)';
+  end if;
+end $$;
