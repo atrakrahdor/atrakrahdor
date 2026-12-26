@@ -6,7 +6,7 @@
  * source of truth for the site, and this worker only handles push events.
  */
 self.addEventListener('install', function (event) {
-  self.skipWaiting();
+  event.waitUntil(self.skipWaiting());
 });
 
 self.addEventListener('activate', function (event) {
