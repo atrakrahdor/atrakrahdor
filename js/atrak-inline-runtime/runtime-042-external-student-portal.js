@@ -1140,7 +1140,18 @@
           }, true);
         }
         if (route.route === 'services' && child && typeof child.navigateTo === 'function') {
-          window.setTimeout(function () { try { child.navigateTo('services'); resize(); } catch (error) {} }, 120);
+          // The services route is a home-page anchor. Apply its special behavior
+          // only while this iframe is still on services, never after later routes.
+          var loadedRoute = '';
+          try { loadedRoute = new URL(child.location.href).searchParams.get('page') || ''; } catch (error) {}
+          if (loadedRoute === 'services') {
+            window.setTimeout(function () {
+              try {
+                var latestRoute = new URL(child.location.href).searchParams.get('page') || '';
+                if (latestRoute === 'services') { child.navigateTo('services'); resize(); }
+              } catch (error) {}
+            }, 120);
+          }
         }
         if (loading) loading.hidden = true;
         resize();
