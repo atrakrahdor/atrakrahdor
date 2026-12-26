@@ -1504,3 +1504,17 @@ html[data-theme="dark"] .atrak-ext-dashboard-hero{background:radial-gradient(ell
   .atrak-ext-announcement-image{width:83px;min-height:94px}
   .atrak-ext-announcement-image img{min-height:94px}
 }
+
+
+/* Keep the dashboard shell beneath Atrak's own app overlays so tools open in-place. */
+.atrak-ext-overlay{z-index:99900!important}
+body.atrak-ext-portal-open .atrak-ai-launcher,
+body.atrak-ext-portal-open .atrak-calendar-launcher,
+body.atrak-ext-portal-open .atrak-age-launcher,
+body.atrak-ext-portal-open #atrakEngineeringCalculatorLauncher,
+body.atrak-ext-portal-open #atrakMathCenterLauncher,
+body.atrak-ext-portal-open #atrakVirtualLabLauncher,
+body.atrak-ext-portal-open #atrakRouteOpen,
+body.atrak-ext-portal-open .chat-toggle-floating,
+body.atrak-ext-portal-open .consultation-toggle-floating,
+body.atrak-ext-portal-open [data-atrak-notification-button]{visibility:hidden!important;pointer-events:none!important}
