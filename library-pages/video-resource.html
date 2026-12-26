@@ -30,6 +30,39 @@
     footer{text-align:center;color:#8b95a6;font-size:11px;padding:0 16px 28px}
     @media(max-width:620px){.site-head{height:66px;padding:0 14px}.brand img{width:36px;height:36px}.brand-copy b{font-size:12px}.brand-copy small,.head-label{display:none}.back-btn{padding:9px 11px}main{margin:25px auto 38px}.player-shell{padding:6px;border-radius:15px}.player{border-radius:11px}.info-row{align-items:flex-start}}
     @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+  /* The standalone reader follows the student dashboard theme when launched from its library. */
+  html[data-atrak-ext-reader-theme="dark"] {
+    color-scheme:dark;
+    --navy:#e8eff9;--ink:#e7eef8;--muted:#9aabc1;--line:rgba(165,188,220,.18);--paper:#0e1727;
+    --pink:#e3a2c6;
+  }
+  html[data-atrak-ext-reader-theme="dark"] body {
+    background:radial-gradient(circle at 85% 0%,rgba(97,117,166,.18) 0,transparent 36%),#0e1727!important;
+    color:var(--ink)!important;
+  }
+  html[data-atrak-ext-reader-theme="dark"] .site-head {
+    background:rgba(17,28,47,.96)!important;border-bottom-color:var(--line)!important;
+  }
+  html[data-atrak-ext-reader-theme="dark"] .brand-copy b,
+  html[data-atrak-ext-reader-theme="dark"] h1 { color:#edf3fb!important; }
+  html[data-atrak-ext-reader-theme="dark"] .brand-copy small,
+  html[data-atrak-ext-reader-theme="dark"] .head-label,
+  html[data-atrak-ext-reader-theme="dark"] .subtitle,
+  html[data-atrak-ext-reader-theme="dark"] footer { color:#9aabc1!important; }
+  html[data-atrak-ext-reader-theme="dark"] .back-btn,
+  html[data-atrak-ext-reader-theme="dark"] .info-chip {
+    background:#1a2940!important;color:#dce7f5!important;border-color:rgba(165,188,220,.20)!important;
+  }
+  html[data-atrak-ext-reader-theme="dark"] .back-btn:hover {
+    background:#273852!important;border-color:#637b9c!important;
+  }
+  html[data-atrak-ext-reader-theme="dark"] .player-shell {
+    background:#070e1b!important;border-color:#263a56!important;box-shadow:0 22px 60px rgba(0,0,0,.32)!important;
+  }
+  html[data-atrak-ext-reader-theme="dark"] .notice {
+    background:#17253a!important;color:#c3d0e1!important;border-color:rgba(165,188,220,.18)!important;
+  }
   </style>
 </head>
 <body>
@@ -69,7 +102,14 @@
       var sourceLink = document.getElementById('openSource');
       var back = document.getElementById('backToLesson');
       var returnToStudentPortal = !!(payload && payload.returnToStudentPortal);
-      if (returnToStudentPortal) back.innerHTML = 'بازگشت به داشبورد <span aria-hidden="true">←</span>';
+      if (returnToStudentPortal) {
+        back.innerHTML = 'بازگشت به داشبورد <span aria-hidden="true">←</span>';
+        try {
+          if (localStorage.getItem('atrak-ext-dashboard-theme-v1') === 'dark') {
+            document.documentElement.setAttribute('data-atrak-ext-reader-theme', 'dark');
+          }
+        } catch (error) {}
+      }
 
       function safeSource(value) {
         try {

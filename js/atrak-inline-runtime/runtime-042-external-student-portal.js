@@ -333,6 +333,7 @@
 
   function openRecoveryPortal() {
     var root = getRoot();
+    applyDashboardTheme(getDashboardTheme());
     root.classList.add('is-open');
     root.setAttribute('aria-hidden', 'false');
     document.body.classList.add('atrak-ext-portal-open');
