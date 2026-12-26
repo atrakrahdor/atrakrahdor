@@ -1,0 +1,312 @@
+/* Atrak visual system — premium navy, warm ivory and restrained gold. */
+/* Global foundation */
+:root{
+  --atrak-ink:#18243a;
+  --atrak-navy:#17263f;
+  --atrak-navy-2:#223a58;
+  --atrak-gold:#c3a66c;
+  --atrak-gold-soft:#eadfc8;
+  --atrak-rose:#b65083;
+  --atrak-canvas:#f5f6f8;
+  --atrak-paper:#ffffff;
+  --atrak-muted:#768195;
+  --atrak-line:rgba(31,48,74,.10);
+  --atrak-elevation:0 12px 34px rgba(24,36,58,.055);
+}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{background:#f5f6f8!important;background-attachment:scroll!important;color:var(--atrak-ink)!important}
+body[data-theme="dark"]{background:#111827!important;color:#e8edf5!important}
+.bg-shapes-layer{display:none!important}
+::selection{background:#d7c49a!important;color:#17263f!important}
+a{ text-underline-offset:3px }
+button,input,select,textarea{font-family:inherit}
+:focus-visible{outline:3px solid rgba(195,166,108,.42)!important;outline-offset:3px}
+
+/* Main masthead */
+.top-navbar{
+  position:relative!important;
+  min-height:92px;
+  padding:12px clamp(16px,3vw,42px)!important;
+  gap:20px!important;
+  background:linear-gradient(112deg,#142139 0%,#1d304b 58%,#253c58 100%)!important;
+  color:#fff!important;
+  border-bottom:2px solid rgba(195,166,108,.78);
+  box-shadow:0 8px 26px rgba(16,29,49,.14)!important;
+}
+.top-navbar .nav-right,.top-navbar .nav-left{flex:1 1 0;min-width:0;gap:10px!important}
+.top-navbar .nav-right{justify-content:flex-start}
+.top-navbar .nav-left{justify-content:flex-end}
+.top-navbar .brand-container{flex:0 1 660px;min-width:0;text-align:center}
+.top-navbar .brand-title{display:flex;align-items:center;justify-content:center;gap:12px;color:#fff;font-size:clamp(15px,1.35vw,19px);font-weight:850;letter-spacing:0;text-shadow:none}
+.top-navbar .brand-sub{display:flex;justify-content:center;align-items:center;gap:7px;margin-top:3px;color:rgba(244,239,228,.78);font-size:10px;font-weight:500;line-height:1.8}
+.top-navbar .school-logo{width:53px!important;height:53px!important;max-width:53px!important;max-height:53px!important;margin:0!important;padding:4px;background:rgba(255,255,255,.97);border:1px solid rgba(195,166,108,.44);border-radius:16px!important;object-fit:contain!important}
+.nav-social-link{width:35px!important;height:35px!important;border:1px solid rgba(255,255,255,.13)!important;background:rgba(255,255,255,.075)!important;color:#f1e8d6!important;box-shadow:none!important}
+.nav-social-link:hover{background:rgba(195,166,108,.17)!important;border-color:rgba(195,166,108,.46)!important;transform:translateY(-1px)!important}
+.phone-contact{padding:7px 12px!important;border:1px solid rgba(255,255,255,.15);border-radius:11px!important;background:rgba(255,255,255,.075)!important;color:#f4efe5!important;font-size:11px!important;box-shadow:none!important}
+.header-phone-link{color:inherit!important;text-decoration:none}
+.theme-toggle-btn,.admin-quick-btn,.student-login-btn{
+  min-width:36px;min-height:36px;padding:7px 11px!important;
+  border:1px solid rgba(255,255,255,.16)!important;border-radius:11px!important;
+  background:rgba(255,255,255,.08)!important;color:#fff!important;
+  box-shadow:none!important;font-size:11px!important
+}
+.theme-toggle-btn:hover,.admin-quick-btn:hover,.student-login-btn:hover{background:rgba(195,166,108,.17)!important;border-color:rgba(195,166,108,.55)!important;transform:translateY(-1px)!important}
+.student-login-btn{background:linear-gradient(125deg,#c4a873,#a88a53)!important;border-color:transparent!important;color:#19243a!important;font-weight:850!important}
+.atrak-mobile-menu-toggle{border:1px solid rgba(255,255,255,.15)!important;border-radius:11px!important;background:rgba(255,255,255,.08)!important;color:#fff!important}
+
+/* Main navigation */
+.atrak-second-navbar{
+  position:sticky!important;top:0!important;z-index:500!important;
+  background:rgba(255,255,255,.96)!important;
+  border-bottom:1px solid rgba(31,48,74,.09)!important;
+  box-shadow:0 5px 18px rgba(22,35,55,.045)!important;
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)
+}
+.atrak-second-navbar-inner{min-height:56px!important;padding:7px clamp(12px,2.4vw,30px)!important;gap:7px!important}
+.atrak-second-navbar-links>.atrak-second-nav-item,
+.atrak-second-navbar-links>.atrak-second-dropdown>.atrak-second-nav-item{
+  min-height:38px!important;padding:8px 14px!important;
+  border:1px solid transparent!important;border-radius:10px!important;
+  background:transparent!important;color:#35435a!important;
+  font-size:11.5px!important;font-weight:750!important;
+  transition:background .18s ease,color .18s ease,border-color .18s ease!important;
+}
+.atrak-second-navbar-links>.atrak-second-nav-item:hover,
+.atrak-second-navbar-links>.atrak-second-dropdown>.atrak-second-nav-item:hover,
+.atrak-second-navbar-links>.atrak-second-dropdown.open>.atrak-second-nav-item{
+  background:#f4f0e7!important;border-color:rgba(195,166,108,.23)!important;color:#6b542d!important
+}
+.atrak-second-navbar-links .atrak-maghta-menu,
+.atrak-second-navbar-links .atrak-services-menu,
+.atrak-second-navbar-links .atrak-remote-menu{
+  border:1px solid rgba(31,48,74,.10)!important;border-radius:14px!important;
+  box-shadow:0 18px 42px rgba(18,31,51,.13)!important
+}
+.page-navigation-bar{background:rgba(255,255,255,.94)!important;border-bottom:1px solid var(--atrak-line)!important;box-shadow:0 3px 14px rgba(20,34,55,.035)!important}
+.nav-arrow-btn{border:1px solid var(--atrak-line)!important;background:#fff!important;color:#35435a!important;box-shadow:none!important}
+.nav-arrow-btn:hover:not(:disabled){background:var(--atrak-navy)!important;color:#fff!important}
+
+/* Page canvas and hierarchy */
+.main-wrapper{width:min(100%,1360px)!important;max-width:1360px!important;margin-inline:auto!important;padding:clamp(16px,2.2vw,30px) clamp(13px,2.2vw,28px)!important}
+#mainAppContent{isolation:isolate}
+#mainAppContent h1,#mainAppContent h2,#mainAppContent h3{letter-spacing:-.25px}
+#mainAppContent h1{color:#1a2941}
+#mainAppContent h2{color:#26354d}
+body[data-theme="dark"] #mainAppContent h1,
+body[data-theme="dark"] #mainAppContent h2,
+body[data-theme="dark"] #mainAppContent h3{color:#f0eaf2}
+#mainAppContent p{line-height:1.95}
+#mainAppContent .card-title{display:flex;align-items:center;gap:11px;margin-bottom:18px;color:#25344c;font-size:clamp(17px,1.6vw,21px);font-weight:850}
+#mainAppContent .card-title:after{content:"";height:2px;width:34px;border-radius:4px;background:linear-gradient(90deg,var(--atrak-gold),transparent);margin-right:auto;opacity:.85}
+.glass-card,#mainAppContent .glass-card{
+  border:1px solid rgba(35,52,77,.09)!important;border-radius:20px!important;
+  background:rgba(255,255,255,.94)!important;
+  box-shadow:0 8px 26px rgba(25,40,63,.045)!important;
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important
+}
+.glass-card:hover,#mainAppContent .glass-card:hover{transform:translateY(-2px)!important;box-shadow:0 13px 30px rgba(25,40,63,.075)!important;border-color:rgba(195,166,108,.28)!important}
+.service-card{
+  border:1px solid rgba(35,52,77,.09)!important;border-radius:18px!important;
+  background:#fff!important;box-shadow:0 7px 22px rgba(25,40,63,.045)!important;
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+  transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease!important
+}
+.service-card:hover{transform:translateY(-3px)!important;border-color:rgba(195,166,108,.42)!important;box-shadow:0 14px 28px rgba(25,40,63,.08)!important}
+.service-card-title{color:#26354d!important;font-weight:800!important}
+.img-frame-container{border:1px solid rgba(35,52,77,.09)!important;border-radius:14px!important;box-shadow:none!important;background:#f7f8fa!important}
+.btn-primary{border-radius:11px!important;background:linear-gradient(120deg,#1c304c,#294563)!important;color:#fff!important;box-shadow:0 6px 16px rgba(26,46,73,.14)!important;font-size:13px!important;font-weight:800!important}
+.btn-primary:hover{transform:translateY(-1px)!important;box-shadow:0 9px 20px rgba(26,46,73,.18)!important}
+button:not(:disabled){-webkit-tap-highlight-color:transparent}
+input,select,textarea{border-radius:10px}
+input:focus,select:focus,textarea:focus{border-color:rgba(195,166,108,.75)!important;box-shadow:0 0 0 3px rgba(195,166,108,.12)!important}
+
+/* Hero — clear, institutional and confident */
+.atrak-hero{
+  --hero-pink:#b65083!important;--hero-purple:#344e70!important;
+  min-height:clamp(420px,calc(78svh - 160px),560px)!important;
+  margin-bottom:30px!important;padding:clamp(25px,4vw,48px)!important;
+  border:1px solid rgba(195,166,108,.24)!important;border-radius:26px!important;
+  background:
+    radial-gradient(ellipse at 88% 18%,rgba(195,166,108,.16),transparent 34%),
+    radial-gradient(ellipse at 8% 85%,rgba(79,116,157,.10),transparent 35%),
+    linear-gradient(135deg,#fff 0%,#faf9f5 100%)!important;
+  box-shadow:0 18px 46px rgba(27,43,66,.065)!important
+}
+.atrak-hero h1{color:#1b2b45!important;font-size:clamp(27px,3.2vw,43px)!important;font-weight:900!important;line-height:1.55!important}
+.atrak-hero h1 span{background:linear-gradient(90deg,#a88950,#c2a66d)!important;background-clip:text!important;-webkit-background-clip:text!important}
+.atrak-hero-lead{color:#647187!important;max-width:620px!important;font-size:clamp(13px,1.15vw,15px)!important}
+.atrak-hero-eyebrow{border-color:rgba(195,166,108,.3)!important;background:#fff!important;color:#80683b!important;box-shadow:none!important}
+.atrak-hero-primary{background:linear-gradient(115deg,#1a2c46,#2c4969)!important;box-shadow:0 8px 18px rgba(25,43,68,.16)!important;border-radius:11px!important}
+.atrak-hero-primary:hover{box-shadow:0 10px 24px rgba(25,43,68,.2)!important;transform:translateY(-2px)!important}
+.atrak-hero-secondary{border-color:rgba(36,57,84,.16)!important;background:#fff!important;color:#334965!important;border-radius:11px!important}
+.atrak-hero-store-btn{color:#80683b!important;border-color:rgba(195,166,108,.4)!important}
+.atrak-hero-trust-row{color:#69768a!important}
+.atrak-hero-trust-row svg{stroke:#ad925a!important}
+.atrak-hero-visual-glow{background:linear-gradient(140deg,rgba(195,166,108,.18),rgba(76,112,150,.13))!important;filter:none!important}
+.atrak-hero-emblem{border-color:rgba(195,166,108,.27)!important;box-shadow:0 14px 32px rgba(28,44,66,.10),0 0 0 7px rgba(255,255,255,.72)!important;animation:none!important}
+
+/* Learning and service sections */
+#mainAppContent .atrak-home-learning-overview{border:1px solid rgba(35,52,77,.08)!important;border-radius:21px!important;background:#fff!important;box-shadow:0 10px 28px rgba(25,40,63,.045)!important}
+#mainAppContent .atrak-home-learning-group{border-radius:16px!important;border-color:rgba(35,52,77,.09)!important;background:#fbfbfc!important;box-shadow:none!important}
+#mainAppContent .atrak-home-learning-group li{border-color:rgba(35,52,77,.07)!important;border-radius:11px!important;background:#fff!important}
+#mainAppContent .atrak-home-learning-group li:hover{transform:translateX(-1px)!important}
+#mainAppContent .atrak-home-feature-icon{border-radius:9px!important}
+#homeServicesGrid .service-card{padding:16px!important}
+#homeServicesGrid .service-card .img-frame-container{border-radius:13px!important}
+.services-header{margin-top:34px!important;margin-bottom:20px!important}
+.services-title-text{color:#203550!important;font-weight:900!important}
+
+/* News and announcements */
+.atrak-news-section{padding:clamp(15px,2vw,23px)!important;border:1px solid rgba(35,52,77,.09)!important;border-radius:21px!important;background:#fff!important;box-shadow:0 9px 28px rgba(25,40,63,.045)!important}
+.atrak-news-header{margin-bottom:16px!important}
+.atrak-news-title{color:#1c2e49!important;font-weight:900!important}
+.atrak-news-subtitle{color:#7b8799!important}
+.atrak-news-card{border:1px solid rgba(35,52,77,.09)!important;border-radius:16px!important;background:#fff!important;box-shadow:0 5px 18px rgba(25,40,63,.04)!important;transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease!important}
+.atrak-news-card:hover{transform:translateY(-2px)!important;border-color:rgba(195,166,108,.42)!important;box-shadow:0 11px 24px rgba(25,40,63,.085)!important}
+.atrak-news-card-content{padding:15px!important}
+.atrak-news-card h3{color:#263650!important;font-weight:850!important}
+.atrak-news-card p{color:#748095!important}
+.atrak-news-image{background:#eef1f5!important}
+.atrak-news-card:hover .atrak-news-image{transform:none!important}
+.carousel-container{border:1px solid rgba(35,52,77,.09)!important;border-radius:18px!important;box-shadow:0 9px 25px rgba(25,40,63,.06)!important}
+
+/* Footer */
+.main-footer{padding:42px clamp(16px,3vw,38px) 20px!important;background:linear-gradient(150deg,#14223a 0%,#1b2e49 58%,#233a56 100%)!important;color:#f1f3f6!important;box-shadow:0 -8px 26px rgba(20,34,55,.09)!important}
+.atrak-footer-v2{border-top:2px solid rgba(195,166,108,.65)!important}
+.atrak-footer-v2 .atrak-footer-intro{color:rgba(239,242,247,.76)!important}
+.atrak-footer-v2 .footer-quick-link{border-color:rgba(255,255,255,.08)!important;background:rgba(255,255,255,.045)!important;color:#e5eaf1!important}
+.atrak-footer-v2 .footer-quick-link:hover{border-color:rgba(195,166,108,.4)!important;background:rgba(195,166,108,.09)!important;color:#fff!important}
+.atrak-footer-v2 .atrak-footer-contact-icon{background:rgba(195,166,108,.12)!important;color:#e3c88e!important}
+.copyright-bar{background:#111d31!important;color:#d9c79d!important}
+
+/* Student dashboard — unified premium workspace */
+.atrak-ext-overlay{padding:16px!important;background:rgba(11,20,35,.60)!important;-webkit-backdrop-filter:blur(7px)!important;backdrop-filter:blur(7px)!important}
+.atrak-ext-shell{width:min(1540px,100%)!important;height:calc(100dvh - 32px)!important;max-height:calc(100dvh - 32px)!important;border:1px solid rgba(255,255,255,.68)!important;border-radius:22px!important;overflow:hidden!important;background:#f5f6f8!important;box-shadow:0 28px 80px rgba(8,18,34,.28)!important}
+.atrak-ext-dashboard{--ext-ink:#1d2b42!important;--ext-muted:#788398!important;--ext-line:rgba(35,53,78,.10)!important;--ext-accent:#a98c53!important;--ext-accent-2:#c3a66c!important;--ext-sidebar:#17263f!important;--ext-sidebar-soft:#263b57!important;background:#f5f6f8!important}
+.atrak-ext-sidebar{flex-basis:264px!important;width:264px!important;padding:25px 16px 17px!important;background:linear-gradient(175deg,#14233b 0%,#1b2e49 60%,#263d59 100%)!important;box-shadow:5px 0 24px rgba(18,32,52,.08)!important}
+.atrak-ext-side-brand{padding-bottom:22px!important}
+.atrak-ext-side-profile{border-color:rgba(255,255,255,.11)!important}
+.atrak-ext-avatar{border:1px solid rgba(195,166,108,.25)!important;background:rgba(195,166,108,.12)!important;color:#e4cc98!important}
+.atrak-ext-side-nav{gap:4px!important;margin-top:20px!important}
+.atrak-ext-side-nav button{min-height:44px!important;border-radius:11px!important;color:rgba(239,243,248,.72)!important;font-size:11.5px!important}
+.atrak-ext-side-nav button:hover{background:rgba(255,255,255,.075)!important;color:#fff!important}
+.atrak-ext-side-nav button.is-active{background:linear-gradient(100deg,rgba(195,166,108,.20),rgba(255,255,255,.055))!important;box-shadow:inset -2px 0 #d3b77d!important;color:#fff!important}
+.atrak-ext-side-nav .nav-glyph{border:1px solid rgba(195,166,108,.15)!important;background:rgba(255,255,255,.055)!important;color:#dec58f!important}
+.atrak-ext-dashboard-content{background:linear-gradient(180deg,#f7f8fa 0%,#f2f4f7 100%)!important}
+.atrak-ext-dashboard-header{min-height:68px!important;padding:0 clamp(18px,3vw,38px)!important;border-bottom:1px solid rgba(35,53,78,.09)!important;background:rgba(255,255,255,.94)!important;box-shadow:0 4px 16px rgba(25,40,63,.025)!important}
+.atrak-ext-dashboard-header b{color:#5d6b80!important;font-size:10px!important;font-weight:750!important}
+.atrak-ext-dashboard-header span{color:#b09a6b!important;font-size:8px!important;letter-spacing:1.7px!important}
+.atrak-ext-view-content{width:min(1160px,calc(100% - 72px))!important;margin:34px auto 58px!important}
+.atrak-ext-dashboard-hero{min-height:170px!important;padding:30px 34px!important;border:1px solid rgba(195,166,108,.26)!important;border-radius:20px!important;background:radial-gradient(ellipse at 10% 12%,rgba(195,166,108,.23),transparent 35%),radial-gradient(ellipse at 88% 80%,rgba(95,133,173,.23),transparent 38%),linear-gradient(110deg,#14243e 0%,#1d3654 55%,#2b4965 100%)!important;box-shadow:0 14px 32px rgba(21,37,60,.13)!important}
+.atrak-ext-dashboard-hero:after{content:"";position:absolute;inset:14px;border:1px solid rgba(232,214,174,.11);border-radius:14px;pointer-events:none}
+.atrak-ext-dashboard-hero-copy h1,.atrak-ext-dashboard-hero-copy h2{color:#fff!important}
+.atrak-ext-dashboard-hero-copy p{color:rgba(240,242,246,.75)!important}
+.atrak-ext-tool-section{margin-top:28px!important}
+.atrak-ext-section-heading{margin-bottom:13px!important}
+.atrak-ext-section-heading h2{color:#253650!important;font-size:16px!important;font-weight:900!important}
+.atrak-ext-tool-card{min-height:116px!important;border:1px solid rgba(195,166,108,.20)!important;border-radius:16px!important;background:linear-gradient(150deg,#1a304c,#13243d)!important;color:#f5f1e8!important;box-shadow:0 6px 18px rgba(24,41,65,.09)!important}
+.atrak-ext-tool-card:hover{transform:translateY(-3px)!important;border-color:rgba(195,166,108,.5)!important;box-shadow:0 12px 25px rgba(24,41,65,.14)!important}
+.atrak-ext-tool-glyph{color:#dec58e!important}
+.atrak-ext-reference-panel{border-color:rgba(195,166,108,.20)!important;border-radius:18px!important;background:linear-gradient(145deg,#172b46,#213c59)!important;box-shadow:0 10px 25px rgba(20,36,58,.10)!important}
+.atrak-ext-reference-panel h2,.atrak-ext-reference-panel h3{color:#fff!important}
+.atrak-ext-news-item{border-color:rgba(195,166,108,.13)!important;border-radius:12px!important;background:rgba(255,255,255,.055)!important}
+.atrak-ext-welcome-top h1,.atrak-ext-view-heading h1{color:#1d2c44!important;font-weight:900!important;letter-spacing:-.4px!important}
+.atrak-ext-welcome-top p,.atrak-ext-view-heading p{color:#7d899b!important}
+.atrak-ext-welcome-emblem{border-color:rgba(195,166,108,.38)!important;border-radius:16px!important;background:#fffdf8!important;color:#a98d54!important}
+.atrak-ext-status-card,.atrak-ext-summary-grid article,.atrak-ext-feature-grid article,.atrak-ext-course-card,.atrak-ext-resource-card,.atrak-ext-progress-card,.atrak-ext-recent-card,.atrak-ext-profile-card,.atrak-ext-support-card,.atrak-ext-plan-card{
+  border:1px solid rgba(35,53,78,.09)!important;border-radius:16px!important;background:#fff!important;
+  box-shadow:0 6px 19px rgba(24,40,62,.035)!important
+}
+.atrak-ext-summary-grid article{padding:19px!important}
+.atrak-ext-summary-grid small{color:#8994a5!important}
+.atrak-ext-summary-grid b{color:#20314a!important;font-size:15px!important}
+.atrak-ext-feature-grid article{min-height:152px!important;padding:20px!important}
+.atrak-ext-feature-grid article>b,.atrak-ext-feature-grid article b{color:#263750!important;font-size:13px!important}
+.atrak-ext-feature-grid article span{color:#7b879a!important;line-height:1.9!important}
+.atrak-ext-feature-grid article>i{color:#ad9057!important}
+.atrak-ext-course-card{padding:17px!important}
+.atrak-ext-course-card:hover,.atrak-ext-resource-card:hover{transform:translateY(-2px)!important;border-color:rgba(195,166,108,.4)!important;box-shadow:0 11px 24px rgba(24,40,62,.07)!important}
+.atrak-ext-course-cover{border-radius:12px!important}
+.atrak-ext-primary{background:linear-gradient(115deg,#1b304b,#2c4967)!important;border-radius:11px!important;box-shadow:0 6px 15px rgba(24,41,65,.12)!important}
+.atrak-ext-third-navbar{border-bottom-color:rgba(35,53,78,.09)!important}
+.atrak-ext-topbar-theme,.atrak-ext-icon-btn{border-radius:10px!important}
+.atrak-ext-dashboard-foot{border-top-color:rgba(35,53,78,.09)!important}
+
+/* Dark mode — maintain contrast without changing layout */
+html[data-theme="dark"] body,
+body[data-theme="dark"]{background:#101827!important;color:#e7edf5!important}
+html[data-theme="dark"] .atrak-second-navbar,
+html[data-theme="dark"] .page-navigation-bar{background:rgba(20,30,47,.97)!important;border-color:rgba(255,255,255,.08)!important}
+html[data-theme="dark"] .atrak-second-navbar-links>.atrak-second-nav-item,
+html[data-theme="dark"] .atrak-second-navbar-links>.atrak-second-dropdown>.atrak-second-nav-item{color:#e1e7ef!important}
+html[data-theme="dark"] .atrak-second-navbar-links>.atrak-second-nav-item:hover,
+html[data-theme="dark"] .atrak-second-navbar-links>.atrak-second-dropdown>.atrak-second-nav-item:hover{background:rgba(195,166,108,.12)!important;color:#eed8a8!important}
+html[data-theme="dark"] #mainAppContent h1,html[data-theme="dark"] #mainAppContent h2,html[data-theme="dark"] #mainAppContent h3{color:#eef2f8!important}
+html[data-theme="dark"] .glass-card,html[data-theme="dark"] .service-card,html[data-theme="dark"] #mainAppContent .atrak-home-learning-overview{background:#1b2739!important;border-color:rgba(255,255,255,.08)!important;box-shadow:0 8px 22px rgba(0,0,0,.12)!important}
+html[data-theme="dark"] .service-card-title,html[data-theme="dark"] .atrak-news-title{color:#edf1f7!important}
+html[data-theme="dark"] .atrak-hero{border-color:rgba(195,166,108,.22)!important;background:radial-gradient(ellipse at 88% 18%,rgba(195,166,108,.12),transparent 34%),linear-gradient(135deg,#1b293d,#202d40)!important;box-shadow:0 18px 42px rgba(0,0,0,.18)!important}
+html[data-theme="dark"] .atrak-hero h1{color:#f4f0e8!important}
+html[data-theme="dark"] .atrak-hero-lead,html[data-theme="dark"] .atrak-hero-trust-row{color:#c3cbd6!important}
+html[data-theme="dark"] .atrak-hero-secondary{background:rgba(255,255,255,.06)!important;color:#e9dfc9!important;border-color:rgba(195,166,108,.25)!important}
+html[data-theme="dark"] .atrak-news-section,html[data-theme="dark"] .atrak-news-card{background:#1b2739!important;border-color:rgba(255,255,255,.08)!important}
+html[data-theme="dark"] .atrak-news-card h3{color:#edf1f7!important}
+html[data-theme="dark"] .atrak-news-card p{color:#b5bfce!important}
+html[data-theme="dark"] .main-footer{background:linear-gradient(150deg,#0d1728,#17263b 65%,#20344d)!important}
+html[data-theme="dark"] .atrak-ext-shell{background:#111a2a!important;border-color:rgba(255,255,255,.08)!important}
+html[data-theme="dark"] .atrak-ext-dashboard{background:#111a2a!important}
+html[data-theme="dark"] .atrak-ext-dashboard-content{background:linear-gradient(180deg,#131e30,#111a2a)!important}
+html[data-theme="dark"] .atrak-ext-dashboard-header{background:rgba(21,31,48,.96)!important;border-color:rgba(255,255,255,.075)!important}
+html[data-theme="dark"] .atrak-ext-dashboard-header b{color:#c2ccda!important}
+html[data-theme="dark"] .atrak-ext-welcome-top h1,html[data-theme="dark"] .atrak-ext-view-heading h1,html[data-theme="dark"] .atrak-ext-section-heading h2{color:#f1f3f7!important}
+html[data-theme="dark"] .atrak-ext-welcome-top p,html[data-theme="dark"] .atrak-ext-view-heading p{color:#aab5c5!important}
+html[data-theme="dark"] .atrak-ext-status-card,html[data-theme="dark"] .atrak-ext-summary-grid article,html[data-theme="dark"] .atrak-ext-feature-grid article,html[data-theme="dark"] .atrak-ext-course-card,html[data-theme="dark"] .atrak-ext-resource-card,html[data-theme="dark"] .atrak-ext-progress-card,html[data-theme="dark"] .atrak-ext-recent-card,html[data-theme="dark"] .atrak-ext-profile-card,html[data-theme="dark"] .atrak-ext-support-card,html[data-theme="dark"] .atrak-ext-plan-card{background:#1b293d!important;border-color:rgba(255,255,255,.075)!important;box-shadow:0 7px 20px rgba(0,0,0,.12)!important}
+html[data-theme="dark"] .atrak-ext-summary-grid b,html[data-theme="dark"] .atrak-ext-feature-grid article>b,html[data-theme="dark"] .atrak-ext-feature-grid article b{color:#eef1f6!important}
+html[data-theme="dark"] .atrak-ext-summary-grid small,html[data-theme="dark"] .atrak-ext-feature-grid article span{color:#aeb9c8!important}
+html[data-theme="dark"] .atrak-ext-dashboard-foot{border-color:rgba(255,255,255,.08)!important;color:#9eabba!important}
+html[data-theme="dark"] .atrak-ext-dashboard-foot button{color:#d8c18d!important}
+
+/* Responsive finish */
+@media(max-width:900px){
+  .top-navbar{gap:12px!important;padding:11px 15px!important}
+  .top-navbar .brand-container{flex-basis:100%;order:-1}
+  .top-navbar .nav-right,.top-navbar .nav-left{flex:1 1 auto}
+  .atrak-hero{min-height:unset!important;border-radius:20px!important}
+  .atrak-hero-content{gap:18px!important}
+  .atrak-ext-overlay{padding:8px!important}
+  .atrak-ext-shell{height:calc(100dvh - 16px)!important;max-height:calc(100dvh - 16px)!important;border-radius:17px!important}
+  .atrak-ext-sidebar{flex-basis:226px!important;width:226px!important}
+  .atrak-ext-view-content{width:calc(100% - 40px)!important}
+}
+@media(max-width:600px){
+  .top-navbar{gap:9px!important;padding:10px 12px!important}
+  .top-navbar .brand-title{font-size:14px!important;gap:8px!important}
+  .top-navbar .school-logo{width:44px!important;height:44px!important;max-width:44px!important;max-height:44px!important;border-radius:13px!important}
+  .top-navbar .brand-sub{font-size:9px!important;line-height:1.7!important}
+  .top-navbar .nav-right,.top-navbar .nav-left{gap:6px!important}
+  .phone-contact{font-size:9px!important;padding:6px 8px!important}
+  .header-phone-link{font-size:9px!important}
+  .theme-toggle-btn,.admin-quick-btn,.student-login-btn{min-width:33px!important;min-height:33px!important;padding:6px 8px!important}
+  .main-wrapper{padding:13px 10px!important}
+  .atrak-hero{padding:20px 15px!important;margin-bottom:22px!important}
+  .atrak-hero-content{grid-template-columns:1fr!important}
+  .atrak-hero-visual{min-height:170px!important;order:-1}
+  .atrak-hero-emblem-wrap{width:160px!important}
+  .atrak-hero-emblem{width:112px!important;height:112px!important}
+  .atrak-hero h1{font-size:25px!important}
+  .atrak-hero-actions{gap:8px!important}
+  .atrak-hero-actions button{min-height:43px!important;padding:9px 12px!important;font-size:11px!important}
+  .atrak-news-section{padding:14px!important;border-radius:17px!important}
+  .atrak-news-card{height:340px!important}
+  .main-footer{padding:30px 14px 18px!important}
+  .atrak-ext-overlay{padding:0!important}
+  .atrak-ext-shell{height:100dvh!important;max-height:100dvh!important;border-radius:0!important;border:0!important}
+  .atrak-ext-sidebar{flex-basis:70px!important;width:70px!important;min-width:70px!important}
+  .atrak-ext-view-content{width:calc(100% - 24px)!important;margin:20px auto 92px!important}
+  .atrak-ext-dashboard-header{padding:0 12px!important;min-height:56px!important}
+  .atrak-ext-dashboard-hero{min-height:145px!important;padding:21px 18px!important;border-radius:16px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .atrak-hero-emblem,.bg-shape{animation:none!important}
+  .service-card,.atrak-news-card,.atrak-ext-tool-card{transition:none!important}
+}
