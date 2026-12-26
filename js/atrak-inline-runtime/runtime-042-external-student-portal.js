@@ -40,6 +40,37 @@
     });
   }
 
+
+  // Dashboard-local theme: intentionally independent from the public site's theme.
+  var DASHBOARD_THEME_KEY = 'atrak-ext-dashboard-theme-v1';
+  function getDashboardTheme() {
+    try { return localStorage.getItem(DASHBOARD_THEME_KEY) === 'dark' ? 'dark' : 'light'; }
+    catch (error) { return 'light'; }
+  }
+  function applyDashboardTheme(theme) {
+    theme = theme === 'dark' ? 'dark' : 'light';
+    var root = document.getElementById(ROOT_ID);
+    if (root) root.setAttribute('data-ext-theme', theme);
+    try { localStorage.setItem(DASHBOARD_THEME_KEY, theme); } catch (error) {}
+    var icon = root && root.querySelector('.atrak-ext-topbar-theme svg');
+    if (icon) {
+      icon.innerHTML = theme === 'dark'
+        ? '<path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.5 8.5 0 1 0 20.5 14.2Z"></path>'
+        : '<circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path>';
+    }
+    var frame = root && root.querySelector('#atrakExtSiteFrame');
+    if (frame) {
+      try {
+        var doc = frame.contentDocument;
+        if (doc && doc.documentElement) {
+          doc.documentElement.setAttribute('data-theme', theme);
+          if (doc.body) doc.body.setAttribute('data-theme', theme);
+          doc.documentElement.style.colorScheme = theme;
+        }
+      } catch (error) {}
+    }
+  }
+
   function getClient() {
     if (state.client) return state.client;
     if (!window.supabase || typeof window.supabase.createClient !== 'function') {
@@ -97,6 +128,7 @@
     else if (document.activeElement && document.activeElement !== document.body) state.lastTrigger = document.activeElement;
     var root = getRoot();
     root.classList.add('is-open');
+    applyDashboardTheme(getDashboardTheme());
     root.setAttribute('aria-hidden', 'false');
     document.body.classList.add('atrak-ext-portal-open');
     if (state.newsRefreshTimer) window.clearInterval(state.newsRefreshTimer);
@@ -940,6 +972,7 @@
             'body>.main-wrapper{padding-top:0!important;}';
           doc.head.appendChild(style);
         }
+        applyDashboardTheme(getDashboardTheme());
         var resize = function () {
           try {
             var height = Math.max(doc.documentElement.scrollHeight || 0, doc.body.scrollHeight || 0, 620);
@@ -1278,7 +1311,7 @@
       if (action === 'open-site-home') { openSitePage('home','صفحهٔ اصلی اترک'); return; }
       if (action === 'site-page-back') { state.currentSitePage = null; renderDashboard(state.sitePageReturnView || 'overview'); return; }
       if (action === 'site-page-reload') { mountEmbeddedSitePage(true); return; }
-      if (action === 'theme-toggle') { if (typeof window.toggleTheme === 'function') window.toggleTheme(event); return; }
+      if (action === 'theme-toggle') { applyDashboardTheme(getDashboardTheme() === 'dark' ? 'light' : 'dark'); return; }
       if (action === 'refresh-news') { state.newsFetchAttempted = false; loadDashboardNews(true); return; }
       var featureActions = {
         'tool-ai':'ai','tool-calendar':'calendar','tool-age':'age','tool-calculator':'calculator',
