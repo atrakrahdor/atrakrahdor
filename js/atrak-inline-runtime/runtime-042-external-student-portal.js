@@ -392,12 +392,14 @@
   };
   var dashboardNavKeys = ['overview','courses','resources','progress','announcements','support','profile'];
   var embeddedSitePages = [
+    { route:'home', title:'صفحهٔ اصلی اترک', icon:'⌂' },
     { route:'maghta', title:'مقاطع تحصیلی', icon:'▤' },
+    { route:'maghta-m1', title:'متوسطهٔ اول', icon:'▧' },
+    { route:'maghta-m2', title:'متوسطهٔ دوم', icon:'▥' },
+    { route:'maghta-kardanesh', title:'شاخهٔ کاردانش', icon:'▣' },
     { route:'virtual-edu', title:'آموزش مجازی', icon:'◫' },
-    { route:'monitoring', title:'نظارت آموزشی', icon:'◉' },
     { route:'online-school', title:'مدرسه آنلاین', icon:'⌂' },
     { route:'honors', title:'افتخارات اترک', icon:'🏆' },
-    { route:'certificate', title:'گواهی و مدارک', icon:'▧' },
     { route:'store', title:'فروشگاه و خدمات', icon:'▣' },
     { route:'support-center', title:'مرکز ارتباط', icon:'☏' },
     { route:'faq', title:'سؤالات متداول', icon:'?' },
@@ -405,14 +407,8 @@
     { route:'distance-history', title:'تاریخچه آموزش از راه دور', icon:'◷' },
     { route:'report-problem', title:'گزارش مشکل', icon:'⚑' },
     { route:'news-archive', title:'آرشیو رسمی اخبار', icon:'▤' },
-    { route:'school', title:'معرفی مدرسه', icon:'⌂' },
-    { route:'footer-terms', title:'شرایط استفاده', icon:'§' },
-    { route:'footer-privacy', title:'حریم خصوصی', icon:'◈' },
-    { route:'footer-registration', title:'راهنمای ثبت‌نام', icon:'✎' },
-    { route:'footer-content-rights', title:'حقوق محتوا', icon:'©' },
-    { route:'footer-trust', title:'اعتماد و نمادها', icon:'✓' }
+    { route:'school', title:'معرفی مدرسه', icon:'⌂' }
   ];
-
   function readPreviewProfile() {
     try {
       var value = JSON.parse(localStorage.getItem(PROFILE_STORAGE_KEY) || 'null');
@@ -799,7 +795,7 @@
       dashboardTool('view-resources','▤','کتابخانه و منابع','کتاب، جزوه و ویدئو','tool-gold')+
       dashboardTool('view-courses','▶','درس‌های من','درس‌های پایه و رشته','tool-blue')+
       dashboardPageTool('virtual-edu','◫','آموزش مجازی','راهنمای آموزش آنلاین','tool-violet')+
-      dashboardPageTool('monitoring','◉','نظارت آموزشی','فرایندها و پیگیری آموزشی','tool-cyan')+
+      dashboardPageTool('maghta','◉','مقاطع تحصیلی','پایه‌ها و مسیرهای آموزشی','tool-cyan')+
       dashboardPageTool('store','▣','فروشگاه و خدمات','اشتراک‌ها و خدمات اترک','tool-teal')+
       dashboardPageTool('faq','?','سؤالات متداول','راهنمای پاسخ‌ها','tool-sky')+
       '</div></section><div class="atrak-ext-reference-grid">' +
