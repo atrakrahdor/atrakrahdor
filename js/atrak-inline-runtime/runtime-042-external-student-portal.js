@@ -44,28 +44,46 @@
   // Dashboard-local theme: intentionally independent from the public site's theme.
   var DASHBOARD_THEME_KEY = 'atrak-ext-dashboard-theme-v1';
   function getDashboardTheme() {
-    try { return localStorage.getItem(DASHBOARD_THEME_KEY) === 'dark' ? 'dark' : 'light'; }
-    catch (error) { return 'light'; }
+    try { return localStorage.getItem(DASHBOARD_THEME_KEY) === 'dark' ? 'dark' : 'white'; }
+    catch (error) { return 'white'; }
   }
   function applyDashboardTheme(theme) {
-    theme = theme === 'dark' ? 'dark' : 'light';
+    theme = theme === 'dark' ? 'dark' : 'white';
     var root = document.getElementById(ROOT_ID);
     if (root) root.setAttribute('data-ext-theme', theme);
     try { localStorage.setItem(DASHBOARD_THEME_KEY, theme); } catch (error) {}
-    var icon = root && root.querySelector('.atrak-ext-topbar-theme svg');
+    var button = root && root.querySelector('.atrak-ext-topbar-theme');
+    var icon = button && button.querySelector('svg');
     if (icon) {
       icon.innerHTML = theme === 'dark'
         ? '<path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.5 8.5 0 1 0 20.5 14.2Z"></path>'
-        : '<circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path>';
+        : '<circle cx="12" cy="12" r="4" fill="currentColor"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path>';
+    }
+    if (button) {
+      var label = theme === 'dark' ? 'تم تیره؛ برای تغییر به تم سفید کلیک کنید' : 'تم سفید؛ برای تغییر به تم تیره کلیک کنید';
+      button.setAttribute('aria-label', label);
+      button.setAttribute('title', label);
     }
     var frame = root && root.querySelector('#atrakExtSiteFrame');
     if (frame) {
       try {
         var doc = frame.contentDocument;
         if (doc && doc.documentElement) {
-          doc.documentElement.setAttribute('data-theme', theme);
-          if (doc.body) doc.body.setAttribute('data-theme', theme);
-          doc.documentElement.style.colorScheme = theme;
+          var frameTheme = theme === 'dark' ? 'dark' : 'light';
+          doc.documentElement.setAttribute('data-theme', frameTheme);
+          if (doc.body) doc.body.setAttribute('data-theme', frameTheme);
+          doc.documentElement.style.colorScheme = frameTheme;
+          var whiteStyle = doc.getElementById('atrakStudentFrameWhiteTheme');
+          if (theme === 'white') {
+            if (!whiteStyle && doc.head) {
+              whiteStyle = doc.createElement('style');
+              whiteStyle.id = 'atrakStudentFrameWhiteTheme';
+              doc.head.appendChild(whiteStyle);
+            }
+            if (whiteStyle) whiteStyle.textContent = 'html,body{background:#fff!important;background-image:none!important;}#mainAppContent{background:#fff!important;}';
+          } else if (whiteStyle) {
+            whiteStyle.remove();
+          }
         }
       } catch (error) {}
     }
@@ -1103,6 +1121,7 @@
           '<div class="atrak-ext-view-content">' + renderView(state.currentView) + '</div>' +
         '</section>' +
       '</div>';
+    applyDashboardTheme(getDashboardTheme());
     if (state.currentView === 'site-page') {
       mountEmbeddedSitePage(false);
     }
@@ -1311,7 +1330,7 @@
       if (action === 'open-site-home') { openSitePage('home','صفحهٔ اصلی اترک'); return; }
       if (action === 'site-page-back') { state.currentSitePage = null; renderDashboard(state.sitePageReturnView || 'overview'); return; }
       if (action === 'site-page-reload') { mountEmbeddedSitePage(true); return; }
-      if (action === 'theme-toggle') { applyDashboardTheme(getDashboardTheme() === 'dark' ? 'light' : 'dark'); return; }
+      if (action === 'theme-toggle') { applyDashboardTheme(getDashboardTheme() === 'dark' ? 'white' : 'dark'); return; }
       if (action === 'refresh-news') { state.newsFetchAttempted = false; loadDashboardNews(true); return; }
       var featureActions = {
         'tool-ai':'ai','tool-calendar':'calendar','tool-age':'age','tool-calculator':'calculator',
