@@ -4,7 +4,7 @@
   display:inline-flex;align-items:center;justify-content:center;gap:7px;
   min-height:34px;padding:6px 13px;border:1px solid rgba(255,255,255,.2);
   border-radius:999px;background:linear-gradient(135deg,#a21caf,#e33c96);
-  color:#fff;font:800 12px/1.5 inherit;cursor:pointer;white-space:nowrap;
+  color:#fff;font-family:inherit;font-size:12px;font-weight:800;line-height:1.5;cursor:pointer;white-space:nowrap;
   box-shadow:0 4px 12px rgba(162,28,175,.18);transition:filter .18s ease,transform .18s ease;
 }
 .anie-admin-trigger:hover{filter:brightness(1.05);transform:translateY(-1px)}
