@@ -807,7 +807,28 @@
     if (view === 'progress') return '<div class="atrak-ext-view-heading"><span class="atrak-ext-eyebrow">LEARNING ANALYTICS</span><h1>گزارش پیشرفت</h1><p>آمار مطالعه، منابع تکمیل‌شده و فعالیت‌های ثبت‌شده در این دستگاه</p></div><div class="atrak-ext-progress-grid"><article><small>منابع قابل‌شمارش</small><b>'+progress.total+'</b></article><article><small>تکمیل‌شده</small><b>'+progress.completed+'</b></article><article><small>نشان‌شده‌ها</small><b>'+progress.saved+'</b></article></div><section class="atrak-ext-progress-card"><div><b>درصد پیشرفت منابع ثبت‌شده</b><strong>'+progress.percent+'٪</strong></div><i><em style="width:'+progress.percent+'%"></em></i><small>این گزارش از وضعیت مطالعه و نشان‌کردن منابع در کتابخانه ساخته می‌شود.</small></section><section class="atrak-ext-recent-card"><h2>آخرین فعالیت‌ها</h2>'+dashboardRecent(progress)+'</section>';
     if (view === 'announcements') {
       var items=dashboardNewsItems();
-      return '<div class="atrak-ext-view-heading"><span class="atrak-ext-eyebrow">ATRAK UPDATES</span><h1>اخبار و اطلاعیه‌ها</h1><p>خبرها و اطلاعیه‌های منتشرشدهٔ رسمی اترک</p></div><section class="atrak-ext-reference-panel atrak-ext-announcement-page"><div class="atrak-ext-panel-heading"><div><span class="atrak-ext-eyebrow">LATEST NEWS</span><h2>اطلاعیه‌های منتشرشده</h2></div><button type="button" data-ext-action="refresh-news">به‌روزرسانی ↻</button></div>'+(items.length?'<div class="atrak-ext-announcement-list">'+items.map(function(x){return '<article><span class="atrak-ext-news-mark">●</span><div><b>'+escapeHtml(dashboardText(x.title,130))+'</b><p>'+escapeHtml(dashboardText(x.content||'',260))+'</p><small>'+escapeHtml(dashboardText(x.date||'',45))+'</small></div></article>';}).join('')+'</div>':dashboardNews(items))+'</section>';
+      return '<div class="atrak-ext-view-heading"><span class="atrak-ext-eyebrow">ATRAK NEWSROOM</span><h1>اخبار و اطلاعیه‌های اترک</h1><p>آخرین خبرهای منتشرشده از پایگاه رسمی اطلاع‌رسانی اترک؛ خبرها با دریافت تازه از سرور به‌روزرسانی می‌شوند.</p></div>' +
+        '<section class="atrak-ext-reference-panel atrak-ext-announcement-page">' +
+          '<div class="atrak-ext-announcement-toolbar"><label><span>جست‌وجو در خبرها</span><input id="atrakExtNewsSearch" type="search" placeholder="عنوان یا متن خبر را جست‌وجو کن…"></label>' +
+          '<div><small data-ext-news-updated>' + escapeHtml(dashboardNewsUpdatedLabel()) + '</small><button type="button" data-ext-action="refresh-news">دریافت خبرهای تازه <b>↻</b></button></div></div>' +
+          '<div class="atrak-ext-news-count"><b>' + items.length + '</b><span>خبر و اطلاعیهٔ منتشرشده</span><i>مرتب‌شده بر اساس جدیدترین تاریخ</i></div>' +
+          '<div id="atrakExtNewsResults">' + dashboardNewsList(items) + '</div>' +
+        '</section>';
+    }
+    if (view === 'news-detail') {
+      var article=state.currentNewsItem;
+      if (!article) return '<div class="atrak-ext-empty"><b>خبر موردنظر در دسترس نیست.</b><button type="button" data-ext-action="back-announcements">بازگشت به اخبار</button></div>';
+      var articleImage=dashboardNewsImage(article.image);
+      return '<div class="atrak-ext-news-detail-head"><button type="button" data-ext-action="back-announcements">← بازگشت به خبرها</button><span>ATRAK JOURNAL · گزارش رسمی اترک</span></div>' +
+        '<article class="atrak-ext-news-detail">' + (articleImage ? '<img class="atrak-ext-news-detail-image" src="' + escapeHtml(articleImage) + '" alt="' + escapeHtml(article.title) + '" decoding="async">' : '') +
+        '<div class="atrak-ext-news-detail-meta"><span>اخبار مدرسه اترک</span><i>•</i><time>' + escapeHtml(dashboardText(article.date || '',50)) + '</time></div>' +
+        '<h1>' + escapeHtml(article.title) + '</h1><div class="atrak-ext-news-detail-body">' + dashboardNewsBody(article.content || '') + '</div>' +
+        '<footer><span>مدرسه آموزش از راه دور و مهارت‌آموزی اترک</span><button type="button" data-ext-action="refresh-news">بررسی آخرین خبرها ↻</button></footer></article>';
+    }
+    if (view === 'site-page') {
+      var currentPage=state.currentSitePage || {route:'virtual-edu',title:'صفحهٔ اترک'};
+      return '<div class="atrak-ext-site-embed-head"><div><span class="atrak-ext-eyebrow">ATRAK · INTEGRATED PAGES</span><h1>' + escapeHtml(currentPage.title) + '</h1><p>صفحهٔ اصلی سایت، در همین محیط دانش‌آموزی</p></div><div><button type="button" data-ext-action="site-page-reload">بارگذاری دوباره ↻</button><button type="button" data-ext-action="site-page-back">بازگشت به داشبورد</button></div></div>' +
+        '<div class="atrak-ext-site-embed-frame-wrap"><div class="atrak-ext-site-embed-loading" data-ext-site-loading><span></span><b>در حال بارگذاری صفحهٔ اترک…</b><small>محتوای کامل صفحه داخل همین داشبورد باز می‌شود.</small></div><iframe id="atrakExtSiteFrame" title="' + escapeHtml(currentPage.title) + '" loading="eager" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>';
     }
     if (view === 'support') return '<div class="atrak-ext-view-heading"><span class="atrak-ext-eyebrow">STUDENT SUPPORT</span><h1>پشتیبانی و مشاوره</h1><p>برای راهنمایی آموزشی و پشتیبانی سامانه، مسیر مناسب را انتخاب کن.</p></div><div class="atrak-ext-support-options"><article><span>☏</span><b>پشتیبانی آنلاین</b><p>پرسش دربارهٔ امکانات سایت و مشکلات سامانه</p><button type="button" data-ext-action="tool-support">شروع گفت‌وگو ←</button></article><article><span>✦</span><b>مشاورهٔ آموزشی</b><p>ارتباط با بخش مشاورهٔ آموزشی اترک</p><button type="button" data-ext-action="tool-consultation">شروع مشاوره ←</button></article><article><span>⌁</span><b>مرکز ارتباط با اترک</b><p>پیگیری درخواست و راهنمایی دربارهٔ خدمات مدرسه</p><button type="button" data-ext-action="open-support">ورود به مرکز ارتباط ←</button></article></div>';
     if (view === 'subscription') {
@@ -1076,6 +1097,9 @@
         return;
       }
       if (action === 'back-courses') { renderDashboard(state.libraryReturnView || 'courses'); return; }
+      if (action === 'back-announcements') { state.currentNewsItem = null; renderDashboard('announcements'); return; }
+      if (action === 'site-page-back') { state.currentSitePage = null; renderDashboard(state.sitePageReturnView || 'overview'); return; }
+      if (action === 'site-page-reload') { mountEmbeddedSitePage(true); return; }
       if (action === 'theme-toggle') { if (typeof window.toggleTheme === 'function') window.toggleTheme(event); return; }
       if (action === 'refresh-news') { state.newsFetchAttempted = false; loadDashboardNews(true); return; }
       var featureActions = {
