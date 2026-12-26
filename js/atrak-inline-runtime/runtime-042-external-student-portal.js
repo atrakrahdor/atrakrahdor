@@ -312,7 +312,7 @@
         '<p class="atrak-ext-muted">بدون ورود، ایمیل، رمز عبور یا ساخت حساب؛ فقط دو گزینهٔ آموزشی را انتخاب کن.</p>' +
         '<div class="atrak-ext-message is-info">این پیش‌نمایش موقت است و اطلاعات پس از بستن یا تازه‌سازی صفحه ذخیره نمی‌شوند.</div>' +
         '<form class="atrak-ext-profile-form" data-ext-profile-form>' +
-          '<div class="atrak-ext-field-grid">'
+          '<div class="atrak-ext-field-grid">' +
             '<label class="atrak-ext-field"><span>پایهٔ تحصیلی</span><select name="grade" id="atrakExtGrade" required>' +
               [7,8,9,10,11,12].map(function (n) { return '<option value="' + n + '"' + (grade === n ? ' selected' : '') + '>پایهٔ ' + ['هفتم','هشتم','نهم','دهم','یازدهم','دوازدهم'][n-7] + '</option>'; }).join('') +
             '</select></label>' +
