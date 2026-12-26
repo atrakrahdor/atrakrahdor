@@ -976,10 +976,15 @@
         syncEmbeddedRouteTitle();
         [180,650,1500].forEach(function (delay) { window.setTimeout(resize, delay); });
         if (child && child.addEventListener) child.addEventListener('resize', resize, {passive:true});
-        if (child && child.MutationObserver && doc.body && !doc.body.dataset.atrakStudentResizeObserver) {
-          doc.body.dataset.atrakStudentResizeObserver = '1';
+        var contentRoot = doc.getElementById('mainAppContent') || doc.body;
+        if (child && child.MutationObserver && contentRoot && !contentRoot.dataset.atrakStudentResizeObserver) {
+          contentRoot.dataset.atrakStudentResizeObserver = '1';
           var resizeObserver = new child.MutationObserver(function () { window.setTimeout(resize,80); });
-          resizeObserver.observe(doc.body, {childList:true,subtree:true,attributes:true,characterData:true});
+          resizeObserver.observe(contentRoot, {childList:true,subtree:true});
+          doc.addEventListener('load', function (loadedEvent) {
+            if (loadedEvent.target && loadedEvent.target.tagName === 'IMG') resize();
+          }, true);
+          if (doc.fonts && doc.fonts.ready) doc.fonts.ready.then(resize).catch(function () {});
         }
         if (!doc.documentElement.dataset.atrakStudentLinkHandler) {
           doc.documentElement.dataset.atrakStudentLinkHandler = '1';
