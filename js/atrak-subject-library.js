@@ -549,10 +549,9 @@
       return;
     }
     var url = safeUrl(resource.url || '');
-    // Video embeds stay in the in-page preview; legacy standalone reader pages
-    // are not included in this repository and were returning GitHub Pages 404s.
+    // Use the dedicated video reader page instead of the in-page preview modal.
     if (resource.type === 'video' || resource.format === 'ویدئو' || /aparat\.com\/video\/video\/embed/i.test(url || '')) {
-      if (url) openPreview(url, resource.title, 'ویدئو');
+      if (url) storeStandaloneReader('video', resource, current.lessonId, current.lessonName);
       return;
     }
     var dedicatedPage = safePageUrl(resource.pageUrl || '');
