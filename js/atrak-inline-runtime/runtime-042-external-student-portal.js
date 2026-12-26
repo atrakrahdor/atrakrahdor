@@ -391,7 +391,14 @@
     { route:'faq', title:'سؤالات متداول', icon:'?' },
     { route:'contact-us', title:'تماس با ما', icon:'✉' },
     { route:'distance-history', title:'تاریخچه آموزش از راه دور', icon:'◷' },
-    { route:'report-problem', title:'گزارش مشکل', icon:'⚑' }
+    { route:'report-problem', title:'گزارش مشکل', icon:'⚑' },
+    { route:'news-archive', title:'آرشیو رسمی اخبار', icon:'▤' },
+    { route:'school', title:'معرفی مدرسه', icon:'⌂' },
+    { route:'footer-terms', title:'شرایط استفاده', icon:'§' },
+    { route:'footer-privacy', title:'حریم خصوصی', icon:'◈' },
+    { route:'footer-registration', title:'راهنمای ثبت‌نام', icon:'✎' },
+    { route:'footer-content-rights', title:'حقوق محتوا', icon:'©' },
+    { route:'footer-trust', title:'اعتماد و نمادها', icon:'✓' }
   ];
 
   function readPreviewProfile() {
