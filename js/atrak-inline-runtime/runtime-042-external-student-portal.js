@@ -953,7 +953,7 @@
           doc.documentElement.dataset.atrakStudentLinkHandler = '1';
           doc.addEventListener('click', function (event) {
             var link = event.target && event.target.closest ? event.target.closest('a[href]') : null;
-            if (!link || link.getAttribute('target') === '_blank') return;
+            if (!link) return;
             try {
               var linkUrl = new URL(link.href, child.location.href);
               if (linkUrl.origin !== window.location.origin || !linkUrl.searchParams.has('page')) return;
