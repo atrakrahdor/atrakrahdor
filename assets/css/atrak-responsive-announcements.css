@@ -561,3 +561,118 @@ html.dark-mode .atrak-responsive-announcement-footer { border-top-color: rgba(23
   }
 }
 
+
+
+/* Desktop announcement image frame v3 — ratio belongs to the track; absolute slides fill it. */
+@media (min-width:761px) {
+  html body main#mainAppContent #announcementsCarousel#announcementsCarousel#announcementsCarousel#announcementsCarousel {
+    display:block!important;
+    position:relative!important;
+    width:100%!important;
+    max-width:100%!important;
+    height:auto!important;
+    min-height:0!important;
+    max-height:none!important;
+    padding:0!important;
+    overflow:visible!important;
+  }
+
+  html body main#mainAppContent #announcementsCarousel#announcementsCarousel#announcementsCarousel#announcementsCarousel
+  > #carouselTrack#carouselTrack#carouselTrack#carouselTrack {
+    display:block!important;
+    position:relative!important;
+    width:100%!important;
+    min-width:0!important;
+    max-width:100%!important;
+    height:auto!important;
+    min-height:0!important;
+    max-height:none!important;
+    margin:0!important;
+    padding:0!important;
+    aspect-ratio:2048 / 744!important;
+    overflow:visible!important;
+  }
+
+  /* Absolute slide fills the track. Do not use height:auto on this element. */
+  html body main#mainAppContent #announcementsCarousel#announcementsCarousel#announcementsCarousel#announcementsCarousel
+  > #carouselTrack#carouselTrack#carouselTrack#carouselTrack > .carousel-slide {
+    position:absolute!important;
+    top:0!important;
+    right:auto!important;
+    bottom:0!important;
+    left:0!important;
+    display:block!important;
+    width:100%!important;
+    min-width:100%!important;
+    max-width:100%!important;
+    height:100%!important;
+    min-height:100%!important;
+    max-height:100%!important;
+    margin:0!important;
+    padding:0!important;
+    aspect-ratio:auto!important;
+    box-sizing:border-box!important;
+    overflow:hidden!important;
+    border-radius:20px!important;
+    clip-path:inset(0 round 20px)!important;
+    -webkit-clip-path:inset(0 round 20px)!important;
+  }
+
+  html body main#mainAppContent #announcementsCarousel#announcementsCarousel#announcementsCarousel#announcementsCarousel
+  > #carouselTrack#carouselTrack#carouselTrack#carouselTrack > .carousel-slide > .deck-card-face--front {
+    position:absolute!important;
+    inset:0!important;
+    display:block!important;
+    width:100%!important;
+    min-width:100%!important;
+    max-width:100%!important;
+    height:100%!important;
+    min-height:100%!important;
+    max-height:100%!important;
+    overflow:hidden!important;
+    border-radius:20px!important;
+  }
+
+  html body main#mainAppContent #announcementsCarousel#announcementsCarousel#announcementsCarousel#announcementsCarousel
+  > #carouselTrack#carouselTrack#carouselTrack#carouselTrack > .carousel-slide picture.atrak-announcement-picture,
+  html body main#mainAppContent #announcementsCarousel#announcementsCarousel#announcementsCarousel#announcementsCarousel
+  > #carouselTrack#carouselTrack#carouselTrack#carouselTrack > .carousel-slide .deck-card-face--front picture.atrak-announcement-picture {
+    display:block!important;
+    position:absolute!important;
+    inset:0!important;
+    width:100%!important;
+    height:100%!important;
+    overflow:hidden!important;
+  }
+
+  html body main#mainAppContent #announcementsCarousel#announcementsCarousel#announcementsCarousel#announcementsCarousel
+  > #carouselTrack#carouselTrack#carouselTrack#carouselTrack > .carousel-slide picture.atrak-announcement-picture > img,
+  html body main#mainAppContent #announcementsCarousel#announcementsCarousel#announcementsCarousel#announcementsCarousel
+  > #carouselTrack#carouselTrack#carouselTrack#carouselTrack > .carousel-slide .deck-card-face--front picture.atrak-announcement-picture > img {
+    display:block!important;
+    position:absolute!important;
+    inset:0!important;
+    width:100%!important;
+    min-width:100%!important;
+    max-width:100%!important;
+    height:100%!important;
+    min-height:100%!important;
+    max-height:100%!important;
+    margin:0!important;
+    padding:0!important;
+    border:0!important;
+    border-radius:20px!important;
+    object-fit:cover!important;
+    object-position:center center!important;
+  }
+
+  html body main#mainAppContent #announcementsCarousel#announcementsCarousel#announcementsCarousel#announcementsCarousel
+  > #carouselTrack#carouselTrack#carouselTrack#carouselTrack > .carousel-slide .img-upload-overlay {
+    position:absolute!important;
+    inset:0!important;
+    width:100%!important;
+    height:100%!important;
+    border-radius:20px!important;
+  }
+}
+
