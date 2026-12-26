@@ -267,3 +267,81 @@ html[data-theme="dark"] .atrak-ext-home-preview h2{color:#fff0f7}
 html[data-theme="dark"] .atrak-ext-home-preview p{color:#c9b8c5}
 html[data-theme="dark"] .atrak-ext-home-preview-kicker{color:#efadd0}
 @media(max-width:600px){.atrak-ext-home-preview{width:calc(100% - 18px);margin:13px auto 22px;padding:15px 14px;gap:12px;border-radius:15px;align-items:stretch;flex-direction:column}.atrak-ext-home-preview-copy{align-items:flex-start}.atrak-ext-home-preview h2{font-size:15px}.atrak-ext-home-preview p{font-size:10px}.atrak-ext-home-preview-button{width:100%;min-height:41px}}
+
+
+/* External student dashboard — connected course catalogue, library and profile. */
+.atrak-ext-course-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0 20px}
+.atrak-ext-course-summary>span{display:flex;flex-direction:column;gap:4px;padding:13px 15px;border:1px solid #e8ebf2;border-radius:13px;background:#fff}
+.atrak-ext-course-summary b{color:#26334d;font-size:19px;font-weight:900}
+.atrak-ext-course-summary small{color:#8d97a8;font-size:10px}
+.atrak-ext-course-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:13px}
+.atrak-ext-course-card{min-width:0;padding:16px;border:1px solid #e8ebf2;border-radius:15px;background:#fff;box-shadow:0 6px 20px rgba(26,35,55,.035);display:flex;flex-direction:column;gap:8px}
+.atrak-ext-course-card-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.atrak-ext-course-mark{width:37px;height:37px;display:grid;place-items:center;border-radius:12px;background:#faedf4;color:#a52f72;font-size:15px;font-weight:900}
+.atrak-ext-course-card-top small{color:#929cad;font-size:9px}
+.atrak-ext-course-card h3{margin:2px 0 0;color:#29364e;font-size:14px;font-weight:900}
+.atrak-ext-course-card>p{margin:0;color:#929cad;font-size:9px}
+.atrak-ext-course-counts{min-height:28px;display:flex;flex-wrap:wrap;gap:5px}
+.atrak-ext-course-counts span{padding:4px 7px;border-radius:7px;background:#f5f6fa;color:#778196;font-size:8px}
+.atrak-ext-course-card>button,.atrak-ext-resource-card>button{width:100%;min-height:38px;margin-top:auto;padding:0 11px;display:flex;align-items:center;justify-content:space-between;gap:8px;border:0;border-radius:9px;background:#f9edf4;color:#9e2f6d;font:inherit;font-size:10px;font-weight:900;cursor:pointer}
+.atrak-ext-course-card>button:hover,.atrak-ext-resource-card>button:hover{background:#f4dfeb}
+.atrak-ext-empty{padding:27px 20px;text-align:center;border:1px dashed #dfe3ec;border-radius:15px;background:rgba(255,255,255,.72);color:#7d8799}
+.atrak-ext-empty>span{display:block;margin-bottom:8px;color:#b24b83;font-size:22px}
+.atrak-ext-empty>b{display:block;color:#34415a;font-size:13px}
+.atrak-ext-empty>p{margin:7px 0 13px;color:#8a94a5;font-size:10px;line-height:1.9}
+.atrak-ext-empty>button{min-height:36px;padding:0 13px;border:1px solid #ead8e2;border-radius:9px;background:#fff;color:#9f3472;font:inherit;font-size:10px;font-weight:800;cursor:pointer}
+.atrak-ext-local-note{margin:16px 0 0;color:#9aa3b1;font-size:9px;line-height:1.9}
+.atrak-ext-resource-toolbar{display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:10px;margin:17px 0}
+.atrak-ext-resource-toolbar label{display:flex;flex-direction:column;gap:5px;color:#788398;font-size:9px;font-weight:800}
+.atrak-ext-resource-toolbar input,.atrak-ext-resource-toolbar select{width:100%;min-height:40px;padding:0 11px;border:1px solid #e6e9f0;border-radius:9px;background:#fff;color:#34415a;font:inherit;font-size:10px;outline:none}
+.atrak-ext-resource-toolbar input:focus,.atrak-ext-resource-toolbar select:focus{border-color:#c66a9a;box-shadow:0 0 0 3px rgba(190,63,131,.08)}
+.atrak-ext-resource-total{margin:3px 0 12px;color:#8c96a7;font-size:10px}
+.atrak-ext-resource-total b{color:#a32f73;font-size:13px}
+.atrak-ext-resource-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:11px}
+.atrak-ext-resource-card{padding:14px;border:1px solid #e8ebf2;border-radius:13px;background:#fff;display:flex;flex-direction:column;gap:7px;min-width:0}
+.atrak-ext-resource-type{width:max-content;padding:4px 8px;border-radius:7px;background:#f7edf3;color:#a43b76;font-size:8px;font-weight:900}
+.atrak-ext-resource-card h3{margin:0;color:#2c3951;font-size:12px;font-weight:900;line-height:1.7}
+.atrak-ext-resource-card p{margin:0;color:#738097;font-size:9px}
+.atrak-ext-resource-card small{margin-bottom:5px;color:#9ca5b3;font-size:8px}
+.atrak-ext-progress-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0}
+.atrak-ext-progress-grid article{padding:15px;border:1px solid #e8ebf2;border-radius:13px;background:#fff;display:flex;flex-direction:column;gap:5px}
+.atrak-ext-progress-grid small{color:#909bad;font-size:9px}
+.atrak-ext-progress-grid b{color:#27354d;font-size:22px;font-weight:900}
+.atrak-ext-progress-card,.atrak-ext-recent-card{margin-top:13px;padding:17px;border:1px solid #e8ebf2;border-radius:14px;background:#fff}
+.atrak-ext-progress-card>div{display:flex;align-items:center;justify-content:space-between;gap:10px;color:#47536b;font-size:10px}
+.atrak-ext-progress-card strong{color:#a32f73;font-size:16px}
+.atrak-ext-progress-card>i,.atrak-ext-overview-progress>i{display:block;height:8px;margin:12px 0 8px;border-radius:20px;background:#f0eaf0;overflow:hidden}
+.atrak-ext-progress-card>i em,.atrak-ext-overview-progress>i em{display:block;height:100%;border-radius:20px;background:linear-gradient(90deg,#a32f73,#d88eae)}
+.atrak-ext-progress-card>small{color:#929cad;font-size:9px;line-height:1.8}
+.atrak-ext-recent-card h2{margin:0 0 12px;color:#34415a;font-size:13px}
+.atrak-ext-recent-list{display:flex;flex-direction:column;gap:7px}
+.atrak-ext-recent-list button{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 11px;border:1px solid #edf0f4;border-radius:9px;background:#fff;text-align:right;cursor:pointer}
+.atrak-ext-recent-list button>span{display:flex;flex-direction:column;gap:3px;min-width:0}
+.atrak-ext-recent-list b{color:#3a465e;font-size:10px}
+.atrak-ext-recent-list small{color:#9ba4b2;font-size:8px}
+.atrak-ext-recent-list i{flex:0 0 auto;color:#a43b76;font-size:9px;font-style:normal}
+.atrak-ext-local-banner{display:flex;align-items:center;gap:11px;margin:15px 0;padding:12px 14px;border-radius:11px;background:#f8edf3;color:#7e5871;font-size:9px;line-height:1.8}
+.atrak-ext-local-banner b{flex:0 0 auto;color:#a22f70;font-size:10px}
+.atrak-ext-overview-progress{margin:16px 0 20px;padding:14px 15px;border:1px solid #e8ebf2;border-radius:12px;background:#fff}
+.atrak-ext-overview-progress>div{display:flex;justify-content:space-between;gap:10px;color:#526078;font-size:10px}
+.atrak-ext-overview-progress>div span{color:#a13b75}
+.atrak-ext-secondary-action{width:100%;min-height:39px;margin-top:12px;padding:0 12px;display:flex;align-items:center;justify-content:space-between;border:1px solid #e9d8e2;border-radius:9px;background:#fff8fc;color:#a12f70;font:inherit;font-size:10px;font-weight:800;cursor:pointer}
+.atrak-ext-danger-action{min-height:37px;margin-top:14px;padding:0 12px;border:1px solid #f0d8dd;border-radius:9px;background:#fff8f8;color:#a64b5b;font:inherit;font-size:9px;font-weight:800;cursor:pointer}
+.atrak-ext-library-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 14px;padding:0 2px}
+.atrak-ext-library-heading>span{color:#9ca5b4;font-size:8px;letter-spacing:1.4px;direction:ltr}
+.atrak-ext-library-heading>button{min-height:35px;padding:0 11px;border:1px solid #e8ebf2;border-radius:9px;background:#fff;color:#5d6980;font:inherit;font-size:9px;font-weight:800;cursor:pointer}
+.atrak-ext-library-mount{min-width:0;width:100%;overflow:visible}
+.atrak-ext-library-mount .asl2-shell{max-width:none;margin:0 auto 20px}
+.atrak-ext-library-mount .asl2-hero{border-radius:17px}
+html[data-theme="dark"] .atrak-ext-course-summary>span,html[data-theme="dark"] .atrak-ext-course-card,html[data-theme="dark"] .atrak-ext-resource-card,html[data-theme="dark"] .atrak-ext-progress-grid article,html[data-theme="dark"] .atrak-ext-progress-card,html[data-theme="dark"] .atrak-ext-recent-card,html[data-theme="dark"] .atrak-ext-overview-progress{border-color:rgba(244,114,182,.15);background:#22243a}
+html[data-theme="dark"] .atrak-ext-course-summary b,html[data-theme="dark"] .atrak-ext-course-card h3,html[data-theme="dark"] .atrak-ext-resource-card h3,html[data-theme="dark"] .atrak-ext-progress-grid b,html[data-theme="dark"] .atrak-ext-recent-card h2,html[data-theme="dark"] .atrak-ext-recent-list b{color:#f9eaf2}
+html[data-theme="dark"] .atrak-ext-course-card>p,html[data-theme="dark"] .atrak-ext-resource-card p,html[data-theme="dark"] .atrak-ext-course-summary small,html[data-theme="dark"] .atrak-ext-progress-grid small{color:#b4a9ba}
+html[data-theme="dark"] .atrak-ext-resource-toolbar input,html[data-theme="dark"] .atrak-ext-resource-toolbar select,html[data-theme="dark"] .atrak-ext-recent-list button,html[data-theme="dark"] .atrak-ext-library-heading>button{border-color:rgba(244,114,182,.17);background:#292c42;color:#f5eaf2}
+html[data-theme="dark"] .atrak-ext-local-banner{background:rgba(190,63,131,.16);color:#e2bfd3}
+html[data-theme="dark"] .atrak-ext-local-banner b{color:#f1b1d1}
+html[data-theme="dark"] .atrak-ext-empty{border-color:rgba(244,114,182,.2);background:rgba(34,36,58,.65);color:#c5b7c8}
+html[data-theme="dark"] .atrak-ext-empty>b{color:#f6e8f0}
+html[data-theme="dark"] .atrak-ext-resource-type{background:rgba(190,63,131,.18);color:#f1b1d1}
+html[data-theme="dark"] .atrak-ext-course-counts span{background:#303249;color:#d4c7d7}
+@media(max-width:700px){.atrak-ext-course-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.atrak-ext-course-card{padding:12px}.atrak-ext-resource-toolbar{grid-template-columns:1fr}.atrak-ext-resource-grid{grid-template-columns:1fr}.atrak-ext-course-summary{gap:7px}.atrak-ext-course-summary>span{padding:10px}.atrak-ext-course-summary b{font-size:16px}.atrak-ext-progress-grid{gap:7px}.atrak-ext-progress-grid article{padding:11px}.atrak-ext-progress-grid b{font-size:18px}}
+@media(max-width:420px){.atrak-ext-course-grid{grid-template-columns:1fr}.atrak-ext-course-card{padding:14px}.atrak-ext-course-summary small{font-size:8px}.atrak-ext-recent-list button{align-items:flex-start;flex-direction:column}}
