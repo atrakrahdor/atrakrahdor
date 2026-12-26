@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#101a30">
+  <title>پخش فیلم آموزشی | اترک</title>
+  <style>
+    :root{color-scheme:light;--navy:#101a30;--ink:#17243a;--muted:#758197;--line:#e6eaf0;--paper:#f4f6fa;--pink:#d98ba7}
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;background:radial-gradient(circle at 85% 0%,#e9edf8 0,transparent 34%),var(--paper);font-family:Tahoma,Arial,sans-serif;color:var(--ink)}
+    a{color:inherit;text-decoration:none}
+    .site-head{height:76px;background:rgba(255,255,255,.92);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 clamp(16px,5vw,68px);gap:18px}
+    .brand{display:flex;align-items:center;gap:11px;min-width:0}.brand img{width:42px;height:42px;object-fit:contain}.brand-copy{display:grid;gap:3px}.brand-copy b{font-size:14px;letter-spacing:.08em;color:var(--navy)}.brand-copy small{font-size:10px;color:var(--muted);letter-spacing:.1em}
+    .head-actions{display:flex;align-items:center;gap:10px}.head-label{color:var(--muted);font-size:12px}
+    .back-btn{border:1px solid #dfe4ec;background:#fff;border-radius:12px;padding:10px 15px;font:inherit;font-size:12px;font-weight:700;color:var(--navy);cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
+    .back-btn:hover{background:#f8eaf0;border-color:#e4bed0;transform:translateY(-1px)}
+    main{width:min(1120px,calc(100% - 32px));margin:42px auto 60px}
+    .intro{margin-bottom:20px}.eyebrow{display:inline-flex;align-items:center;gap:8px;color:#b56e8b;font-size:10px;font-weight:700;letter-spacing:.14em}.eyebrow:before{content:"";width:20px;height:1px;background:var(--pink)}
+    h1{font-size:clamp(22px,3vw,34px);line-height:1.55;margin:9px 0 7px;color:var(--navy)}.subtitle{color:var(--muted);font-size:13px;line-height:1.9;margin:0}
+    .player-shell{background:#0b1220;border:1px solid #1e2c47;border-radius:22px;padding:10px;box-shadow:0 22px 60px rgba(18,30,54,.14)}
+    .player{position:relative;overflow:hidden;border-radius:15px;background:#070c16;aspect-ratio:16/9;display:grid;place-items:center}
+    .player video,.player iframe{width:100%;height:100%;border:0;display:block;background:#070c16}.player video{object-fit:contain}
+    .empty{color:#dbe2ef;text-align:center;padding:26px;line-height:2}.empty b{display:block;font-size:16px;margin-bottom:8px}.empty span{font-size:12px;color:#aab5c8}
+    .info-row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;padding:18px 4px 0;color:var(--muted);font-size:12px}.info-chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 12px}
+    .source-link{display:inline-flex;align-items:center;gap:8px;color:#a85c7d;font-weight:700}
+    .notice{margin-top:22px;padding:15px 17px;border:1px solid #e8d9e1;background:#fff9fc;border-radius:14px;color:#786879;font-size:12px;line-height:2}
+    footer{text-align:center;color:#8b95a6;font-size:11px;padding:0 16px 28px}
+    @media(max-width:620px){.site-head{height:66px;padding:0 14px}.brand img{width:36px;height:36px}.brand-copy b{font-size:12px}.brand-copy small,.head-label{display:none}.back-btn{padding:9px 11px}main{margin:25px auto 38px}.player-shell{padding:6px;border-radius:15px}.player{border-radius:11px}.info-row{align-items:flex-start}}
+    @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+  </style>
+</head>
+<body>
+  <header class="site-head">
+    <a class="brand" href="../index.html" aria-label="بازگشت به سایت اترک">
+      <img src="../assets/images/atrak-school-logo.webp" alt="لوگوی اترک">
+      <span class="brand-copy"><b>ATRAK</b><small>LEARNING PORTAL</small></span>
+    </a>
+    <div class="head-actions"><span class="head-label">کتابخانهٔ آموزشی اترک</span><button class="back-btn" id="backToLesson" type="button">بازگشت به درس <span aria-hidden="true">←</span></button></div>
+  </header>
+  <main>
+    <section class="intro">
+      <span class="eyebrow">ATRAK · VIDEO LESSON</span>
+      <h1 id="videoTitle">فیلم آموزشی</h1>
+      <p class="subtitle" id="videoSubtitle">در حال آماده‌سازی پخش‌کننده…</p>
+    </section>
+    <section class="player-shell" aria-label="پخش‌کنندهٔ فیلم آموزشی">
+      <div class="player" id="videoPlayer"><div class="empty"><b>در حال بارگذاری فیلم…</b><span>لطفاً کمی صبر کنید.</span></div></div>
+    </section>
+    <div class="info-row">
+      <span class="info-chip" id="lessonInfo">کتابخانهٔ آموزشی اترک</span>
+      <a class="source-link" id="openSource" href="#" target="_blank" rel="noopener noreferrer" hidden>مشاهده در منبع اصلی ↗</a>
+    </div>
+    <aside class="notice">برای نمایش فیلم، اتصال اینترنت لازم است. اگر پخش‌کنندهٔ میزبان اجازهٔ نمایش در سایت را ندهد، از پیوند «مشاهده در منبع اصلی» استفاده کنید.</aside>
+  </main>
+  <footer>مدرسهٔ آموزش از راه دور و مهارت‌آموزی اترک · ATRAk</footer>
+  <script>
+    (function () {
+      'use strict';
+      var KEY = 'atrak_library_standalone_reader_v1';
+      var payload = null;
+      try { payload = JSON.parse(sessionStorage.getItem(KEY) || 'null'); } catch (error) {}
+      var title = document.getElementById('videoTitle');
+      var subtitle = document.getElementById('videoSubtitle');
+      var player = document.getElementById('videoPlayer');
+      var lessonInfo = document.getElementById('lessonInfo');
+      var sourceLink = document.getElementById('openSource');
+      var back = document.getElementById('backToLesson');
+
+      function safeSource(value) {
+        try {
+          var u = new URL(String(value || ''), window.location.href);
+          if (u.protocol !== 'https:' && u.protocol !== 'http:') return '';
+          return u.href;
+        } catch (error) { return ''; }
+      }
+      function makeFrame(src, label) {
+        var frame = document.createElement('iframe');
+        frame.src = src;
+        frame.title = label || 'فیلم آموزشی اترک';
+        frame.loading = 'eager';
+        frame.referrerPolicy = 'strict-origin-when-cross-origin';
+        frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+        frame.allowFullscreen = true;
+        frame.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-presentation allow-forms allow-popups');
+        player.replaceChildren(frame);
+      }
+      function showUnavailable(message) {
+        var box = document.createElement('div');
+        var heading = document.createElement('b');
+        var detail = document.createElement('span');
+        box.className = 'empty';
+        heading.textContent = 'فیلم در دسترس نیست';
+        detail.textContent = message;
+        box.append(heading, detail);
+        player.replaceChildren(box);
+      }
+
+      if (!payload || payload.kind !== 'video' || !safeSource(payload.url)) {
+        title.textContent = 'فیلم آموزشی در دسترس نیست';
+        subtitle.textContent = 'اطلاعات پخش برای این صفحه پیدا نشد. از کتابخانهٔ درس دوباره فیلم را انتخاب کنید.';
+        showUnavailable('پیوند فیلم یا اطلاعات کتابخانه دریافت نشد.');
+      } else {
+        var rawUrl = safeSource(payload.url);
+        var url = new URL(rawUrl);
+        title.textContent = payload.title || 'فیلم آموزشی';
+        subtitle.textContent = [payload.lessonName || '', payload.chapter ? 'جلسهٔ ' + payload.chapter : ''].filter(Boolean).join(' · ') || 'پخش اختصاصی فیلم آموزشی';
+        lessonInfo.textContent = (payload.lessonName || 'کتابخانهٔ آموزشی اترک') + (payload.lessonId ? ' · ' + payload.lessonId : '');
+        sourceLink.href = rawUrl;
+        sourceLink.hidden = false;
+
+        var videoId = '';
+        if (url.hostname === 'youtu.be') {
+          videoId = url.pathname.split('/').filter(Boolean)[0] || '';
+        } else if (url.hostname.includes('youtube.com')) {
+          videoId = url.searchParams.get('v') || '';
+          var pathParts = url.pathname.split('/').filter(Boolean);
+          if (!videoId && (pathParts[0] === 'embed' || pathParts[0] === 'shorts')) videoId = pathParts[1] || '';
+        }
+        var isYouTubeId = /^[A-Za-z0-9_-]{6,}$/.test(videoId);
+        var driveParts = url.pathname.split('/').filter(Boolean);
+        var driveIndex = driveParts.indexOf('d');
+        var driveId = url.hostname === 'drive.google.com' && driveIndex >= 0 ? driveParts[driveIndex + 1] : '';
+        var videoExts = ['.mp4', '.webm', '.ogg', '.mov', '.m4v'];
+        var isDirectVideo = videoExts.some(function (ext) { return url.pathname.toLowerCase().endsWith(ext); });
+
+        if (isYouTubeId) {
+          makeFrame('https://www.youtube-nocookie.com/embed/' + videoId, title.textContent);
+        } else if (driveId) {
+          makeFrame('https://drive.google.com/file/d/' + encodeURIComponent(driveId) + '/preview', title.textContent);
+        } else if (url.hostname === 'aparat.com' || url.hostname.endsWith('.aparat.com')) {
+          makeFrame(rawUrl, title.textContent);
+        } else if (isDirectVideo) {
+          var video = document.createElement('video');
+          video.controls = true;
+          video.playsInline = true;
+          video.preload = 'metadata';
+          video.src = rawUrl;
+          player.replaceChildren(video);
+        } else if (url.hostname === window.location.hostname) {
+          var localVideo = document.createElement('video');
+          localVideo.controls = true;
+          localVideo.playsInline = true;
+          localVideo.preload = 'metadata';
+          localVideo.src = rawUrl;
+          player.replaceChildren(localVideo);
+        } else {
+          showUnavailable('این میزبان امکان پخش درون‌سایتی را نداد؛ پیوند منبع اصلی در دسترس است.');
+        }
+      }
+
+      back.addEventListener('click', function () {
+        if (window.history.length > 1) window.history.back();
+        else window.location.href = '../index.html';
+      });
+    })();
+  </script>
+</body>
+</html>
