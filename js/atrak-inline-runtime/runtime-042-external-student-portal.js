@@ -633,21 +633,24 @@
   function installHomePreviewEntry() {
     var host = document.getElementById('mainAppContent');
     if (!host) return;
-    var hero = host.querySelector('#atrakHero');
-    if (!hero || document.getElementById('atrakExternalStudentEntry')) return;
-    var section = document.createElement('section');
-    section.id = 'atrakExternalStudentEntry';
-    section.className = 'atrak-ext-home-preview';
-    section.setAttribute('dir', 'rtl');
-    section.setAttribute('aria-labelledby', 'atrakExtHomePreviewTitle');
-    section.innerHTML =
-      '<div class="atrak-ext-home-preview-copy"><span class="atrak-ext-home-preview-kicker">ATRAK · OPEN LEARNING</span>' +
-      '<h2 id="atrakExtHomePreviewTitle">دانش‌آموز آزاد هستی؟</h2>' +
-      '<p>پایه و رشتهٔ تحصیلی‌ات را انتخاب کن و پیش‌نمایش فضای آموزشی اترک را ببین.</p></div>' +
-      '<button type="button" class="atrak-ext-home-preview-button" aria-haspopup="dialog"><span>انتخاب پایه و رشته</span><b aria-hidden="true">←</b></button>';
-    var button = section.querySelector('button');
-    button.addEventListener('click', function () { openPortal(button); });
-    hero.insertAdjacentElement('afterend', section);
+    var storeSection = host.querySelector('.atrak-home-store-entry');
+    if (!storeSection) return;
+    var section = document.getElementById('atrakExternalStudentEntry');
+    if (!section) {
+      section = document.createElement('section');
+      section.id = 'atrakExternalStudentEntry';
+      section.className = 'atrak-ext-home-preview';
+      section.setAttribute('dir', 'rtl');
+      section.setAttribute('aria-labelledby', 'atrakExtHomePreviewTitle');
+      section.innerHTML =
+        '<div class="atrak-ext-home-preview-copy"><span class="atrak-ext-home-preview-kicker">ATRAK · OPEN LEARNING</span>' +
+        '<h2 id="atrakExtHomePreviewTitle">دانش‌آموز آزاد هستی؟</h2>' +
+        '<p>پایه و رشتهٔ تحصیلی‌ات را انتخاب کن و پیش‌نمایش فضای آموزشی اترک را ببین.</p></div>' +
+        '<button type="button" class="atrak-ext-home-preview-button" aria-haspopup="dialog"><span>انتخاب پایه و رشته</span><b aria-hidden="true">←</b></button>';
+      var button = section.querySelector('button');
+      button.addEventListener('click', function () { openPortal(button); });
+    }
+    if (storeSection.nextElementSibling !== section) storeSection.insertAdjacentElement('afterend', section);
   }
 
   function boot() {
