@@ -1,194 +1,91 @@
 /*
- * Atrak Smooth Theme Reveal — performance revision.
- * Uses one CSS-animated circle clip on the View Transition snapshot.
- * No per-frame JavaScript, polygon generation, SVG filters, or layout reads.
+ * Atrak theme controller — direct and synchronous.
+ * Keeps the main site and the external student dashboard on the same theme state.
  */
 (function () {
   'use strict';
 
-  var REVEAL_DURATION = 1480;
-  var ICON_DURATION = 1480;
-  var isChanging = false;
-  var safetyTimer = null;
-  var activeIcon = null;
-  var activeButton = null;
-
-  function prefersReducedMotion() {
-    try {
-      return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-    } catch (error) {
-      return false;
-    }
-  }
-
   function currentTheme() {
-    var theme = document.body && document.body.getAttribute('data-theme');
-    if (!theme) theme = document.documentElement.getAttribute('data-theme');
-    return theme === 'dark' ? 'dark' : 'light';
+    var bodyTheme = document.body && document.body.getAttribute('data-theme');
+    var rootTheme = document.documentElement && document.documentElement.getAttribute('data-theme');
+    if (bodyTheme === 'dark' || rootTheme === 'dark') return 'dark';
+    if (bodyTheme === 'light' || rootTheme === 'light') return 'light';
+    try {
+      return localStorage.getItem('atrak_theme') === 'dark' ? 'dark' : 'light';
+    } catch (error) {
+      return 'light';
+    }
   }
 
-  function getTrigger(event) {
-    var button = event && event.currentTarget;
-    if (!button || !button.matches || !button.matches('.theme-toggle-btn, .compact-theme-toggle')) {
-      button = document.activeElement;
-    }
-    if (!button || !button.matches || !button.matches('.theme-toggle-btn, .compact-theme-toggle')) {
-      var buttons = document.querySelectorAll('.theme-toggle-btn, .compact-theme-toggle');
-      for (var i = 0; i < buttons.length; i += 1) {
-        var rect = buttons[i].getBoundingClientRect();
-        var style = window.getComputedStyle(buttons[i]);
-        if (rect.width > 0 && rect.height > 0 && style.display !== 'none' && style.visibility !== 'hidden') {
-          button = buttons[i];
-          break;
-        }
-      }
-    }
-    return button || null;
-  }
-
-  function setRevealGeometry(button) {
-    var width = Math.max(1, window.innerWidth);
-    var height = Math.max(1, window.innerHeight);
-    var x = width / 2;
-    var y = height / 2;
-
-    if (button) {
-      var rect = button.getBoundingClientRect();
-      if (rect.width > 0 && rect.height > 0) {
-        x = rect.left + rect.width / 2;
-        y = rect.top + rect.height / 2;
-      }
-    }
-
-    var farX = Math.max(x, width - x);
-    var farY = Math.max(y, height - y);
-    /* Extra radius keeps the edge safely outside every viewport corner. */
-    var radius = Math.ceil(Math.hypot(farX, farY) + 24);
-    var root = document.documentElement;
-
-    root.style.setProperty('--atrak-theme-reveal-x', x.toFixed(1) + 'px');
-    root.style.setProperty('--atrak-theme-reveal-y', y.toFixed(1) + 'px');
-    root.style.setProperty('--atrak-theme-reveal-radius', radius + 'px');
-    /* Tiny radial overshoot/settle gives the edge a soft wave-like finish. */
-    root.style.setProperty('--atrak-theme-reveal-over', Math.ceil(radius * 1.012) + 'px');
-    root.style.setProperty('--atrak-theme-reveal-settle', Math.ceil(radius * 0.998) + 'px');
-  }
-
-  function applyAndPersist(theme) {
+  function applyAndSave(theme) {
     theme = theme === 'dark' ? 'dark' : 'light';
-    try { localStorage.setItem('atrak_theme', theme); } catch (error) { /* storage may be blocked */ }
+    try { localStorage.setItem('atrak_theme', theme); } catch (error) {}
 
-    if (typeof window.applyTheme === 'function') {
-      window.applyTheme(theme);
-    } else {
-      document.documentElement.setAttribute('data-theme', theme);
-      if (document.body) document.body.setAttribute('data-theme', theme);
-      document.documentElement.style.colorScheme = theme;
+    /* The original application function also updates both header icons. */
+    try {
+      if (typeof window.applyTheme === 'function') window.applyTheme(theme);
+    } catch (error) {
+      console.warn('Atrak applyTheme fallback was used.', error);
     }
+
+    /* Always set both roots, even if an older UI helper throws. */
+    var root = document.documentElement;
+    if (root) {
+      root.setAttribute('data-theme', theme);
+      root.style.colorScheme = theme;
+    }
+    if (document.body) document.body.setAttribute('data-theme', theme);
 
     var meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.setAttribute('content', theme === 'dark' ? '#160b20' : '#f9e8f1');
 
+    /* Keep the dashboard's own toggle icon in sync with the global theme. */
+    document.querySelectorAll('.atrak-ext-topbar-theme').forEach(function (button) {
+      var svg = button.querySelector('svg');
+      if (svg) {
+        svg.innerHTML = theme === 'dark'
+          ? '<path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.7 8.7 0 1 0 20.5 14.2Z"></path>'
+          : '<circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path>';
+      }
+      button.setAttribute('aria-label', theme === 'dark' ? 'تغییر به پوسته روشن' : 'تغییر به پوسته تاریک');
+      button.setAttribute('title', theme === 'dark' ? 'تغییر به پوسته روشن' : 'تغییر به پوسته تاریک');
+    });
+
     try {
-      if (typeof state !== 'undefined' && state && state.isAdmin === true && typeof syncStateToCloud === 'function') {
+      if (typeof state !== 'undefined' && state && state.isAdmin === true &&
+          typeof syncStateToCloud === 'function') {
         syncStateToCloud();
       }
-    } catch (error) {
-      console.warn('Atrak theme cloud sync was skipped.', error);
-    }
+    } catch (error) {}
   }
 
-  function cleanup() {
-    if (safetyTimer) {
-      window.clearTimeout(safetyTimer);
-      safetyTimer = null;
+  window.toggleTheme = function toggleAtrakTheme(event) {
+    var nextTheme = currentTheme() === 'dark' ? 'light' : 'dark';
+    applyAndSave(nextTheme);
+
+    var target = event && event.target;
+    var button = target && target.closest
+      ? target.closest('#themeToggleBtn, .theme-toggle-btn, #compactThemeToggleBtn, .compact-theme-toggle, .atrak-ext-topbar-theme, [data-theme-toggle], [data-ext-action="theme-toggle"]')
+      : null;
+    if (!button && event && event.currentTarget &&
+        event.currentTarget.matches &&
+        event.currentTarget.matches('#themeToggleBtn, .theme-toggle-btn, #compactThemeToggleBtn, .compact-theme-toggle, .atrak-ext-topbar-theme')) {
+      button = event.currentTarget;
     }
-
-    var root = document.documentElement;
-    root.classList.remove('atrak-theme-reveal-active');
-    root.style.removeProperty('--atrak-theme-reveal-x');
-    root.style.removeProperty('--atrak-theme-reveal-y');
-    root.style.removeProperty('--atrak-theme-reveal-radius');
-    root.style.removeProperty('--atrak-theme-reveal-over');
-    root.style.removeProperty('--atrak-theme-reveal-settle');
-
-    if (activeIcon) {
-      activeIcon.style.removeProperty('view-transition-name');
-      activeIcon.classList.remove('atrak-theme-icon-live-morph');
-      activeIcon = null;
+    if (button) {
+      button.classList.remove('atrak-theme-toggle-running');
+      void button.offsetWidth;
+      button.classList.add('atrak-theme-toggle-running');
+      window.setTimeout(function () { button.classList.remove('atrak-theme-toggle-running'); }, 180);
     }
-    if (activeButton) {
-      activeButton.classList.remove('atrak-theme-toggle-running');
-      activeButton = null;
-    }
-    isChanging = false;
-  }
-
-  function fallbackChange(theme, icon) {
-    isChanging = true;
-    activeIcon = icon || null;
-    if (activeIcon) activeIcon.classList.add('atrak-theme-icon-live-morph');
-    applyAndPersist(theme);
-    safetyTimer = window.setTimeout(cleanup, ICON_DURATION + 80);
-  }
-
-  window.toggleTheme = function toggleAtrakThemeSmoothReveal(event) {
-    if (isChanging) return;
-
-    var nextTheme = currentTheme() === 'light' ? 'dark' : 'light';
-    var button = getTrigger(event);
-    var icon = button && button.querySelector ? button.querySelector('.theme-icon-svg') : null;
-    var supportsViewTransition = typeof document.startViewTransition === 'function';
-
-    if (!supportsViewTransition || prefersReducedMotion()) {
-      fallbackChange(nextTheme, icon);
-      return;
-    }
-
-    isChanging = true;
-    activeButton = button;
-    activeIcon = icon;
-    if (activeButton) activeButton.classList.add('atrak-theme-toggle-running');
-
-    var root = document.documentElement;
-    setRevealGeometry(button);
-    root.classList.add('atrak-theme-reveal-active');
-    if (icon) icon.style.setProperty('view-transition-name', 'atrak-theme-toggle-icon');
-
-    var transition;
-    try {
-      transition = document.startViewTransition(function () {
-        applyAndPersist(nextTheme);
-      });
-    } catch (error) {
-      applyAndPersist(nextTheme);
-      cleanup();
-      return;
-    }
-
-    safetyTimer = window.setTimeout(function () {
-      if (currentTheme() !== nextTheme) applyAndPersist(nextTheme);
-      cleanup();
-    }, REVEAL_DURATION + 1800);
-
-    if (transition.finished && typeof transition.finished.then === 'function') {
-      transition.finished.then(cleanup).catch(function () {
-        if (currentTheme() !== nextTheme) applyAndPersist(nextTheme);
-        cleanup();
-      });
-    } else if (transition.ready && typeof transition.ready.catch === 'function') {
-      transition.ready.catch(function () {
-        if (currentTheme() !== nextTheme) applyAndPersist(nextTheme);
-        cleanup();
-      });
-    }
+    return false;
   };
 
-  /* Keep the browser chrome colour aligned with the saved theme on first load. */
+  /* Match the browser UI to the saved theme without waiting for a click. */
   try {
     var initial = currentTheme();
     document.documentElement.style.colorScheme = initial;
-    var initialMeta = document.querySelector('meta[name="theme-color"]');
-    if (initialMeta) initialMeta.setAttribute('content', initial === 'dark' ? '#160b20' : '#f9e8f1');
-  } catch (error) { /* no-op */ }
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', initial === 'dark' ? '#160b20' : '#f9e8f1');
+  } catch (error) {}
 })();

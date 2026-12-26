@@ -1,7 +1,12 @@
-/* ATRAK — bundled local Persian-capable font.
-   Prefer the bundled font so the site does not depend on an externally installed
-   Vazirmatn font. Keep Vazirmatn as a secondary option when available.
-   font-display: swap prevents text from remaining invisible during font loading. */
+/* Atrak typography: self-hosted Vazirmatn variable font (weights 100–900).
+   The local fallback remains available when the primary file cannot be fetched. */
+@font-face {
+  font-family: "Vazirmatn";
+  src: url("../fonts/Vazirmatn-Variable.woff2?v=atrak-vazirmatn-local-20261226-1") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
 @font-face {
   font-family: "AtrakOfflineArabic";
   src: url("../fonts/atrak-offline-arabic-400.woff2?v=fontfallback-fixed-20261226-1") format("woff2");
@@ -31,9 +36,9 @@
   font-display: swap;
 }
 :root {
-  --font-family: "AtrakOfflineArabic", "Vazirmatn", Tahoma, sans-serif;
+  --font-family: "Vazirmatn", "AtrakOfflineArabic", Tahoma, sans-serif;
 }
 html,
 body {
-  font-family: "AtrakOfflineArabic", "Vazirmatn", Tahoma, sans-serif !important;
+  font-family: "Vazirmatn", "AtrakOfflineArabic", Tahoma, sans-serif !important;
 }
