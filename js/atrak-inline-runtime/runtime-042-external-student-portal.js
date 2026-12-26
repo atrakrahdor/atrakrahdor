@@ -79,8 +79,9 @@
     root.setAttribute('aria-hidden', 'false');
     document.body.classList.add('atrak-ext-portal-open');
     var main = document.getElementById('atrakExtMain');
-    main.innerHTML = '<div class="atrak-ext-loading"><span class="atrak-ext-spinner"></span><strong>در حال بررسی حساب…</strong><small>فضای دانش‌آموز آزاد اترک</small></div>';
-    restoreExternalSession();
+    state.membership = null;
+    state.accessStatus = 'preview';
+    renderOnboarding();
     var closeButton = root.querySelector('[data-ext-close]');
     if (closeButton) closeButton.focus();
   }
@@ -304,9 +305,10 @@
         '<div class="atrak-ext-onboard-progress"><span class="done"></span><span class="active"></span><span></span></div>' +
         '<span class="atrak-ext-eyebrow">مرحلهٔ تکمیل اطلاعات</span>' +
         '<h1>پروفایل آموزشی خود را بسازید</h1>' +
-        '<p class="atrak-ext-muted">این اطلاعات برای نمایش محتوای متناسب با پایه و رشتهٔ شما استفاده می‌شود.</p>' +
+        '<p class="atrak-ext-muted">فقط اطلاعات آموزشی را وارد کنید؛ نیازی به ایمیل، رمز عبور یا ساخت حساب نیست.</p>' +
+        '<div class="atrak-ext-message is-info">این یک پیش‌نمایش موقت است. اطلاعات پس از بستن یا تازه‌سازی صفحه ذخیره نمی‌شوند.</div>' +
         '<form class="atrak-ext-profile-form" data-ext-profile-form>' +
-          '<label class="atrak-ext-field"><span>نام و نام خانوادگی</span><input name="full_name" type="text" maxlength="80" minlength="3" value="' + escapeHtml(profile.full_name || state.draftName || '') + '" placeholder="نام کامل" required></label>' +
+          '<label class="atrak-ext-field"><span>نام و نام خانوادگی (اختیاری)</span><input name="full_name" type="text" maxlength="80" minlength="3" value="' + escapeHtml(profile.full_name || state.draftName || '') + '" placeholder="نام کامل"></label>' +
           '<div class="atrak-ext-field-grid">' +
             '<label class="atrak-ext-field"><span>پایهٔ تحصیلی</span><select name="grade" id="atrakExtGrade" required>' +
               [7,8,9,10,11,12].map(function (n) { return '<option value="' + n + '"' + (grade === n ? ' selected' : '') + '>پایهٔ ' + ['هفتم','هشتم','نهم','دهم','یازدهم','دوازدهم'][n-7] + '</option>'; }).join('') +
@@ -314,11 +316,11 @@
             '<label class="atrak-ext-field"><span>رشته / شاخه</span><select name="field_of_study" id="atrakExtField"' + (grade <= 9 ? ' disabled' : '') + ' required>' + trackOptions(grade, field) + '</select></label>' +
           '</div>' +
           '<label class="atrak-ext-field"><span>نام مدرسه (اختیاری)</span><input name="school_name" type="text" maxlength="100" value="' + escapeHtml(profile.school_name || '') + '" placeholder="نام مدرسهٔ محل تحصیل"></label>' +
-          '<div class="atrak-ext-message" data-ext-message' + (message ? '' : ' hidden') + '>' + escapeHtml(message || '') + '</div>' +
-          '<div class="atrak-ext-profile-note"><b>حریم خصوصی</b><span>برای این پروفایل، کد ملی یا اطلاعات بانکی درخواست نمی‌شود. امکان تغییر پایه و رشته پس از فعال شدن اشتراک محدود خواهد شد.</span></div>' +
-          '<button class="atrak-ext-primary" type="submit"><span>ذخیره و ورود به داشبورد</span><b>←</b></button>' +
+          '<div class="atrak-ext-message" data-ext-message hidden></div>' +
+          '<div class="atrak-ext-profile-note"><b>حالت پیش‌نمایش</b><span>در این مرحله فقط ظاهر داشبورد را می‌بینید؛ حساب واقعی یا اشتراک خریداری‌شده ایجاد نمی‌شود.</span></div>' +
+          '<button class="atrak-ext-primary" type="submit"><span>مشاهدهٔ داشبورد</span><b>←</b></button>' +
         '</form>' +
-        '<button class="atrak-ext-text-btn" type="button" data-ext-action="logout">خروج از حساب</button>' +
+        '<button class="atrak-ext-text-btn" type="button" data-ext-action="close">بازگشت به سایت</button>' +
       '</div>';
   }
 
@@ -331,6 +333,9 @@
   }
 
   function membershipNotice() {
+    if (state.accessStatus === 'preview') {
+      return '<div class="atrak-ext-status-card is-pending"><span class="status-symbol">◷</span><div><b>حالت پیش‌نمایش موقت</b><small>این صفحه فقط برای مشاهدهٔ ظاهر داشبورد است و حساب یا اشتراک واقعی ایجاد نشده است.</small></div></div>';
+    }
     if (state.accessStatus === 'active') {
       return '<div class="atrak-ext-status-card is-active"><span class="status-symbol">✓</span><div><b>اشتراک مادام‌العمر فعال است</b><small>دسترسی ثبت‌شده برای پایهٔ ' + escapeHtml(state.membership.grade) + ' · ' + escapeHtml(state.membership.field_of_study) + '</small></div></div>';
     }
@@ -412,11 +417,11 @@
     main.innerHTML =
       '<div class="atrak-ext-dashboard" dir="rtl">' +
         '<aside class="atrak-ext-sidebar" dir="ltr"><div class="atrak-ext-side-brand"><span class="atrak-ext-brand-mark">A</span><span><b>ATRAK</b><small>STUDENT PORTAL</small></span></div>' +
-          '<div class="atrak-ext-side-profile" dir="rtl"><span class="atrak-ext-avatar">' + escapeHtml((profile.full_name || 'د').slice(0,1)) + '</span><div><b>' + escapeHtml(profile.full_name || 'دانش‌آموز') + '</b><small>دانش‌آموز آزاد</small></div></div>' +
+          '<div class="atrak-ext-side-profile" dir="rtl"><span class="atrak-ext-avatar">' + escapeHtml((profile.full_name || 'د').slice(0,1)) + '</span><div><b>' + escapeHtml(profile.full_name || 'دانش‌آموز') + '</b><small>' + (state.accessStatus === 'preview' ? 'پیش‌نمایش موقت' : 'دانش‌آموز آزاد') + '</small></div></div>' +
           '<nav class="atrak-ext-side-nav" aria-label="منوی داشبورد">' + nav + '</nav>' +
-          '<div class="atrak-ext-side-bottom"><span class="atrak-ext-sidebar-status"><i></i>' + (state.accessStatus === 'active' ? 'اشتراک فعال' : 'حساب آماده‌سازی') + '</span><button type="button" data-ext-action="logout"><span>↪</span> خروج از حساب</button></div>' +
+          '<div class="atrak-ext-side-bottom"><span class="atrak-ext-sidebar-status"><i></i>' + (state.accessStatus === 'active' ? 'اشتراک فعال' : (state.accessStatus === 'preview' ? 'پیش‌نمایش موقت' : 'حساب آماده‌سازی')) + '</span><button type="button" data-ext-action="logout"><span>↪</span> بازگشت به مشخصات</button></div>' +
         '</aside>' +
-        '<section class="atrak-ext-dashboard-content"><header class="atrak-ext-dashboard-header"><div><span>ATRAK / ' + (viewLabels[state.currentView] || 'داشبورد') + '</span><b>' + escapeHtml(email) + '</b></div><button type="button" class="atrak-ext-icon-btn" data-ext-close aria-label="بستن داشبورد">×</button></header>' +
+        '<section class="atrak-ext-dashboard-content"><header class="atrak-ext-dashboard-header"><div><span>ATRAK / ' + (viewLabels[state.currentView] || 'داشبورد') + '</span><b>' + (state.accessStatus === 'preview' ? 'پیش‌نمایش موقت · اطلاعات ذخیره نمی‌شود' : escapeHtml(email)) + '</b></div><button type="button" class="atrak-ext-icon-btn" data-ext-close aria-label="بستن داشبورد">×</button></header>' +
           '<div class="atrak-ext-view-content">' + renderView(state.currentView) + '</div>' +
         '</section>' +
       '</div>';
@@ -500,32 +505,31 @@
   }
 
   async function handleProfileSave(form) {
-    if (state.busy) return;
     var data = new FormData(form);
-    var gradeInput = data.get('grade');
-    var grade = gradeInput === null ? Number(state.profile && state.profile.grade) : Number(gradeInput);
-    var fieldInput = data.get('field_of_study');
-    var track = grade <= 9 ? 'عمومی' : String(fieldInput || (state.profile && state.profile.field_of_study) || '');
-    var payload = {
-      action: 'profile_save',
-      full_name: String(data.get('full_name') || '').trim(),
-      grade: grade,
-      field_of_study: track,
-      school_name: String(data.get('school_name') || '').trim()
-    };
-    setBusy(true, 'در حال ذخیره…');
-    try {
-      var result = await invokePortal(payload);
-      state.profile = result.profile || state.profile;
-      state.membership = result.membership || null;
-      state.accessStatus = result.access_status || 'awaiting_payment';
-      renderDashboard('overview');
-    } catch (error) {
-      renderOnboarding();
-      showMessage(error.message || 'ذخیرهٔ پروفایل انجام نشد.', 'error');
-    } finally {
-      state.busy = false;
+    var grade = Number(data.get('grade'));
+    var field = String(data.get('field_of_study') || '');
+    var fullName = normalizeDisplayName(data.get('full_name'));
+    var schoolName = String(data.get('school_name') || '').trim().replace(/\s+/g, ' ').slice(0, 100);
+
+    if (!Number.isInteger(grade) || grade < 7 || grade > 12) {
+      showMessage('لطفاً پایهٔ تحصیلی را انتخاب کنید.', 'error');
+      return;
     }
+    if (grade <= 9) field = 'عمومی';
+    if (grade >= 10 && !field) {
+      showMessage('لطفاً رشته یا شاخهٔ تحصیلی را انتخاب کنید.', 'error');
+      return;
+    }
+
+    state.profile = {
+      full_name: fullName || 'دانش‌آموز',
+      grade: grade,
+      field_of_study: field,
+      school_name: schoolName || null
+    };
+    state.membership = null;
+    state.accessStatus = 'preview';
+    renderDashboard('overview');
   }
 
   async function handleClick(event) {
@@ -541,9 +545,15 @@
         return;
       }
       if (action === 'logout') {
-        try { await getClient().auth.signOut(); } catch (error) { console.warn('External student sign out:', error); }
-        state.profile = null; state.membership = null; state.email = '';
-        renderAuth('login', 'از حساب دانش‌آموز آزاد خارج شدید.', 'success');
+        state.profile = null;
+        state.membership = null;
+        state.email = '';
+        state.accessStatus = 'preview';
+        renderOnboarding();
+        return;
+      }
+      if (action === 'close') {
+        closePortal();
         return;
       }
       if (action === 'forgot') {
@@ -626,7 +636,7 @@
     button.type = 'button';
     button.id = 'atrakExternalStudentEntry';
     button.className = 'atrak-ext-entry-button';
-    button.innerHTML = '<span class="entry-icon">↗</span><span><b>دانش‌آموز آزاد هستید؟</b><small>ورود یا ایجاد حساب مستقل</small></span><i>←</i>';
+    button.innerHTML = '<span class="entry-icon">↗</span><span><b>دانش‌آموز آزاد هستید؟</b><small>مشاهدهٔ پیش‌نمایش داشبورد</small></span><i>←</i>';
     button.addEventListener('click', openPortal);
     heading.appendChild(button);
   }
@@ -638,13 +648,6 @@
     });
     var modal = document.getElementById('studentLoginModal');
     if (modal) observer.observe(modal, { childList: true, subtree: true });
-    try {
-      getClient().auth.getSession().then(function (result) {
-        var session = result.data && result.data.session;
-        var button = document.getElementById('atrakExternalStudentEntry');
-        if (button && session) button.querySelector('b').textContent = 'ادامهٔ حساب دانش‌آموز آزاد';
-      }).catch(function () {});
-    } catch (ignore) {}
   }
 
   window.openExternalStudentPortal = openPortal;
