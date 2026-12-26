@@ -3059,3 +3059,152 @@ body.atrak-ext-portal-open [data-atrak-notification-button]{visibility:hidden!im
     overscroll-behavior:contain;
   }
 }
+
+
+/* Keep the subject library token system synchronized with the dashboard-local theme.
+   This intentionally does not modify the public site's body[data-theme] preference. */
+#atrakExternalStudentPortal[data-ext-theme="white"] #atrakExtLearningMount {
+  color-scheme:light;
+  --text-color:#1d2940;
+  --text-muted:#7b879a;
+  --card-bg:#fff;
+  --card-border:#e6eaf1;
+  --accent-pink:#b84d88;
+}
+#atrakExternalStudentPortal[data-ext-theme="dark"] #atrakExtLearningMount {
+  color-scheme:dark;
+  --text-color:#edf3fb;
+  --text-muted:#a8b8cf;
+  --card-bg:#17253a;
+  --card-border:rgba(165,188,220,.17);
+  --accent-pink:#e5a5c7;
+}
+#atrakExternalStudentPortal[data-ext-theme="white"] #atrakExtLearningMount .asl2-shell {
+  --a2-ink:#1d2940;
+  --a2-muted:#7b879a;
+  --a2-line:#e6eaf1;
+  --a2-card:#fff;
+  --a2-accent:#b84d88;
+  --a2-accent-dark:#81355f;
+  --a2-shadow:0 6px 22px rgba(34,24,52,.045);
+  --lib-accent:#b84d88;
+  --lib-accent-soft:rgba(184,77,136,.08);
+  --lib-accent-line:#ecdbe7;
+  --lib-border:#e6eaf1;
+  --lib-surface:#fff;
+  --lib-surface-2:#f6f8fc;
+  --lib-ink:#1d2940;
+  --lib-muted:#7b879a;
+  --card-bg:#fff;
+  --card-border:#e6eaf1;
+  --text-color:#1d2940;
+  --text-muted:#7b879a;
+  --accent-pink:#b84d88;
+}
+#atrakExternalStudentPortal[data-ext-theme="dark"] #atrakExtLearningMount .asl2-shell {
+  --a2-ink:#edf3fb;
+  --a2-muted:#a8b8cf;
+  --a2-line:rgba(165,188,220,.17);
+  --a2-card:#17253a;
+  --a2-accent:#e5a5c7;
+  --a2-accent-dark:#e5a5c7;
+  --a2-shadow:0 10px 28px rgba(0,0,0,.2);
+  --lib-accent:#e5a5c7;
+  --lib-accent-soft:rgba(229,165,199,.11);
+  --lib-accent-line:rgba(229,165,199,.22);
+  --lib-border:rgba(165,188,220,.17);
+  --lib-surface:#17253a;
+  --lib-surface-2:#1e2d44;
+  --lib-ink:#edf3fb;
+  --lib-muted:#a8b8cf;
+  --card-bg:#17253a;
+  --card-border:rgba(165,188,220,.17);
+  --text-color:#edf3fb;
+  --text-muted:#a8b8cf;
+  --accent-pink:#e5a5c7;
+}
+
+/* Library cards, statistics, and panels use their local palette in both themes. */
+#atrakExternalStudentPortal[data-ext-theme="white"] #atrakExtLearningMount .asl2-shell :is(
+  .asl2-card,.asl2-panel,.asl2-admin,.asl2-continue-card,.asl2-continue-empty,
+  .asl2-category,.asl2-toolbar,.asl3-question-bank
+) {
+  background:#fff!important;
+  color:#1d2940!important;
+  border-color:#e6eaf1!important;
+}
+#atrakExternalStudentPortal[data-ext-theme="white"] #atrakExtLearningMount .asl2-shell :is(
+  .asl2-stats>div,.asl2-progress-box
+) {
+  background:#f6f8fc!important;
+  color:#1d2940!important;
+  border-color:#e6eaf1!important;
+}
+#atrakExternalStudentPortal[data-ext-theme="white"] #atrakExtLearningMount .asl2-direct-book-card {
+  background:linear-gradient(110deg,#fff8fc 0%,#fff 72%)!important;
+  color:#1d2940!important;
+  border-color:#ecdbe7!important;
+}
+#atrakExternalStudentPortal[data-ext-theme="white"] #atrakExtLearningMount .asl2-card-visual-icon {
+  background:#f8edf4!important;
+  color:#a74680!important;
+}
+#atrakExternalStudentPortal[data-ext-theme="white"] #atrakExtLearningMount .asl2-shell :is(
+  .asl2-search,.asl2-filter,.asl2-sort
+) {
+  background:#fff!important;
+  color:#1d2940!important;
+  border-color:#e6eaf1!important;
+}
+#atrakExternalStudentPortal[data-ext-theme="white"] #atrakExtLearningMount .asl2-shell :is(
+  h1,h2,h3,h4,b,strong
+) {
+  color:#1d2940!important;
+}
+#atrakExternalStudentPortal[data-ext-theme="white"] #atrakExtLearningMount .asl2-shell :is(
+  p,small,label,li,.asl2-muted,.asl2-results-note
+) {
+  color:#7b879a!important;
+}
+
+#atrakExternalStudentPortal[data-ext-theme="dark"] #atrakExtLearningMount .asl2-shell :is(
+  .asl2-card,.asl2-panel,.asl2-admin,.asl2-continue-card,.asl2-continue-empty,
+  .asl2-category,.asl2-toolbar,.asl3-question-bank
+) {
+  background:#17253a!important;
+  color:#edf3fb!important;
+  border-color:rgba(165,188,220,.17)!important;
+}
+#atrakExternalStudentPortal[data-ext-theme="dark"] #atrakExtLearningMount .asl2-shell :is(
+  .asl2-stats>div,.asl2-progress-box
+) {
+  background:#1e2d44!important;
+  color:#edf3fb!important;
+  border-color:rgba(165,188,220,.17)!important;
+}
+#atrakExternalStudentPortal[data-ext-theme="dark"] #atrakExtLearningMount .asl2-direct-book-card {
+  background:linear-gradient(110deg,rgba(229,165,199,.10) 0%,#17253a 72%)!important;
+  color:#edf3fb!important;
+  border-color:rgba(229,165,199,.22)!important;
+}
+#atrakExternalStudentPortal[data-ext-theme="dark"] #atrakExtLearningMount .asl2-card-visual-icon {
+  background:rgba(126,159,208,.16)!important;
+  color:#b9d1f4!important;
+}
+#atrakExternalStudentPortal[data-ext-theme="dark"] #atrakExtLearningMount .asl2-shell :is(
+  .asl2-search,.asl2-filter,.asl2-sort
+) {
+  background:#1a2a42!important;
+  color:#edf3fb!important;
+  border-color:rgba(165,188,220,.17)!important;
+}
+#atrakExternalStudentPortal[data-ext-theme="dark"] #atrakExtLearningMount .asl2-shell :is(
+  h1,h2,h3,h4,b,strong
+) {
+  color:#edf3fb!important;
+}
+#atrakExternalStudentPortal[data-ext-theme="dark"] #atrakExtLearningMount .asl2-shell :is(
+  p,small,label,li,.asl2-muted,.asl2-results-note
+) {
+  color:#a8b8cf!important;
+}

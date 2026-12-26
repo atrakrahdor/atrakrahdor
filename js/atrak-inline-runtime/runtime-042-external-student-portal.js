@@ -52,6 +52,14 @@
     theme = theme === 'dark' ? 'dark' : 'white';
     var root = document.getElementById(ROOT_ID);
     if (root) root.setAttribute('data-ext-theme', theme);
+    // The subject library has its own legacy theme selectors; scope them to its mount
+    // so the dashboard theme works without changing the public website theme.
+    var learningMount = root && root.querySelector('#atrakExtLearningMount');
+    if (learningMount) {
+      var learningTheme = theme === 'dark' ? 'dark' : 'light';
+      learningMount.setAttribute('data-theme', learningTheme);
+      learningMount.style.colorScheme = learningTheme;
+    }
     try { localStorage.setItem(DASHBOARD_THEME_KEY, theme); } catch (error) {}
     var button = root && root.querySelector('.atrak-ext-topbar-theme');
     var icon = button && button.querySelector('svg');
