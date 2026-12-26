@@ -16,6 +16,7 @@
     email: '',
     busy: false,
     currentView: 'overview',
+    draftName: '',
     mode: 'login'
   };
 
@@ -156,7 +157,7 @@
           '<div class="atrak-ext-auth-heading"><span class="atrak-ext-step">۰' + (register ? '۱' : '۲') + ' / ACCOUNT</span>' +
             '<h1>' + (register ? 'ایجاد حساب دانش‌آموز آزاد' : 'ورود به حساب دانش‌آموز آزاد') + '</h1>' +
             '<p>' + (register ? 'حساب جداگانه بسازید؛ سپس پایه و رشتهٔ تحصیلی خود را تکمیل کنید.' : 'با ایمیل و رمز عبور حساب مستقل خود وارد شوید.') + '</p></div>' +
-          '<div class="atrak-ext-message" data-ext-message' + (message ? '' : ' hidden') + (messageType ? ' class="atrak-ext-message is-' + escapeHtml(messageType) + '"' : '') + '>' + escapeHtml(message || '') + '</div>' +
+          '<div class="atrak-ext-message" data-ext-message hidden></div>' +
           '<form class="atrak-ext-form" data-ext-auth-form novalidate>' +
             (register ? '<label class="atrak-ext-field"><span>نام و نام خانوادگی</span><input name="full_name" type="text" autocomplete="name" maxlength="80" minlength="3" placeholder="نام کامل دانش‌آموز" required></label>' : '') +
             '<label class="atrak-ext-field"><span>نشانی ایمیل</span><input name="email" type="email" autocomplete="email" maxlength="254" placeholder="name@example.com" required></label>' +
@@ -192,7 +193,7 @@
         '<p>پیام تأیید حساب به نشانی زیر ارسال شده است:</p><strong class="atrak-ext-confirm-email">' + escapeHtml(email) + '</strong>' +
         '<div class="atrak-ext-info-box">' + escapeHtml(message || 'صندوق ورودی و پوشهٔ هرزنامه را بررسی کنید. پس از تأیید ایمیل، به این صفحه برگردید و وارد شوید.') + '</div>' +
         '<button class="atrak-ext-primary" type="button" data-ext-action="login"><span>رفتن به صفحهٔ ورود</span><b>←</b></button>' +
-        '<button class="atrak-ext-text-btn" type="button" data-ext-action="resend-confirmation">تلاش برای ارسال دوبارهٔ پیام تأیید</button>' +
+        '<button class="atrak-ext-text-btn" type="button" data-ext-action="login">بازگشت به ورود</button>' +
       '</div>';
     state.email = email;
   }
@@ -210,6 +211,7 @@
         return;
       }
       state.email = (session.user && session.user.email) || '';
+      state.draftName = normalizeDisplayName(session.user && session.user.user_metadata && session.user.user_metadata.full_name);
       await loadProfile();
     } catch (error) {
       console.warn('Atrak external student session restore failed:', error);
@@ -241,6 +243,10 @@
     }
   }
 
+  function normalizeDisplayName(value) {
+    return String(value || '').trim().replace(/\\s+/g, ' ').slice(0, 80);
+  }
+
   function trackOptions(grade, selected) {
     var low = Number(grade) <= 9;
     var values = low ? ['عمومی'] : ['ریاضی فیزیک', 'علوم تجربی', 'علوم انسانی', 'فنی و حرفه‌ای', 'کاردانش', 'معارف اسلامی'];
@@ -262,14 +268,13 @@
         '<span class="atrak-ext-eyebrow">مرحلهٔ تکمیل اطلاعات</span>' +
         '<h1>پروفایل آموزشی خود را بسازید</h1>' +
         '<p class="atrak-ext-muted">این اطلاعات برای نمایش محتوای متناسب با پایه و رشتهٔ شما استفاده می‌شود.</p>' +
-        '<div class="atrak-ext-message" data-ext-message hidden></div>' +
         '<form class="atrak-ext-profile-form" data-ext-profile-form>' +
-          '<label class="atrak-ext-field"><span>نام و نام خانوادگی</span><input name="full_name" type="text" maxlength="80" minlength="3" value="' + escapeHtml(profile.full_name || '') + '" placeholder="نام کامل" required></label>' +
+          '<label class="atrak-ext-field"><span>نام و نام خانوادگی</span><input name="full_name" type="text" maxlength="80" minlength="3" value="' + escapeHtml(profile.full_name || state.draftName || '') + '" placeholder="نام کامل" required></label>' +
           '<div class="atrak-ext-field-grid">' +
             '<label class="atrak-ext-field"><span>پایهٔ تحصیلی</span><select name="grade" id="atrakExtGrade" required>' +
               [7,8,9,10,11,12].map(function (n) { return '<option value="' + n + '"' + (grade === n ? ' selected' : '') + '>پایهٔ ' + ['هفتم','هشتم','نهم','دهم','یازدهم','دوازدهم'][n-7] + '</option>'; }).join('') +
             '</select></label>' +
-            '<label class="atrak-ext-field"><span>رشته / شاخه</span><select name="field_of_study" id="atrakExtField" required>' + trackOptions(grade, field) + '</select></label>' +
+            '<label class="atrak-ext-field"><span>رشته / شاخه</span><select name="field_of_study" id="atrakExtField"' + (grade <= 9 ? ' disabled' : '') + ' required>' + trackOptions(grade, field) + '</select></label>' +
           '</div>' +
           '<label class="atrak-ext-field"><span>نام مدرسه (اختیاری)</span><input name="school_name" type="text" maxlength="100" value="' + escapeHtml(profile.school_name || '') + '" placeholder="نام مدرسهٔ محل تحصیل"></label>' +
           '<div class="atrak-ext-message" data-ext-message' + (message ? '' : ' hidden') + '>' + escapeHtml(message || '') + '</div>' +
@@ -344,7 +349,7 @@
         '<form data-ext-edit-profile class="atrak-ext-profile-form">' +
           '<label class="atrak-ext-field"><span>نام و نام خانوادگی</span><input name="full_name" required minlength="3" maxlength="80" value="' + escapeHtml(profile.full_name || '') + '"></label>' +
           '<div class="atrak-ext-field-grid"><label class="atrak-ext-field"><span>پایه</span><select name="grade" id="atrakExtGrade" ' + (active ? 'disabled' : '') + '>' + [7,8,9,10,11,12].map(function(n){return '<option value="'+n+'"'+(Number(profile.grade)===n?' selected':'')+'>پایهٔ '+['هفتم','هشتم','نهم','دهم','یازدهم','دوازدهم'][n-7]+'</option>';}).join('') + '</select></label>' +
-          '<label class="atrak-ext-field"><span>رشته / شاخه</span><select name="field_of_study" id="atrakExtField" ' + (active ? 'disabled' : '') + '>' + trackOptions(profile.grade, profile.field_of_study) + '</select></label></div>' +
+          '<label class="atrak-ext-field"><span>رشته / شاخه</span><select name="field_of_study" id="atrakExtField" ' + (active || Number(profile.grade) <= 9 ? 'disabled' : '') + '>' + trackOptions(profile.grade, profile.field_of_study) + '</select></label></div>' +
           '<label class="atrak-ext-field"><span>نام مدرسه (اختیاری)</span><input name="school_name" maxlength="100" value="' + escapeHtml(profile.school_name || '') + '"></label>' +
           (active ? '<p class="atrak-ext-inline-note">برای حفظ تطابق اشتراک، تغییر پایه و رشته پس از فعال‌سازی قفل شده است.</p>' : '') +
           '<button class="atrak-ext-primary" type="submit"><span>ذخیرهٔ تغییرات</span><b>←</b></button></form></div>';
@@ -401,11 +406,12 @@
         if (name.length < 3 || name.length > 80) throw new Error('نام و نام خانوادگی باید بین ۳ تا ۸۰ نویسه باشد.');
         if (password !== String(data.get('password_confirm') || '')) throw new Error('تکرار رمز عبور با رمز اصلی یکسان نیست.');
         if (data.get('privacy_ack') !== 'on') throw new Error('برای ادامه، تأیید اطلاعیهٔ حریم خصوصی الزامی است.');
+        state.draftName = name;
         var signup = await client.auth.signUp({
           email: email,
           password: password,
           options: {
-            data: { account_type: 'external_student' },
+            data: { account_type: 'external_student', full_name: name },
             emailRedirectTo: window.location.origin + window.location.pathname
           }
         });
@@ -421,6 +427,7 @@
       var login = await client.auth.signInWithPassword({ email: email, password: password });
       if (login.error) throw login.error;
       state.email = (login.data.user && login.data.user.email) || email;
+      state.draftName = normalizeDisplayName(login.data.user && login.data.user.user_metadata && login.data.user.user_metadata.full_name);
       await loadProfile();
     } catch (error) {
       renderAuth(state.mode, error.message || 'ورود یا ثبت‌نام انجام نشد.', 'error');
