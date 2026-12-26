@@ -23,7 +23,13 @@
     lastTrigger: null,
     sharedCourseImages: null,
     sharedCourseImagesPromise: null,
-    newsFetchAttempted: false
+    newsFetchAttempted: false,
+    newsFetchPromise: null,
+    newsUpdatedAt: 0,
+    newsFetchError: '',
+    currentSitePage: null,
+    sitePageReturnView: 'overview',
+    currentNewsItem: null
   };
 
   function escapeHtml(value) {
@@ -368,9 +374,25 @@
     support: 'پشتیبانی و مشاوره',
     subscription: 'اشتراک و خدمات',
     profile: 'تنظیمات',
-    library: 'کتابخانهٔ درس'
+    library: 'کتابخانهٔ درس',
+    'site-page': 'صفحات داخلی اترک',
+    'news-detail': 'جزئیات خبر'
   };
   var dashboardNavKeys = ['overview','courses','resources','progress','announcements','support','profile'];
+  var embeddedSitePages = [
+    { route:'maghta', title:'مقاطع تحصیلی', icon:'▤' },
+    { route:'virtual-edu', title:'آموزش مجازی', icon:'◫' },
+    { route:'monitoring', title:'نظارت آموزشی', icon:'◉' },
+    { route:'online-school', title:'مدرسه آنلاین', icon:'⌂' },
+    { route:'honors', title:'افتخارات اترک', icon:'🏆' },
+    { route:'certificate', title:'گواهی و مدارک', icon:'▧' },
+    { route:'store', title:'فروشگاه و خدمات', icon:'▣' },
+    { route:'support-center', title:'مرکز ارتباط', icon:'☏' },
+    { route:'faq', title:'سؤالات متداول', icon:'?' },
+    { route:'contact-us', title:'تماس با ما', icon:'✉' },
+    { route:'distance-history', title:'تاریخچه آموزش از راه دور', icon:'◷' },
+    { route:'report-problem', title:'گزارش مشکل', icon:'⚑' }
+  ];
 
   function readPreviewProfile() {
     try {
@@ -614,12 +636,29 @@
 
   function dashboardNewsItems() {
     var items = window.__atrakNewsCloudItems;
-    if (!Array.isArray(items)) { try { items = JSON.parse(localStorage.getItem('atrak_school_news_v1') || '[]'); } catch (e) { items = []; } }
-    return Array.isArray(items) ? items.filter(function (x) { return x && x.title; }).slice().reverse().slice(0, 6) : [];
+    if (!Array.isArray(items)) {
+      try { items = JSON.parse(localStorage.getItem('atrak_school_news_v1') || '[]'); }
+      catch (error) { items = []; }
+    }
+    if (!Array.isArray(items)) return [];
+    return items.filter(function (item) { return item && typeof item.title === 'string' && item.title.trim(); }).slice().sort(function (a,b) {
+      var at = Date.parse(a.date || '') || 0;
+      var bt = Date.parse(b.date || '') || 0;
+      return bt - at;
+    });
   }
   function dashboardText(value, limit) {
     var text = String(value == null ? '' : value).replace(/<[^>]*>/g, ' ').replace(/&nbsp;/gi, ' ').replace(/\s+/g, ' ').trim();
     return limit && text.length > limit ? text.slice(0, limit).trim() + '…' : text;
+  }
+  function openSitePage(route, title) {
+    var page = embeddedSitePages.find(function (item) { return item.route === String(route || ''); });
+    if (!page) return false;
+    if (state.currentView !== 'site-page') state.sitePageReturnView = state.currentView || 'overview';
+    state.currentSitePage = { route: page.route, title: title || page.title };
+    setMobileNavOpen(false);
+    renderDashboard('site-page');
+    return true;
   }
   function dashboardDate() {
     try { return new Intl.DateTimeFormat('fa-IR', {weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'Asia/Tehran'}).format(new Date()); } catch(e) { return 'تقویم اترک'; }
@@ -667,11 +706,47 @@
   function dashboardTool(action, icon, title, caption, cls) {
     return '<button type="button" class="atrak-ext-tool-card ' + (cls || '') + '" data-ext-action="' + action + '"><span class="atrak-ext-tool-glyph">' + icon + '</span><b>' + title + '</b><small>' + caption + '</small></button>';
   }
+  function dashboardNewsImage(value) {
+    var url = String(value || '').trim();
+    if (/^https:\/\//i.test(url)) return url;
+    if (/^(?:\.\/)?assets\/[A-Za-z0-9._/-]+$/.test(url) && url.split('/').indexOf('..') === -1) return url.replace(/^\.\//,'');
+    if (/^\/(?:assets|uploads)\/[A-Za-z0-9._/-]+$/.test(url) && url.indexOf('..') === -1) return url;
+    return '';
+  }
+  function dashboardNewsUpdatedLabel() {
+    if (state.newsFetchError) return 'دریافت تازهٔ خبرها ناموفق بود';
+    if (!state.newsUpdatedAt) return 'در انتظار دریافت آخرین خبرها';
+    try { return 'آخرین دریافت: ' + new Intl.DateTimeFormat('fa-IR',{hour:'2-digit',minute:'2-digit',timeZone:'Asia/Tehran'}).format(new Date(state.newsUpdatedAt)); }
+    catch (error) { return 'خبرها به‌روز هستند'; }
+  }
   function dashboardNews(items) {
-    if (!items.length) return '<div class="atrak-ext-news-empty"><b>اطلاعیهٔ تازه‌ای منتشر نشده است.</b><small>اطلاعیه‌های رسمی اترک پس از انتشار در همین بخش نمایش داده می‌شوند.</small></div>';
-    return '<div class="atrak-ext-news-list">' + items.slice(0,4).map(function(x) {
-      return '<article class="atrak-ext-news-item"><span class="atrak-ext-news-mark">●</span><div><b>' + escapeHtml(dashboardText(x.title,100)) + '</b><p>' + escapeHtml(dashboardText(x.content || '',120)) + '</p><small>' + escapeHtml(dashboardText(x.date || '',35)) + '</small></div></article>';
+    if (!items.length) return '<div class="atrak-ext-news-empty"><b>' + (state.newsFetchError ? 'خبرها بارگذاری نشدند' : 'اطلاعیهٔ منتشرشده‌ای در دسترس نیست') + '</b><small>' + (state.newsFetchError ? 'اتصال را بررسی کن و دوباره به‌روزرسانی را بزن.' : 'پس از انتشار اطلاعیهٔ رسمی، خبر در همین قسمت نمایش داده می‌شود.') + '</small><button type="button" data-ext-action="refresh-news">تلاش دوباره ↻</button></div>';
+    return '<div class="atrak-ext-news-list">' + items.slice(0,4).map(function(x,index) {
+      var image = dashboardNewsImage(x.image);
+      return '<button type="button" class="atrak-ext-news-item" data-ext-news-open="' + escapeHtml(x.id || '') + '"><span class="atrak-ext-news-thumb">' + (image ? '<img src="' + escapeHtml(image) + '" alt="" loading="lazy" decoding="async">' : '<i>AT</i>') + '</span><span class="atrak-ext-news-item-copy"><b>' + (index === 0 ? '<em>تازه‌ترین</em> ' : '') + escapeHtml(dashboardText(x.title,100)) + '</b><p>' + escapeHtml(dashboardText(x.content || '',118)) + '</p><small>' + escapeHtml(dashboardText(x.date || '',35)) + '</small></span><i class="atrak-ext-news-open-arrow">←</i></button>';
     }).join('') + '</div>';
+  }
+  function dashboardNewsList(items) {
+    if (!items.length) return dashboardNews([]);
+    return '<div class="atrak-ext-announcement-list">' + items.map(function(x,index) {
+      var image = dashboardNewsImage(x.image);
+      return '<button type="button" class="atrak-ext-announcement-card" data-ext-news-open="' + escapeHtml(x.id || '') + '"><span class="atrak-ext-announcement-image">' + (image ? '<img src="' + escapeHtml(image) + '" alt="" loading="lazy" decoding="async">' : '<i>ATRAK</i>') + '</span><span class="atrak-ext-announcement-copy"><small>' + (index === 0 ? '<em>تازه‌ترین خبر</em> · ' : '') + escapeHtml(dashboardText(x.date || '',42)) + '</small><b>' + escapeHtml(dashboardText(x.title,130)) + '</b><p>' + escapeHtml(dashboardText(x.content || '',190)) + '</p><strong>ادامهٔ خبر ←</strong></span></button>';
+    }).join('') + '</div>';
+  }
+  function dashboardNewsBody(value) {
+    var text = String(value == null ? '' : value)
+      .replace(/<br\s*\/?\s*>/gi, '\n')
+      .replace(/<\/(?:p|div|li|h[1-6])\s*>/gi, '\n\n')
+      .replace(/<[^>]*>/g, ' ')
+      .replace(/&nbsp;/gi, ' ')
+      .replace(/&amp;/gi, '&')
+      .replace(/&quot;/gi, '"')
+      .replace(/&#39;/gi, "'")
+      .replace(/\r/g, '')
+      .replace(/[ \t]+\n/g, '\n')
+      .replace(/\n{3,}/g, '\n\n')
+      .trim();
+    return escapeHtml(text).replace(/\n/g,'<br>');
   }
   function dashboardRecent(progress) {
     if (!progress.recent.length) return '<div class="atrak-ext-dashboard-empty">هنوز فعالیتی ثبت نشده است؛ بعد از مطالعهٔ یک منبع، سابقهٔ آن اینجا نمایش داده می‌شود.</div>';
