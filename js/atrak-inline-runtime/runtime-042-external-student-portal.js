@@ -831,11 +831,49 @@
     }
   }
 
+  function dashboardIcon(key) {
+    var p = {
+      overview:'<rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/>',
+      home:'<path d="m3.5 10 8.5-6.5 8.5 6.5M5.5 9v10.5h13V9M9.5 19.5v-6h5v6"/>',
+      courses:'<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21zM4 5.5v15.5M8 7h8M8 11h7"/>',
+      resources:'<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21zM4 5.5v15.5M8 7h8M8 11h6M8 15h8"/>',
+      progress:'<path d="M4 20V11M10 20V4M16 20v-7M22 20H2"/>',
+      announcements:'<path d="m4 10 13-5v14L4 14zM4 10H2.8A1.8 1.8 0 0 0 1 11.8v.4A1.8 1.8 0 0 0 2.8 14H4l2 6h3l-2-5.2M17 9a4 4 0 0 1 0 6"/>',
+      support:'<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-5 4v-4.8A2.5 2.5 0 0 1 4 13zM8 8h8M8 11.5h5"/>',
+      profile:'<circle cx="12" cy="8" r="3.2"/><path d="M5 20a7 7 0 0 1 14 0"/>',
+      'tool-honors':'<path d="m12 3.2 2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/>',
+      'tool-support':'<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-5 4v-4.8A2.5 2.5 0 0 1 4 13zM8 8h8M8 11.5h5"/>',
+      'tool-ai':'<path d="m12 2 1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8zM19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z"/>',
+      'tool-calendar':'<rect x="3.5" y="5" width="17" height="16" rx="2.2"/><path d="M7.5 3v4M16.5 3v4M3.5 9.5h17M8 13h2M14 13h2M8 17h2"/>',
+      'tool-calculator':'<rect x="4" y="2.8" width="16" height="18.4" rx="2.3"/><path d="M8 7h8M8 11.5h.1M12 11.5h.1M16 11.5h.1M8 16h.1M12 16h.1M16 16h.1"/>',
+      'tool-math-center':'<path d="M6 5h12M6 19h12M9 5l6 14M15 5 9 19"/>',
+      'view-resources':'<path d="M3.5 5.5A2.5 2.5 0 0 1 6 3h14v16H6a2.5 2.5 0 0 0-2.5 2.5zM3.5 5.5V21M8 7h8M8 11h7"/>',
+      'view-courses':'<path d="m2.5 8.5 9.5-5 9.5 5-9.5 5zM6 11v5.5c3.5 2.5 8.5 2.5 12 0V11M21.5 9v6"/>',
+      'virtual-edu':'<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4M10 8.5l5 2.5-5 2.5z"/>',
+      maghta:'<path d="m12 3 9 5-9 5-9-5zM3 12l9 5 9-5M3 16l9 5 9-5"/>',
+      services:'<path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4"/><circle cx="12" cy="12" r="4"/>',
+      store:'<path d="M4 8h16l-1 12H5zM8 8V6a4 4 0 0 1 8 0v2"/>',
+      faq:'<circle cx="12" cy="12" r="9"/><path d="M9.7 9a2.4 2.4 0 1 1 4.1 1.7c-1.1 1.1-1.8 1.3-1.8 3M12 17.5v.1"/>',
+      'support-center':'<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-5 4v-4.8A2.5 2.5 0 0 1 4 13zM8 8h8M8 11.5h5"/>',
+      'contact-us':'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/>',
+      'distance-history':'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/>',
+      'report-problem':'<path d="M12 3 22 20H2zM12 9v5M12 17v.1"/>',
+      'news-archive':'<path d="M5 4h15v16H5zM8 8h9M8 12h9M8 16h5M2.5 7v12.5A1.5 1.5 0 0 0 4 21h14"/>',
+      school:'<path d="m3 9 9-5 9 5-9 5zM6 11v5.5c3.5 2.5 8.5 2.5 12 0V11M21 9v6"/>',
+      'tool-age':'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+      'tool-lab':'<path d="M9 3h6M10 3v6l-5.5 9.5A2 2 0 0 0 6.2 21h11.6a2 2 0 0 0 1.7-2.5L14 9V3M7.5 16h9"/>',
+      'tool-route':'<path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.2"/>',
+      'tool-consultation':'<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-5 4v-4.8A2.5 2.5 0 0 1 4 13zM8 8h8M8 11.5h5"/>',
+      'tool-notifications':'<path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/>'
+    };
+    return '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">' + (p[key] || '<circle cx="12" cy="12" r="8"/>') + '</svg>';
+  }
+
   function dashboardTool(action, icon, title, caption, cls) {
-    return '<button type="button" class="atrak-ext-tool-card ' + (cls || '') + '" data-ext-action="' + action + '"><span class="atrak-ext-tool-glyph">' + icon + '</span><b>' + title + '</b><small>' + caption + '</small></button>';
+    return '<button type="button" class="atrak-ext-tool-card ' + (cls || '') + '" data-ext-action="' + action + '"><span class="atrak-ext-tool-glyph">' + dashboardIcon(action) + '</span><b>' + title + '</b><small>' + caption + '</small></button>';
   }
   function dashboardPageTool(route, icon, title, caption, cls) {
-    return '<button type="button" class="atrak-ext-tool-card atrak-ext-page-tool ' + (cls || '') + '" data-ext-site-route="' + route + '"><span class="atrak-ext-tool-glyph">' + icon + '</span><b>' + title + '</b><small>' + caption + '</small></button>';
+    return '<button type="button" class="atrak-ext-tool-card atrak-ext-page-tool ' + (cls || '') + '" data-ext-site-route="' + route + '"><span class="atrak-ext-tool-glyph">' + dashboardIcon(route) + '</span><b>' + title + '</b><small>' + caption + '</small></button>';
   }
   function dashboardNewsImage(value) {
     var url = String(value || '').trim();
@@ -1190,11 +1228,11 @@
     var glyphs = { overview:'⌂', courses:'▤', resources:'▧', progress:'▥', announcements:'◉', support:'☏', profile:'⚙' };
     var nav = dashboardNavKeys.map(function (key) {
       return '<button type="button" class="' + (activeNav === key ? 'is-active' : '') + '" data-ext-view="' + key + '">' +
-        '<span class="nav-glyph" aria-hidden="true">' + glyphs[key] + '</span><span>' + viewLabels[key] + '</span><i aria-hidden="true">‹</i></button>';
+        '<span class="nav-glyph" aria-hidden="true">' + dashboardIcon(key) + '</span><span>' + viewLabels[key] + '</span><i aria-hidden="true">‹</i></button>';
     }).join('');
     var siteNav = embeddedSitePages.map(function (item) {
       var activePage = state.currentView === 'site-page' && state.currentSitePage && state.currentSitePage.route === item.route;
-      return '<button type="button" class="' + (activePage ? 'is-active' : '') + '" data-ext-site-route="' + item.route + '" data-ext-site-title="' + escapeHtml(item.title) + '"><span class="atrak-ext-site-nav-icon">' + item.icon + '</span><span>' + escapeHtml(item.title) + '</span><i>‹</i></button>';
+      return '<button type="button" class="' + (activePage ? 'is-active' : '') + '" data-ext-site-route="' + item.route + '" data-ext-site-title="' + escapeHtml(item.title) + '"><span class="atrak-ext-site-nav-icon">' + dashboardIcon(item.route) + '</span><span>' + escapeHtml(item.title) + '</span><i>‹</i></button>';
     }).join('');
     var topbarTitle = state.currentView === 'site-page' && state.currentSitePage ? state.currentSitePage.title : (viewLabels[state.currentView] || 'داشبورد');
     main.innerHTML =
