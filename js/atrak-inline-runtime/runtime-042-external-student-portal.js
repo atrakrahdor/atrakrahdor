@@ -609,9 +609,8 @@
         var api = window.AtrakSubjectLibrary;
         if (api && typeof api.openInContainer === 'function') {
           api.openInContainer(course.id, course.name, mount, function () { renderDashboard(state.libraryReturnView || 'courses'); }, function () {
-            var notice = 'مرکز آزمون اصلی اترک در این پیش‌نمایش مستقل اجرا نمی‌شود؛ منابع همین درس در کتابخانه قابل مشاهده‌اند.';
-            if (typeof window.showToast === 'function') window.showToast(notice);
-            else window.alert(notice);
+            var libraryApi = window.AtrakSubjectLibrary;
+            if (libraryApi && typeof libraryApi.openSection === 'function') libraryApi.openSection('question', '');
           }, { category: state.libraryCategory || '', questionGroup: state.libraryQuestionGroup || '' });
         } else {
           mount.innerHTML = '<div class="atrak-ext-empty"><b>کتابخانه بارگذاری نشد</b><p>فایل‌های کتابخانهٔ آموزشی هنوز آماده نیستند. صفحه را تازه‌سازی کن.</p></div>';
