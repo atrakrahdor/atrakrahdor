@@ -427,3 +427,84 @@ html.dark-mode .atrak-responsive-announcement-footer { border-top-color: rgba(23
   .atrak-responsive-announcement-overlay,
   .atrak-responsive-announcement-modal button { transition: none !important; }
 }
+
+
+/* Desktop announcement image frame: exact 2048×744 banner proportion. */
+/* Keep mobile announcement cards untouched. On desktop, use the same wide
+   2048:744 frame as the supplied artwork so the full banner fits the card. */
+@media (min-width:681px) {
+  html body main#mainAppContent #announcementsCarousel#announcementsCarousel#announcementsCarousel#announcementsCarousel {
+    width:100%!important;
+    max-width:100%!important;
+    overflow:visible!important;
+  }
+
+  html body main#mainAppContent #announcementsCarousel#announcementsCarousel#announcementsCarousel#announcementsCarousel
+  > #carouselTrack#carouselTrack#carouselTrack#carouselTrack {
+    width:calc(100% - 14px)!important;
+    height:auto!important;
+    min-height:0!important;
+    max-height:none!important;
+    aspect-ratio:2048 / 744!important;
+    overflow:visible!important;
+  }
+
+  html body main#mainAppContent #announcementsCarousel#announcementsCarousel#announcementsCarousel#announcementsCarousel
+  > #carouselTrack#carouselTrack#carouselTrack#carouselTrack > .carousel-slide {
+    top:0!important;
+    bottom:auto!important;
+    width:calc(100% - 40px)!important;
+    min-width:0!important;
+    max-width:calc(100% - 40px)!important;
+    height:auto!important;
+    min-height:0!important;
+    max-height:none!important;
+    aspect-ratio:2048 / 744!important;
+    overflow:hidden!important;
+    border-radius:20px!important;
+    clip-path:inset(0 round 20px)!important;
+    -webkit-clip-path:inset(0 round 20px)!important;
+    box-sizing:border-box!important;
+  }
+
+  html body main#mainAppContent #announcementsCarousel#announcementsCarousel#announcementsCarousel#announcementsCarousel
+  > #carouselTrack#carouselTrack#carouselTrack#carouselTrack > .carousel-slide .deck-card-face--front {
+    position:absolute!important;
+    inset:0!important;
+    width:100%!important;
+    height:100%!important;
+    border-radius:20px!important;
+    overflow:hidden!important;
+    clip-path:inset(0 round 20px)!important;
+    -webkit-clip-path:inset(0 round 20px)!important;
+  }
+
+  html body main#mainAppContent #announcementsCarousel#announcementsCarousel#announcementsCarousel#announcementsCarousel
+  > #carouselTrack#carouselTrack#carouselTrack#carouselTrack > .carousel-slide .deck-card-face--front > img,
+  html body main#mainAppContent #announcementsCarousel#announcementsCarousel#announcementsCarousel#announcementsCarousel
+  > #carouselTrack#carouselTrack#carouselTrack#carouselTrack > .carousel-slide .deck-card-face--front > video,
+  html body main#mainAppContent #announcementsCarousel#announcementsCarousel#announcementsCarousel#announcementsCarousel
+  > #carouselTrack#carouselTrack#carouselTrack#carouselTrack > .carousel-slide > img,
+  html body main#mainAppContent #announcementsCarousel#announcementsCarousel#announcementsCarousel#announcementsCarousel
+  > #carouselTrack#carouselTrack#carouselTrack#carouselTrack > .carousel-slide > video {
+    position:absolute!important;
+    z-index:5!important;
+    inset:0!important;
+    display:block!important;
+    width:100%!important;
+    height:100%!important;
+    min-width:100%!important;
+    min-height:100%!important;
+    max-width:100%!important;
+    max-height:100%!important;
+    margin:0!important;
+    padding:0!important;
+    border:0!important;
+    border-radius:20px!important;
+    clip-path:inset(0 round 20px)!important;
+    -webkit-clip-path:inset(0 round 20px)!important;
+    object-fit:cover!important;
+    object-position:center center!important;
+  }
+}
+
