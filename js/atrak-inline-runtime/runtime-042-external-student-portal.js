@@ -25,6 +25,7 @@
     sharedCourseImagesPromise: null,
     newsFetchAttempted: false,
     newsFetchPromise: null,
+    newsRefreshTimer: null,
     newsUpdatedAt: 0,
     newsFetchError: '',
     currentSitePage: null,
@@ -97,6 +98,13 @@
     root.classList.add('is-open');
     root.setAttribute('aria-hidden', 'false');
     document.body.classList.add('atrak-ext-portal-open');
+    if (state.newsRefreshTimer) window.clearInterval(state.newsRefreshTimer);
+    state.newsRefreshTimer = window.setInterval(function () {
+      var activeRoot = document.getElementById(ROOT_ID);
+      if (activeRoot && activeRoot.classList.contains('is-open') && document.visibilityState !== 'hidden') {
+        loadDashboardNews(true);
+      }
+    }, 180000);
     state.profile = readPreviewProfile();
     state.membership = null;
     state.accessStatus = 'preview';
@@ -116,6 +124,10 @@
     root.classList.remove('is-open');
     root.setAttribute('aria-hidden', 'true');
     document.body.classList.remove('atrak-ext-portal-open');
+    if (state.newsRefreshTimer) {
+      window.clearInterval(state.newsRefreshTimer);
+      state.newsRefreshTimer = null;
+    }
     var trigger = state.lastTrigger;
     state.lastTrigger = null;
     if (trigger && document.documentElement.contains(trigger) && typeof trigger.focus === 'function') trigger.focus();
