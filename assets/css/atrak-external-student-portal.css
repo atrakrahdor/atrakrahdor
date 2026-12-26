@@ -3666,3 +3666,156 @@ html body #mainAppContent:has(.asl2-shell) > .asl2-shell,
   }
 }
 
+
+
+/* Atrak library — true frameless content layout, v2. */
+/* The library is embedded inside the student dashboard. Its page wrapper,
+   status strip and filter workspace must not look like nested outer cards. */
+#atrakExternalStudentPortal[data-ext-theme] #atrakExtMain .atrak-ext-view-content:has(#atrakExtLearningMount),
+#atrakExternalStudentPortal[data-ext-theme] #atrakExtMain .atrak-ext-view-content:has(#atrakExtLearningMount) > #atrakExtLearningMount,
+#atrakExternalStudentPortal[data-ext-theme] #atrakExtLearningMount > .asl2-shell {
+  width:100%!important;
+  max-width:none!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  outline:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  filter:none!important;
+}
+#atrakExternalStudentPortal[data-ext-theme] #atrakExtMain .atrak-ext-view-content:has(#atrakExtLearningMount) {
+  padding:28px clamp(20px,3vw,46px) 52px!important;
+}
+#atrakExternalStudentPortal[data-ext-theme] #atrakExtLearningMount > .asl2-shell {
+  margin:0 auto 34px!important;
+  padding:0!important;
+}
+#atrakExternalStudentPortal[data-ext-theme] #atrakExtLearningMount .asl2-shell::before,
+#atrakExternalStudentPortal[data-ext-theme] #atrakExtLearningMount .asl2-shell::after,
+#atrakExternalStudentPortal[data-ext-theme] #atrakExtLearningMount .asl2-workspace::before,
+#atrakExternalStudentPortal[data-ext-theme] #atrakExtLearningMount .asl2-workspace::after {
+  content:none!important;
+  display:none!important;
+}
+
+/* Status filters become free-standing chips — no full-width bar behind them. */
+#atrakExternalStudentPortal[data-ext-theme] #atrakExtLearningMount .asl2-status-tabs {
+  display:flex!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  flex-wrap:wrap!important;
+  gap:9px!important;
+  width:100%!important;
+  min-height:0!important;
+  margin:8px 0 17px!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  outline:0!important;
+}
+#atrakExternalStudentPortal[data-ext-theme] #atrakExtLearningMount .asl2-status-tabs button {
+  min-height:37px!important;
+  padding:7px 14px!important;
+  border:1px solid var(--lib-border)!important;
+  border-radius:11px!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
+
+/* Remove the big filter-panel frame. Keep fine borders on each control itself. */
+#atrakExternalStudentPortal[data-ext-theme] #atrakExtLearningMount .asl2-workspace {
+  display:block!important;
+  width:100%!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  outline:0!important;
+}
+#atrakExternalStudentPortal[data-ext-theme] #atrakExtLearningMount .asl2-toolbar {
+  display:flex!important;
+  align-items:center!important;
+  gap:11px!important;
+  width:100%!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  outline:0!important;
+}
+#atrakExternalStudentPortal[data-ext-theme] #atrakExtLearningMount .asl2-toolbar > .asl2-search,
+#atrakExternalStudentPortal[data-ext-theme] #atrakExtLearningMount .asl2-toolbar > .asl2-filter,
+#atrakExternalStudentPortal[data-ext-theme] #atrakExtLearningMount .asl2-toolbar > .asl2-sort,
+#atrakExternalStudentPortal[data-ext-theme] #atrakExtLearningMount .asl2-toolbar > .asl2-view-toggle {
+  border:1px solid var(--lib-border)!important;
+  border-radius:12px!important;
+  background:var(--lib-surface)!important;
+  box-shadow:none!important;
+}
+#atrakExternalStudentPortal[data-ext-theme] #atrakExtLearningMount .asl2-tags-filter {
+  margin-top:12px!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
+#atrakExternalStudentPortal[data-ext-theme] #atrakExtLearningMount .asl2-results-head {
+  margin:27px 2px 15px!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
+#atrakExternalStudentPortal[data-ext-theme] #atrakExtLearningMount .asl2-resource-grid {
+  gap:17px!important;
+  row-gap:20px!important;
+}
+#atrakExternalStudentPortal[data-ext-theme] #atrakExtLearningMount .asl2-card {
+  border:1px solid var(--lib-border)!important;
+  border-radius:16px!important;
+  background:var(--lib-surface)!important;
+  box-shadow:0 7px 22px rgba(0,0,0,.07)!important;
+}
+@media(max-width:900px) {
+  #atrakExternalStudentPortal[data-ext-theme] #atrakExtMain .atrak-ext-view-content:has(#atrakExtLearningMount) {
+    padding:20px 17px 40px!important;
+  }
+  #atrakExternalStudentPortal[data-ext-theme] #atrakExtLearningMount .asl2-toolbar {
+    gap:9px!important;
+  }
+}
+@media(max-width:600px) {
+  #atrakExternalStudentPortal[data-ext-theme] #atrakExtMain .atrak-ext-view-content:has(#atrakExtLearningMount) {
+    padding:14px 10px 32px!important;
+  }
+  #atrakExternalStudentPortal[data-ext-theme] #atrakExtLearningMount > .asl2-shell {
+    margin-bottom:22px!important;
+  }
+  #atrakExternalStudentPortal[data-ext-theme] #atrakExtLearningMount .asl2-status-tabs {
+    gap:6px!important;
+    margin:6px 0 12px!important;
+  }
+  #atrakExternalStudentPortal[data-ext-theme] #atrakExtLearningMount .asl2-status-tabs button {
+    min-height:33px!important;
+    padding:6px 10px!important;
+  }
+  #atrakExternalStudentPortal[data-ext-theme] #atrakExtLearningMount .asl2-toolbar {
+    gap:8px!important;
+  }
+  #atrakExternalStudentPortal[data-ext-theme] #atrakExtLearningMount .asl2-resource-grid {
+    gap:12px!important;
+  }
+}
+
