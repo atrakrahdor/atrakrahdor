@@ -22,7 +22,8 @@
     mode: 'login',
     lastTrigger: null,
     sharedCourseImages: null,
-    sharedCourseImagesPromise: null
+    sharedCourseImagesPromise: null,
+    newsFetchAttempted: false
   };
 
   function escapeHtml(value) {
@@ -358,16 +359,17 @@
   }
 
   var viewLabels = {
-    overview: 'نمای کلی',
+    overview: 'داشبورد',
     courses: 'درس‌های من',
-    resources: 'منابع آموزشی',
-    progress: 'پیشرفت تحصیلی',
-    support: 'پشتیبانی',
-    subscription: 'اشتراک و پرداخت',
-    profile: 'پروفایل آموزشی',
+    resources: 'کتابخانه و منابع',
+    progress: 'گزارش پیشرفت',
+    announcements: 'اخبار و اطلاعیه‌ها',
+    support: 'پشتیبانی و مشاوره',
+    subscription: 'اشتراک و خدمات',
+    profile: 'تنظیمات',
     library: 'کتابخانهٔ درس'
   };
-  var dashboardNavKeys = ['overview','courses','resources','progress','support','subscription','profile'];
+  var dashboardNavKeys = ['overview','courses','resources','progress','announcements','support','profile'];
 
   function readPreviewProfile() {
     try {
@@ -608,75 +610,97 @@
     renderDashboard('library');
   }
 
+
+  function dashboardNewsItems() {
+    var items = window.__atrakNewsCloudItems;
+    if (!Array.isArray(items)) { try { items = JSON.parse(localStorage.getItem('atrak_school_news_v1') || '[]'); } catch (e) { items = []; } }
+    return Array.isArray(items) ? items.filter(function (x) { return x && x.title; }).slice().reverse().slice(0, 6) : [];
+  }
+  function dashboardText(value, limit) {
+    var text = String(value == null ? '' : value).replace(/<[^>]*>/g, ' ').replace(/&nbsp;/gi, ' ').replace(/\s+/g, ' ').trim();
+    return limit && text.length > limit ? text.slice(0, limit).trim() + '…' : text;
+  }
+  function dashboardDate() {
+    try { return new Intl.DateTimeFormat('fa-IR', {weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'Asia/Tehran'}).format(new Date()); } catch(e) { return 'تقویم اترک'; }
+  }
+  function dashboardTool(action, icon, title, caption, cls) {
+    return '<button type="button" class="atrak-ext-tool-card ' + (cls || '') + '" data-ext-action="' + action + '"><span class="atrak-ext-tool-glyph">' + icon + '</span><b>' + title + '</b><small>' + caption + '</small></button>';
+  }
+  function dashboardNews(items) {
+    if (!items.length) return '<div class="atrak-ext-news-empty"><b>اطلاعیهٔ تازه‌ای منتشر نشده است.</b><small>اطلاعیه‌های رسمی اترک پس از انتشار در همین بخش نمایش داده می‌شوند.</small></div>';
+    return '<div class="atrak-ext-news-list">' + items.slice(0,4).map(function(x) {
+      return '<article class="atrak-ext-news-item"><span class="atrak-ext-news-mark">●</span><div><b>' + escapeHtml(dashboardText(x.title,100)) + '</b><p>' + escapeHtml(dashboardText(x.content || '',120)) + '</p><small>' + escapeHtml(dashboardText(x.date || '',35)) + '</small></div></article>';
+    }).join('') + '</div>';
+  }
+  function dashboardRecent(progress) {
+    if (!progress.recent.length) return '<div class="atrak-ext-dashboard-empty">هنوز فعالیتی ثبت نشده است؛ بعد از مطالعهٔ یک منبع، سابقهٔ آن اینجا نمایش داده می‌شود.</div>';
+    return '<div class="atrak-ext-dashboard-recent-list">' + progress.recent.slice(0,3).map(function(x) {
+      var course = getCourseById(x.lessonId);
+      return '<button type="button" data-ext-course-open data-ext-course-id="' + escapeHtml(x.lessonId) + '"><span class="atrak-ext-recent-dot">✓</span><span><b>' + escapeHtml(x.title || 'منبع آموزشی') + '</b><small>' + escapeHtml(course ? course.name : 'کتابخانهٔ اترک') + '</small></span><i>←</i></button>';
+    }).join('') + '</div>';
+  }
+  function renderDashboardOverview(profile,courses,allResources,progress) {
+    var name=String(profile.full_name || 'دانش‌آموز').trim().split(/\s+/)[0] || 'دانش‌آموز';
+    var grade=({7:'هفتم',8:'هشتم',9:'نهم',10:'دهم',11:'یازدهم',12:'دوازدهم'})[Number(profile.grade)] || String(profile.grade || '—');
+    var track=Number(profile.grade)<=9?'متوسطهٔ اول':String(profile.field_of_study || 'رشته تحصیلی');
+    var news=dashboardNewsItems(), video=null;
+    for(var i=0;i<allResources.length;i++){if(allResources[i].resource&&allResources[i].resource.type==='video'){video=allResources[i];break;}}
+    var featured=video
+      ? '<article class="atrak-ext-feature-resource"><div class="atrak-ext-feature-resource-cover">' + (getCourseCardImage(video.course)?'<img src="'+escapeHtml(getCourseCardImage(video.course))+'" alt="" loading="lazy">':'<span>▶</span>') + '<i>ویدئوی آموزشی</i></div><div class="atrak-ext-feature-resource-copy"><span>ادامهٔ یادگیری</span><b>'+escapeHtml(video.resource.title||'ویدئوی آموزشی')+'</b><small>'+escapeHtml(video.course.name)+'</small><button type="button" data-ext-resource-open data-ext-course-id="'+escapeHtml(video.course.id)+'" data-ext-resource-type="video">مشاهدهٔ ویدئو ←</button></div></article>'
+      : '<article class="atrak-ext-feature-resource"><div class="atrak-ext-feature-resource-cover"><span>▤</span></div><div class="atrak-ext-feature-resource-copy"><span>کتابخانهٔ درسی</span><b>منابع پایهٔ '+escapeHtml(grade)+'</b><small>کتاب‌ها، جزوه‌ها و ویدئوهای منتشرشده در LMS</small><button type="button" data-ext-action="view-resources">مشاهدهٔ منابع ←</button></div></article>';
+    return '<div class="atrak-ext-overview">' +
+      '<section class="atrak-ext-reference-hero"><div class="atrak-ext-reference-hero-copy"><span>ATRAK · STUDENT SPACE</span><h1>از آموزش تا گرفتن <em>دیپلم رسمی</em></h1><p>تحت نظارت رسمی آموزش و پرورش</p><i></i></div><div class="atrak-ext-reference-hero-art"><svg viewBox="0 0 270 150" aria-hidden="true"><path d="M24 113h124v21H24z" fill="#d9e7fa"/><path d="M34 89h104v24H34z" fill="#fff"/><path d="M44 70h85v19H44z" fill="#8db7ea"/><path d="M22 64 96 24l80 41-79 32z" fill="#102344" stroke="#e9c56c" stroke-width="2"/><path d="m96 24 1 43M174 65v36" stroke="#f1ca68" stroke-width="2"/><path d="M170 100q8 8 15 0" fill="none" stroke="#f1ca68" stroke-width="3"/><path d="M199 25c15 11 25 29 27 48-15-5-26-16-33-31" fill="#8fb9ef" opacity=".8"/></svg></div></section>' +
+      '<section class="atrak-ext-welcome-line"><div><span class="atrak-ext-eyebrow">فضای آموزشی اختصاصی</span><h2>سلام '+escapeHtml(name)+'، خوش آمدی.</h2><p>پایهٔ '+escapeHtml(grade)+' · '+escapeHtml(track)+'</p></div><div class="atrak-ext-welcome-line-badge"><span>✓</span><b>مسیر یادگیری تو آماده است</b></div></section>' +
+      '<section class="atrak-ext-tool-section"><div class="atrak-ext-section-heading"><div><span class="atrak-ext-eyebrow">QUICK ACCESS</span><h2>امکانات آموزشی اترک</h2></div><small>دسترسی مستقیم به ابزارها و خدمات سایت</small></div><div class="atrak-ext-tool-grid">' +
+      dashboardTool('tool-honors','🏆','افتخارات و مدارک','گواهی‌ها و دستاوردها','tool-gold')+
+      dashboardTool('tool-support','▤','پشتیبانی و مشاوره','گفت‌وگو با اترک','tool-blue')+
+      dashboardTool('tool-ai','✦','دستیار هوشمند اترک AI','راهنمای یادگیری','tool-violet')+
+      dashboardTool('tool-calendar','▦','تقویم و برنامه‌ها','تقویم رسمی ایران','tool-cyan')+
+      dashboardTool('tool-calculator','▣','ماشین‌حساب و تبدیل‌ها','محاسبات کاربردی','tool-teal')+
+      dashboardTool('tool-math-center','∑','ابزارهای ریاضی','آمار، نمودار و معادلات','tool-sky')+
+      dashboardTool('view-resources','▤','کتابخانه و منابع','کتاب، جزوه و ویدئو','tool-gold')+
+      dashboardTool('view-courses','▶','درس‌های من','درس‌های پایه و رشته','tool-blue')+
+      '</div></section><div class="atrak-ext-reference-grid">' +
+      '<section class="atrak-ext-reference-panel atrak-ext-progress-panel"><div class="atrak-ext-panel-heading"><div><span class="atrak-ext-eyebrow">LEARNING PROGRESS</span><h2>پیشرفت تحصیلی</h2></div><button type="button" data-ext-action="view-progress">گزارش کامل ←</button></div><div class="atrak-ext-progress-visual"><div class="atrak-ext-progress-ring" style="--progress-angle:'+(progress.percent*3.6)+'deg"><div><b>'+progress.percent+'٪</b><small>پیشرفت منابع</small></div></div><div class="atrak-ext-progress-facts"><div><span class="fact-green">✓</span><span><b>'+progress.completed+'</b><small>منبع تکمیل‌شده</small></span></div><div><span class="fact-violet">✦</span><span><b>'+progress.saved+'</b><small>منبع نشان‌شده</small></span></div><div><span class="fact-gold">▤</span><span><b>'+courses.length+'</b><small>درس در مسیر آموزشی</small></span></div></div></div><div class="atrak-ext-progress-foot"><span>مجموع منابع قابل پیگیری: '+allResources.length+'</span><b>'+(progress.total?progress.percent+'٪ تکمیل‌شده':'آمادهٔ شروع')+'</b></div></section>' +
+      '<section class="atrak-ext-reference-panel atrak-ext-news-panel"><div class="atrak-ext-panel-heading"><div><span class="atrak-ext-eyebrow">ATRAK UPDATES</span><h2>آخرین اطلاعیه‌ها</h2></div><button type="button" data-ext-action="view-announcements">مشاهدهٔ همه ←</button></div>'+dashboardNews(news)+'</section>' +
+      '<section class="atrak-ext-reference-panel atrak-ext-calendar-panel"><div class="atrak-ext-panel-heading"><div><span class="atrak-ext-eyebrow">OFFICIAL CALENDAR</span><h2>تقویم و رویدادها</h2></div><span class="atrak-ext-calendar-icon">▦</span></div><div class="atrak-ext-calendar-date"><b>'+escapeHtml(dashboardDate())+'</b><small>ساعت رسمی ایران · Asia/Tehran</small></div><div class="atrak-ext-calendar-preview-art"><span>امروز</span><b>تقویم شمسی و مناسبت‌ها</b><small>تعطیلات رسمی، مناسبت‌ها و تاریخ‌های روز</small></div><button type="button" class="atrak-ext-panel-primary" data-ext-action="tool-calendar">بازکردن تقویم اترک ←</button></section></div>' +
+      '<div class="atrak-ext-overview-bottom"><section class="atrak-ext-reference-panel atrak-ext-learning-panel"><div class="atrak-ext-panel-heading"><div><span class="atrak-ext-eyebrow">CONTINUE LEARNING</span><h2>پیشنهاد یادگیری</h2></div><button type="button" data-ext-action="view-courses">همهٔ درس‌ها ←</button></div>'+featured+'</section>' +
+      '<section class="atrak-ext-reference-panel atrak-ext-activity-panel"><div class="atrak-ext-panel-heading"><div><span class="atrak-ext-eyebrow">RECENT ACTIVITY</span><h2>آخرین فعالیت‌های آموزشی</h2></div><button type="button" data-ext-action="view-progress">جزئیات</button></div>'+dashboardRecent(progress)+'</section></div>' +
+      '<section class="atrak-ext-extra-tools"><div class="atrak-ext-section-heading"><div><span class="atrak-ext-eyebrow">MORE TOOLS</span><h2>ابزارهای تکمیلی</h2></div></div><div class="atrak-ext-extra-tools-grid">'+
+      dashboardTool('tool-age','◷','محاسبه سن','محاسبه‌گر تاریخ و سن','')+
+      dashboardTool('tool-lab','⚗','آزمایشگاه مجازی','تجربهٔ آزمایش‌های تعاملی','')+
+      dashboardTool('tool-route','⌖','مسیریابی تا اترک','موقعیت و مسیر مدرسه','')+
+      dashboardTool('tool-consultation','☏','مشاورهٔ آموزشی','گفت‌وگوی راهنمایی','')+
+      '</div></section></div>';
+  }
+
   function renderView(view) {
     var profile = state.profile || {};
-    var gradeText = 'پایهٔ ' + escapeHtml(profile.grade || '—');
     var fieldText = escapeHtml(profile.field_of_study || '—');
     var active = state.accessStatus === 'active';
     var courses = getCoursesForProfile();
     var allResources = getAllProfileResources();
     var progress = getProgressSummary();
-
+    if (view === 'overview') return renderDashboardOverview(profile,courses,allResources,progress);
     if (view === 'courses') {
       var gradeName = ({7:'هفتم',8:'هشتم',9:'نهم',10:'دهم',11:'یازدهم',12:'دوازدهم'})[Number(profile.grade)] || profile.grade;
       var trackName = Number(profile.grade) <= 9 ? 'متوسطهٔ اول' : fieldText;
-      return '<section class="atrak-ext-courses-hero"><div class="atrak-ext-courses-hero-copy"><span class="atrak-ext-eyebrow">ATRAK LEARNING · COURSE LIBRARY</span><h1>درس‌های من</h1><p>کتابخانهٔ درسی پایهٔ ' + escapeHtml(gradeName) + ' · ' + escapeHtml(trackName) + '</p><div class="atrak-ext-courses-hero-tags"><span>محتوای رسمی LMS اترک</span><span>دسترسی یکپارچه به منابع</span></div></div><div class="atrak-ext-courses-hero-count"><b>' + courses.length + '</b><span>درس در مسیر آموزشی تو</span></div><div class="atrak-ext-courses-hero-orbit" aria-hidden="true"></div></section>' +
-        '<div class="atrak-ext-course-summary"><span><b>' + courses.length + '</b><small>درس‌های پایه</small></span><span><b>' + allResources.length + '</b><small>منبع منتشرشده</small></span><span><b>' + courses.filter(function (c) { return getLessonResources(c).length > 0; }).length + '</b><small>درس دارای محتوا</small></span></div>' +
-        '<div class="atrak-ext-course-section-head"><div><span class="atrak-ext-eyebrow">YOUR SUBJECTS</span><h2>همهٔ درس‌ها</h2><p>برای ورود به کتابخانه، تصویر یا دکمهٔ هر درس را انتخاب کن.</p></div><span class="atrak-ext-course-section-index">' + escapeHtml(gradeName) + ' / ' + courses.length + '</span></div>' +
-        renderCourseCards(courses) +
-        '<p class="atrak-ext-local-note">تصویر جلدها و عنوان درس‌ها از صفحات اصلی LMS اترک گرفته شده‌اند. منابع منتشرنشده در کتابخانهٔ هر درس خالی نمایش داده می‌شوند.</p>';
+      return '<section class="atrak-ext-courses-hero"><div class="atrak-ext-courses-hero-copy"><span class="atrak-ext-eyebrow">ATRAK LEARNING · COURSE LIBRARY</span><h1>درس‌های من</h1><p>کتابخانهٔ درسی پایهٔ '+escapeHtml(gradeName)+' · '+escapeHtml(trackName)+'</p></div><div class="atrak-ext-courses-hero-count"><b>'+courses.length+'</b><span>درس در مسیر آموزشی تو</span></div></section><div class="atrak-ext-course-summary"><span><b>'+courses.length+'</b><small>درس‌های پایه</small></span><span><b>'+allResources.length+'</b><small>منبع منتشرشده</small></span><span><b>'+courses.filter(function(c){return getLessonResources(c).length>0;}).length+'</b><small>درس دارای محتوا</small></span></div><div class="atrak-ext-course-section-head"><div><span class="atrak-ext-eyebrow">YOUR SUBJECTS</span><h2>همهٔ درس‌ها</h2><p>برای ورود به کتابخانه، تصویر یا دکمهٔ هر درس را انتخاب کن.</p></div><span class="atrak-ext-course-section-index">'+escapeHtml(gradeName)+' / '+courses.length+'</span></div>'+renderCourseCards(courses)+'<p class="atrak-ext-local-note">تصاویر جلد و عنوان درس‌ها از LMS اترک دریافت می‌شوند.</p>';
     }
-    if (view === 'resources') {
-      return '<div class="atrak-ext-view-heading"><span class="atrak-ext-eyebrow">LEARNING LIBRARY</span><h1>همهٔ منابع آموزشی</h1><p>جست‌وجو در کتاب‌ها، جزوه‌ها، ویدیوها، پرسش‌ها و منابع تکمیلی درس‌های انتخابی</p></div>' +
-        '<div class="atrak-ext-resource-toolbar"><label><span>جست‌وجو</span><input id="atrakExtResourceSearch" type="search" placeholder="نام درس یا منبع را بنویس…"></label><label><span>نوع منبع</span><select id="atrakExtResourceType"><option value="all">همهٔ منابع</option><option value="book">کتاب درسی</option><option value="note">جزوه</option><option value="video">ویدیو</option><option value="question">پرسش و آزمون</option><option value="link">منابع تکمیلی</option></select></label></div>' +
-        '<div class="atrak-ext-resource-total"><b>' + allResources.length + '</b> منبع در درس‌های انتخابی</div><div id="atrakExtResourceResults">' + renderResourceResults('', 'all') + '</div>';
+    if (view === 'resources') return '<div class="atrak-ext-view-heading"><span class="atrak-ext-eyebrow">LEARNING LIBRARY</span><h1>کتابخانه و منابع</h1><p>جست‌وجو در کتاب‌های درسی، جزوه‌ها، ویدئوها، پرسش‌های آموزشی و منابع تکمیلی درس‌ها</p></div><div class="atrak-ext-resource-toolbar"><label><span>جست‌وجو</span><input id="atrakExtResourceSearch" type="search" placeholder="نام درس یا منبع را بنویس…"></label><label><span>نوع منبع</span><select id="atrakExtResourceType"><option value="all">همهٔ منابع</option><option value="book">کتاب درسی</option><option value="note">جزوه</option><option value="video">ویدئو</option><option value="question">پرسش‌های آموزشی</option><option value="link">منابع تکمیلی</option></select></label></div><div class="atrak-ext-resource-total"><b>'+allResources.length+'</b> منبع در درس‌های انتخابی</div><div id="atrakExtResourceResults">'+renderResourceResults('','all')+'</div>';
+    if (view === 'progress') return '<div class="atrak-ext-view-heading"><span class="atrak-ext-eyebrow">LEARNING ANALYTICS</span><h1>گزارش پیشرفت</h1><p>آمار مطالعه، منابع تکمیل‌شده و فعالیت‌های ثبت‌شده در این دستگاه</p></div><div class="atrak-ext-progress-grid"><article><small>منابع قابل‌شمارش</small><b>'+progress.total+'</b></article><article><small>تکمیل‌شده</small><b>'+progress.completed+'</b></article><article><small>نشان‌شده‌ها</small><b>'+progress.saved+'</b></article></div><section class="atrak-ext-progress-card"><div><b>درصد پیشرفت منابع ثبت‌شده</b><strong>'+progress.percent+'٪</strong></div><i><em style="width:'+progress.percent+'%"></em></i><small>این گزارش از وضعیت مطالعه و نشان‌کردن منابع در کتابخانه ساخته می‌شود.</small></section><section class="atrak-ext-recent-card"><h2>آخرین فعالیت‌ها</h2>'+dashboardRecent(progress)+'</section>';
+    if (view === 'announcements') {
+      var items=dashboardNewsItems();
+      return '<div class="atrak-ext-view-heading"><span class="atrak-ext-eyebrow">ATRAK UPDATES</span><h1>اخبار و اطلاعیه‌ها</h1><p>خبرها و اطلاعیه‌های منتشرشدهٔ رسمی اترک</p></div><section class="atrak-ext-reference-panel atrak-ext-announcement-page"><div class="atrak-ext-panel-heading"><div><span class="atrak-ext-eyebrow">LATEST NEWS</span><h2>اطلاعیه‌های منتشرشده</h2></div><button type="button" data-ext-action="refresh-news">به‌روزرسانی ↻</button></div>'+(items.length?'<div class="atrak-ext-announcement-list">'+items.map(function(x){return '<article><span class="atrak-ext-news-mark">●</span><div><b>'+escapeHtml(dashboardText(x.title,130))+'</b><p>'+escapeHtml(dashboardText(x.content||'',260))+'</p><small>'+escapeHtml(dashboardText(x.date||'',45))+'</small></div></article>';}).join('')+'</div>':dashboardNews(items))+'</section>';
     }
-    if (view === 'progress') {
-      return '<div class="atrak-ext-view-heading"><span class="atrak-ext-eyebrow">LEARNING ANALYTICS</span><h1>پیشرفت تحصیلی</h1><p>فعالیت‌های ثبت‌شده در همین مرورگر و همین دستگاه</p></div>' +
-        '<div class="atrak-ext-progress-grid"><article><small>منابع قابل‌شمارش</small><b>' + progress.total + '</b></article><article><small>تکمیل‌شده</small><b>' + progress.completed + '</b></article><article><small>نشان‌شده‌ها</small><b>' + progress.saved + '</b></article></div>' +
-        '<section class="atrak-ext-progress-card"><div><b>درصد پیشرفت منابع ثبت‌شده</b><strong>' + progress.percent + '٪</strong></div><i><em style="width:' + progress.percent + '%"></em></i><small>این گزارش از دکمه‌های «مطالعه‌شده» و «نشان‌کردن» در کتابخانهٔ درس‌ها ساخته می‌شود.</small></section>' +
-        '<section class="atrak-ext-recent-card"><h2>آخرین فعالیت‌ها</h2>' + (progress.recent.length ? '<div class="atrak-ext-recent-list">' + progress.recent.map(function (item) {
-          var course = getCourseById(item.lessonId);
-          return '<button type="button" data-ext-course-open data-ext-course-id="' + escapeHtml(item.lessonId) + '"><span><b>' + escapeHtml(item.title || 'منبع آموزشی') + '</b><small>' + escapeHtml(course ? course.name : '') + '</small></span><i>بازکردن ←</i></button>';
-        }).join('') + '</div>' : '<p class="atrak-ext-muted">هنوز فعالیتی در کتابخانه ثبت نشده است. با بازکردن یک منبع، سابقهٔ مطالعه ساخته می‌شود.</p>') + '</section>';
-    }
-    if (view === 'support') {
-      return '<div class="atrak-ext-view-heading"><span class="atrak-ext-eyebrow">STUDENT SUPPORT</span><h1>پشتیبانی دانش‌آموز</h1><p>ارتباط با مدرسه و راهنمایی درباره سامانه</p></div>' +
-        '<div class="atrak-ext-support-card"><b>مرکز ارتباط با اترک</b><p>برای پیگیری پرسش‌های آموزشی، مشکل دسترسی به منابع یا راهنمایی درباره ثبت‌نام، وارد مرکز پشتیبانی سایت شو.</p><button type="button" data-ext-action="open-support">رفتن به مرکز پشتیبانی <b>←</b></button><button type="button" class="atrak-ext-secondary-action" data-ext-action="open-school-support">مشاهدهٔ مشاورهٔ آموزشی</button></div>';
-    }
+    if (view === 'support') return '<div class="atrak-ext-view-heading"><span class="atrak-ext-eyebrow">STUDENT SUPPORT</span><h1>پشتیبانی و مشاوره</h1><p>برای راهنمایی آموزشی و پشتیبانی سامانه، مسیر مناسب را انتخاب کن.</p></div><div class="atrak-ext-support-options"><article><span>☏</span><b>پشتیبانی آنلاین</b><p>پرسش دربارهٔ امکانات سایت و مشکلات سامانه</p><button type="button" data-ext-action="tool-support">شروع گفت‌وگو ←</button></article><article><span>✦</span><b>مشاورهٔ آموزشی</b><p>ارتباط با بخش مشاورهٔ آموزشی اترک</p><button type="button" data-ext-action="tool-consultation">شروع مشاوره ←</button></article><article><span>⌁</span><b>مرکز ارتباط با اترک</b><p>پیگیری درخواست و راهنمایی دربارهٔ خدمات مدرسه</p><button type="button" data-ext-action="open-support">ورود به مرکز ارتباط ←</button></article></div>';
     if (view === 'subscription') {
-      var statusClass = active ? 'is-active' : 'is-pending';
-      return '<div class="atrak-ext-view-heading"><span class="atrak-ext-eyebrow">MEMBERSHIP</span><h1>اشتراک و پرداخت</h1><p>وضعیت فعلی این پیش‌نمایش و شرایط دسترسی</p></div>' +
-        '<article class="atrak-ext-plan-card"><div class="atrak-ext-plan-top"><span class="atrak-ext-plan-tag">ATRAK · STUDENT ACCESS</span><span class="atrak-ext-plan-icon">∞</span></div>' +
-          '<h2>پروفایل آزمایشی دانش‌آموز آزاد</h2><p>انتخاب پایه و رشته در این مرحله صرفاً برای بررسی داشبورد و محتوای موجود است و به معنای خرید یا فعال‌شدن اشتراک نیست.</p>' +
-          '<div class="atrak-ext-plan-facts"><span><small>پایه</small><b>' + escapeHtml(profile.grade || '—') + '</b></span><span><small>رشته / شاخه</small><b>' + fieldText + '</b></span><span><small>وضعیت</small><b>پیش‌نمایش محلی</b></span></div>' +
-          '<div class="atrak-ext-payment-placeholder"><div><b>درگاه پرداخت هنوز متصل نشده است</b><small>پرداخت و فعال‌سازی اشتراک تا زمان اتصال و تأیید امن سمت سرور غیرفعال است.</small></div><button type="button" disabled aria-disabled="true">پرداخت غیرفعال</button></div>' +
-          '<button type="button" class="atrak-ext-secondary-action" data-ext-action="open-store">مشاهدهٔ اشتراک‌های سایت اترک <b>←</b></button>' +
-          '<div class="atrak-ext-discount"><label for="atrakExtDiscountCode">کد تخفیف اعلام‌شده</label><div><input id="atrakExtDiscountCode" type="text" readonly value="atrak.lms.schol.31173159"><button type="button" data-ext-action="copy-discount">کپی کد</button></div><small>کد تخفیف هنوز درصد یا مبلغ فعال‌شده ندارد؛ هیچ تخفیفی در این پیش‌نمایش اعمال نمی‌شود.</small></div>' +
-        '</article><div class="atrak-ext-message ' + statusClass + '" data-ext-message hidden></div>';
+      var statusClass=active?'is-active':'is-pending';
+      return '<div class="atrak-ext-view-heading"><span class="atrak-ext-eyebrow">MEMBERSHIP</span><h1>اشتراک و خدمات</h1><p>وضعیت فعلی این پیش‌نمایش و شرایط دسترسی</p></div><article class="atrak-ext-plan-card"><div class="atrak-ext-plan-top"><span class="atrak-ext-plan-tag">ATRAK · STUDENT ACCESS</span><span class="atrak-ext-plan-icon">∞</span></div><h2>پروفایل دانش‌آموز آزاد</h2><p>انتخاب پایه و رشته برای نمایش محتوای متناسب انجام شده است؛ این صفحه به معنای خرید یا فعال‌شدن اشتراک نیست.</p><div class="atrak-ext-plan-facts"><span><small>پایه</small><b>'+escapeHtml(profile.grade||'—')+'</b></span><span><small>رشته / شاخه</small><b>'+fieldText+'</b></span><span><small>وضعیت</small><b>پیش‌نمایش محلی</b></span></div><div class="atrak-ext-payment-placeholder"><div><b>درگاه پرداخت هنوز متصل نشده است</b><small>پرداخت و فعال‌سازی اشتراک تا زمان اتصال و تأیید امن سمت سرور غیرفعال است.</small></div><button type="button" disabled aria-disabled="true">پرداخت غیرفعال</button></div><button type="button" class="atrak-ext-secondary-action" data-ext-action="open-store">مشاهدهٔ خدمات و اشتراک‌های اترک ←</button><div class="atrak-ext-discount"><label for="atrakExtDiscountCode">کد تخفیف اعلام‌شده</label><div><input id="atrakExtDiscountCode" type="text" readonly value="atrak.lms.schol.31173159"><button type="button" data-ext-action="copy-discount">کپی کد</button></div><small>تخفیف تا زمان اعلام شرایط و فعال‌سازی درگاه، اعمال نمی‌شود.</small></div></article><div class="atrak-ext-message '+statusClass+'" data-ext-message hidden></div>';
     }
-    if (view === 'profile') {
-      return '<div class="atrak-ext-view-heading"><span class="atrak-ext-eyebrow">MY PROFILE</span><h1>تنظیمات پروفایل آموزشی</h1><p>مشخصات نمایشی و مسیر تحصیلی‌ات را مدیریت کن.</p></div>' +
-        '<div class="atrak-ext-profile-card"><div class="atrak-ext-message is-info">این پروفایل فقط در حافظهٔ همین مرورگر ذخیره می‌شود و هنوز به حساب آنلاین متصل نیست.</div><div class="atrak-ext-message" data-ext-message hidden></div>' +
-        '<form data-ext-edit-profile class="atrak-ext-profile-form">' +
-          '<label class="atrak-ext-field"><span>نام و نام خانوادگی (اختیاری)</span><input name="full_name" maxlength="80" value="' + escapeHtml(profile.full_name || '') + '" placeholder="نام نمایشی"></label>' +
-          '<div class="atrak-ext-field-grid"><label class="atrak-ext-field"><span>پایهٔ تحصیلی</span><select name="grade" id="atrakExtGrade" required>' + [7,8,9,10,11,12].map(function(n){return '<option value="'+n+'"'+(Number(profile.grade)===n?' selected':'')+'>پایهٔ '+['هفتم','هشتم','نهم','دهم','یازدهم','دوازدهم'][n-7]+'</option>';}).join('') + '</select></label>' +
-          '<label class="atrak-ext-field"><span>رشته / شاخه</span><select name="field_of_study" id="atrakExtField"' + (Number(profile.grade) <= 9 ? ' disabled' : '') + ' required>' + trackOptions(profile.grade, profile.field_of_study) + '</select></label></div>' +
-          '<label class="atrak-ext-field"><span>نام مدرسه (اختیاری)</span><input name="school_name" maxlength="100" value="' + escapeHtml(profile.school_name || '') + '" placeholder="نام مدرسه"></label>' +
-          '<button class="atrak-ext-primary" type="submit"><span>ذخیرهٔ پروفایل</span><b>←</b></button></form>' +
-          '<button type="button" class="atrak-ext-danger-action" data-ext-action="reset-profile">پاک‌کردن پروفایل از این دستگاه</button></div>';
-    }
-    if (view === 'library') {
-      return '<div class="atrak-ext-library-heading"><button type="button" data-ext-action="back-courses">← بازگشت به درس‌ها</button><span>ATRAK · SUBJECT LIBRARY</span></div><div id="atrakExtLearningMount" class="atrak-ext-library-mount"><div class="atrak-ext-empty"><b>در حال بازکردن کتابخانهٔ درس…</b></div></div>';
-    }
-    var progressTitle = progress.total ? progress.percent + '٪ تکمیل منابع ثبت‌شده' : 'آمادهٔ شروع یادگیری';
-    return '<div class="atrak-ext-welcome"><div class="atrak-ext-welcome-top"><div><span class="atrak-ext-eyebrow">ATRAK STUDENT SPACE</span><h1>سلام ' + escapeHtml((profile.full_name || 'دانش‌آموز').split(/\s+/)[0]) + '، خوش آمدی.</h1><p>' + gradeText + ' · ' + fieldText + '</p></div><span class="atrak-ext-welcome-emblem">A</span></div>' +
-      '<section class="atrak-ext-dashboard-hero"><div class="atrak-ext-dashboard-hero-copy"><span>ATRAK · STUDENT SPACE</span><h2>از آموزش تا گرفتن <em>دیپلم رسمی</em></h2><p>تحت نظارت رسمی آموزش و پرورش</p><i></i></div><div class="atrak-ext-dashboard-hero-art" aria-hidden="true"><span>✦</span><b>▱</b><i>⌑</i></div></section><div class="atrak-ext-local-banner"><b>فضای یادگیری شما</b><span>منابع آموزشی از LMS اترک نمایش داده می‌شوند؛ پیشرفت و پروفایل شما در همین دستگاه نگهداری می‌شود.</span></div>' +
-      '<div class="atrak-ext-summary-grid"><article><small>پایهٔ تحصیلی</small><b>' + gradeText + '</b></article><article><small>درس‌های این مسیر</small><b>' + courses.length + '</b></article><article><small>منابع ثبت‌شده</small><b>' + allResources.length + '</b></article></div>' +
-      '<section class="atrak-ext-overview-progress"><div><b>پیشرفت یادگیری</b><span>' + progressTitle + '</span></div><i><em style="width:' + progress.percent + '%"></em></i></section>' +
-      '<section class="atrak-ext-shortcut-strip"><button type="button" data-ext-action="view-courses"><i>▶</i><b>درس‌های من</b><small>کتابخانهٔ درسی</small></button><button type="button" data-ext-action="view-resources"><i>▤</i><b>کتابخانهٔ منابع</b><small>ویدیو، کتاب و جزوه</small></button><button type="button" data-ext-action="view-progress"><i>↗</i><b>پیشرفت من</b><small>گزارش یادگیری</small></button><button type="button" data-ext-action="view-support"><i>☏</i><b>پشتیبانی</b><small>راهنمایی و ارتباط</small></button></section><div class="atrak-ext-view-heading compact"><span class="atrak-ext-eyebrow">YOUR LEARNING SPACE</span><h2>دسترسی سریع</h2></div>' +
-      '<div class="atrak-ext-feature-grid"><article><i>01</i><b>درس‌های من</b><span>فهرست کامل درس‌های پایه و رشته</span><button type="button" data-ext-action="view-courses">مشاهدهٔ درس‌ها</button></article><article><i>02</i><b>همهٔ منابع</b><span>جست‌وجو در محتوای منتشرشدهٔ LMS</span><button type="button" data-ext-action="view-resources">جست‌وجوی منابع</button></article><article><i>03</i><b>پیشرفت تحصیلی</b><span>نشان‌شده‌ها و منابع تکمیل‌شده</span><button type="button" data-ext-action="view-progress">گزارش پیشرفت</button></article><article><i>04</i><b>پروفایل آموزشی</b><span>تنظیم پایه، رشته و مشخصات نمایشی</span><button type="button" data-ext-action="view-profile">تنظیم پروفایل</button></article></div>' +
-      '<div class="atrak-ext-dashboard-foot"><span>اطلاعات محلی · ' + escapeHtml(profile.full_name || 'دانش‌آموز آزاد') + '</span><button type="button" data-ext-action="subscription">وضعیت اشتراک <b>←</b></button></div></div>';
+    if (view === 'profile') return '<div class="atrak-ext-view-heading"><span class="atrak-ext-eyebrow">MY PROFILE</span><h1>تنظیمات دانش‌آموزی</h1><p>مشخصات نمایشی و مسیر تحصیلی‌ات را مدیریت کن.</p></div><div class="atrak-ext-profile-card"><div class="atrak-ext-message is-info">این پروفایل در حافظهٔ همین مرورگر ذخیره می‌شود و هنوز به حساب مدرسه متصل نیست.</div><div class="atrak-ext-message" data-ext-message hidden></div><form data-ext-edit-profile class="atrak-ext-profile-form"><label class="atrak-ext-field"><span>نام و نام خانوادگی (اختیاری)</span><input name="full_name" maxlength="80" value="'+escapeHtml(profile.full_name||'')+'" placeholder="نام نمایشی"></label><div class="atrak-ext-field-grid"><label class="atrak-ext-field"><span>پایهٔ تحصیلی</span><select name="grade" id="atrakExtGrade" required>'+[7,8,9,10,11,12].map(function(n){return '<option value="'+n+'"'+(Number(profile.grade)===n?' selected':'')+'>پایهٔ '+['هفتم','هشتم','نهم','دهم','یازدهم','دوازدهم'][n-7]+'</option>';}).join('')+'</select></label><label class="atrak-ext-field"><span>رشته / شاخه</span><select name="field_of_study" id="atrakExtField"'+(Number(profile.grade)<=9?' disabled':'')+' required>'+trackOptions(profile.grade,profile.field_of_study)+'</select></label></div><label class="atrak-ext-field"><span>نام مدرسه (اختیاری)</span><input name="school_name" maxlength="100" value="'+escapeHtml(profile.school_name||'')+'" placeholder="نام مدرسه"></label><button class="atrak-ext-primary" type="submit"><span>ذخیرهٔ تنظیمات</span><b>←</b></button></form><button type="button" class="atrak-ext-danger-action" data-ext-action="reset-profile">پاک‌کردن پروفایل از این دستگاه</button></div>';
+    if (view === 'library') return '<div class="atrak-ext-library-heading"><button type="button" data-ext-action="back-courses">← بازگشت به درس‌ها</button><span>ATRAK · SUBJECT LIBRARY</span></div><div id="atrakExtLearningMount" class="atrak-ext-library-mount"><div class="atrak-ext-empty"><b>در حال بازکردن کتابخانهٔ درس…</b></div></div>';
+    return renderDashboardOverview(profile,courses,allResources,progress);
   }
 
   function setMobileNavOpen(open) {
