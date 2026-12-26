@@ -498,7 +498,7 @@
     var completed = resources.filter(function (item) { return personal.completed.indexOf(item.id) !== -1; });
     var saved = resources.filter(function (item) { return personal.favorites.indexOf(item.id) !== -1; });
     var percent = resources.length ? Math.round((completed.length / resources.length) * 100) : 0;
-    var recent = (personal.recent || []).slice().reverse().filter(function (item) {
+    var recent = (personal.recent || []).slice().filter(function (item) {
       return item && courses.some(function (course) { return course.id === item.lessonId; });
     }).slice(0,5);
     return { total:resources.length, completed:completed.length, saved:saved.length, percent:percent, recent:recent, courses:courses };
