@@ -427,3 +427,121 @@ html.dark-mode .atrak-responsive-announcement-footer { border-top-color: rgba(23
   .atrak-responsive-announcement-overlay,
   .atrak-responsive-announcement-modal button { transition: none !important; }
 }
+
+
+/* Desktop announcement deck repair — keep rounded face, restore depth layers. */
+@media (min-width:761px) {
+  /* Do not crop the widened slide or flatten its 3D children. */
+  html body main#mainAppContent section.atrak-announcements-shell#atrakAnnouncementsShell#atrakAnnouncementsShell#atrakAnnouncementsShell,
+  html body main#mainAppContent #announcementsCarousel#announcementsCarousel#announcementsCarousel#announcementsCarousel#announcementsCarousel#announcementsCarousel,
+  html body main#mainAppContent #announcementsCarousel#announcementsCarousel#announcementsCarousel#announcementsCarousel#announcementsCarousel#announcementsCarousel
+  > #carouselTrack#carouselTrack#carouselTrack#carouselTrack#carouselTrack#carouselTrack {
+    overflow:visible!important;
+    clip-path:none!important;
+    -webkit-clip-path:none!important;
+    perspective:1600px!important;
+    perspective-origin:78% 38%!important;
+    transform-style:preserve-3d!important;
+    contain:initial!important;
+  }
+
+  html body main#mainAppContent #announcementsCarousel#announcementsCarousel#announcementsCarousel#announcementsCarousel#announcementsCarousel#announcementsCarousel
+  > #carouselTrack#carouselTrack#carouselTrack#carouselTrack#carouselTrack#carouselTrack > .carousel-slide,
+  html body main#mainAppContent #announcementsCarousel#announcementsCarousel#announcementsCarousel#announcementsCarousel#announcementsCarousel#announcementsCarousel
+  > #carouselTrack#carouselTrack#carouselTrack#carouselTrack#carouselTrack#carouselTrack > .carousel-slide.is-active,
+  html body main#mainAppContent #announcementsCarousel#announcementsCarousel#announcementsCarousel#announcementsCarousel#announcementsCarousel#announcementsCarousel
+  > #carouselTrack#carouselTrack#carouselTrack#carouselTrack#carouselTrack#carouselTrack > .carousel-slide.paper-depth-1,
+  html body main#mainAppContent #announcementsCarousel#announcementsCarousel#announcementsCarousel#announcementsCarousel#announcementsCarousel#announcementsCarousel
+  > #carouselTrack#carouselTrack#carouselTrack#carouselTrack#carouselTrack#carouselTrack > .carousel-slide.paper-depth-2,
+  html body main#mainAppContent #announcementsCarousel#announcementsCarousel#announcementsCarousel#announcementsCarousel#announcementsCarousel#announcementsCarousel
+  > #carouselTrack#carouselTrack#carouselTrack#carouselTrack#carouselTrack#carouselTrack > .carousel-slide.paper-depth-3,
+  html body main#mainAppContent #announcementsCarousel#announcementsCarousel#announcementsCarousel#announcementsCarousel#announcementsCarousel#announcementsCarousel
+  > #carouselTrack#carouselTrack#carouselTrack#carouselTrack#carouselTrack#carouselTrack > .carousel-slide.paper-depth-4 {
+    overflow:visible!important;
+    clip-path:none!important;
+    -webkit-clip-path:none!important;
+    border-radius:0!important;
+    isolation:auto!important;
+    transform-style:preserve-3d!important;
+    backface-visibility:visible!important;
+    -webkit-backface-visibility:visible!important;
+  }
+
+  /* Keep the rounded clipping on the image face only, not on the full card. */
+  html body main#mainAppContent #announcementsCarousel#announcementsCarousel#announcementsCarousel#announcementsCarousel#announcementsCarousel#announcementsCarousel .deck-card-face--front {
+    position:absolute!important;
+    inset:0!important;
+    width:100%!important;
+    height:100%!important;
+    overflow:hidden!important;
+    border:1px solid rgba(145,91,157,.28)!important;
+    border-radius:22px!important;
+    clip-path:inset(0 round 22px)!important;
+    -webkit-clip-path:inset(0 round 22px)!important;
+    box-shadow:0 10px 24px rgba(62,23,75,.12),inset 0 1px 0 rgba(255,255,255,.72)!important;
+    transform-style:preserve-3d!important;
+    backface-visibility:visible!important;
+    -webkit-backface-visibility:visible!important;
+  }
+
+  html body main#mainAppContent #announcementsCarousel#announcementsCarousel#announcementsCarousel#announcementsCarousel#announcementsCarousel#announcementsCarousel .deck-card-face--front picture,
+  html body main#mainAppContent #announcementsCarousel#announcementsCarousel#announcementsCarousel#announcementsCarousel#announcementsCarousel#announcementsCarousel .deck-card-face--front picture img {
+    overflow:hidden!important;
+    border-radius:21px!important;
+    clip-path:inset(0 round 21px)!important;
+    -webkit-clip-path:inset(0 round 21px)!important;
+  }
+
+  /* Restore the existing paper shadow and the thin 3D page edges. */
+  html body main#mainAppContent #announcementsCarousel#announcementsCarousel#announcementsCarousel#announcementsCarousel#announcementsCarousel#announcementsCarousel .deck-card-shadow {
+    display:block!important;
+    visibility:visible!important;
+    opacity:.2!important;
+    border:0!important;
+    outline:0!important;
+    box-shadow:none!important;
+    pointer-events:none!important;
+    transform-style:preserve-3d!important;
+  }
+  html body main#mainAppContent #announcementsCarousel#announcementsCarousel#announcementsCarousel#announcementsCarousel#announcementsCarousel#announcementsCarousel .deck-card-face--back {
+    display:flex!important;
+    visibility:visible!important;
+    opacity:1!important;
+    border-radius:22px!important;
+    overflow:hidden!important;
+    backface-visibility:hidden!important;
+    -webkit-backface-visibility:hidden!important;
+    transform-style:preserve-3d!important;
+  }
+  html body main#mainAppContent #announcementsCarousel#announcementsCarousel#announcementsCarousel#announcementsCarousel#announcementsCarousel#announcementsCarousel .deck-card-edge {
+    display:block!important;
+    visibility:visible!important;
+    opacity:1!important;
+    border:0!important;
+    outline:0!important;
+    box-shadow:none!important;
+    pointer-events:none!important;
+    backface-visibility:visible!important;
+    -webkit-backface-visibility:visible!important;
+    transform-style:preserve-3d!important;
+  }
+
+  /* The complete banner remains visible across the slightly widened frame. */
+  html body main#mainAppContent #announcementsCarousel#announcementsCarousel#announcementsCarousel#announcementsCarousel#announcementsCarousel#announcementsCarousel .deck-card-face--front picture img,
+  html body main#mainAppContent #announcementsCarousel#announcementsCarousel#announcementsCarousel#announcementsCarousel#announcementsCarousel#announcementsCarousel > #carouselTrack > .carousel-slide > picture > img {
+    width:100%!important;
+    min-width:100%!important;
+    max-width:100%!important;
+    height:100%!important;
+    min-height:100%!important;
+    max-height:100%!important;
+    object-fit:fill!important;
+    object-position:center!important;
+  }
+
+  html body[data-theme="dark"] main#mainAppContent #announcementsCarousel#announcementsCarousel#announcementsCarousel#announcementsCarousel#announcementsCarousel#announcementsCarousel .deck-card-face--front {
+    border-color:rgba(222,175,230,.38)!important;
+    box-shadow:0 12px 28px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.06)!important;
+  }
+}
+
