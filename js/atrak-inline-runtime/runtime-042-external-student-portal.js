@@ -42,6 +42,11 @@
         detectSessionInUrl: true
       }
     });
+    state.client.auth.onAuthStateChange(function (event) {
+      if (event === 'PASSWORD_RECOVERY') {
+        setTimeout(openRecoveryPortal, 0);
+      }
+    });
     return state.client;
   }
 
@@ -196,6 +201,38 @@
         '<button class="atrak-ext-text-btn" type="button" data-ext-action="login">بازگشت به ورود</button>' +
       '</div>';
     state.email = email;
+  }
+
+  function openRecoveryPortal() {
+    var root = getRoot();
+    root.classList.add('is-open');
+    root.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('atrak-ext-portal-open');
+    renderPasswordRecovery();
+  }
+
+  function renderPasswordRecovery(message, type) {
+    var main = document.getElementById('atrakExtMain');
+    if (!main) return;
+    main.innerHTML =
+      '<div class="atrak-ext-confirm-wrap" dir="rtl">' +
+        '<div class="atrak-ext-confirm-icon">⌑</div>' +
+        '<span class="atrak-ext-eyebrow">PASSWORD RECOVERY</span>' +
+        '<h1>تعیین رمز عبور تازه</h1>' +
+        '<p>برای حساب دانش‌آموز آزاد خود یک رمز تازه انتخاب کنید.</p>' +
+        '<div class="atrak-ext-message" data-ext-message hidden></div>' +
+        '<form class="atrak-ext-form" data-ext-recovery-form>' +
+          '<label class="atrak-ext-field"><span>رمز عبور جدید</span><input name="new_password" type="password" minlength="8" maxlength="128" autocomplete="new-password" required></label>' +
+          '<label class="atrak-ext-field"><span>تکرار رمز عبور جدید</span><input name="confirm_password" type="password" minlength="8" maxlength="128" autocomplete="new-password" required></label>' +
+          '<button class="atrak-ext-primary" type="submit"><span>ذخیرهٔ رمز جدید</span><b>←</b></button>' +
+        '</form>' +
+      '</div>';
+    if (message) {
+      var box = main.querySelector('[data-ext-message]');
+      box.className = 'atrak-ext-message is-' + (type || 'info');
+      box.textContent = message;
+      box.hidden = false;
+    }
   }
 
   async function restoreExternalSession() {
@@ -436,6 +473,32 @@
     }
   }
 
+  async function handlePasswordRecoverySubmit(form) {
+    if (state.busy) return;
+    var data = new FormData(form);
+    var password = String(data.get('new_password') || '');
+    var confirmation = String(data.get('confirm_password') || '');
+    if (password.length < 8 || password.length > 128) {
+      showMessage('رمز عبور باید بین ۸ تا ۱۲۸ نویسه باشد.', 'error');
+      return;
+    }
+    if (password !== confirmation) {
+      showMessage('تکرار رمز عبور با رمز جدید یکسان نیست.', 'error');
+      return;
+    }
+    setBusy(true, 'در حال ذخیرهٔ رمز…');
+    try {
+      var result = await getClient().auth.updateUser({ password: password });
+      if (result.error) throw result.error;
+      await getClient().auth.signOut();
+      renderAuth('login', 'رمز عبور با موفقیت تغییر کرد. با رمز تازه وارد شوید.', 'success');
+    } catch (error) {
+      renderPasswordRecovery(error.message || 'تغییر رمز انجام نشد.', 'error');
+    } finally {
+      state.busy = false;
+    }
+  }
+
   async function handleProfileSave(form) {
     if (state.busy) return;
     var data = new FormData(form);
@@ -526,7 +589,13 @@
 
   async function handleSubmit(event) {
     var authForm = event.target.closest('[data-ext-auth-form]');
+    var recoveryForm = event.target.closest('[data-ext-recovery-form]');
     var profileForm = event.target.closest('[data-ext-profile-form], [data-ext-edit-profile]');
+    if (recoveryForm) {
+      event.preventDefault();
+      await handlePasswordRecoverySubmit(recoveryForm);
+      return;
+    }
     if (authForm) {
       event.preventDefault();
       await handleAuthSubmit(authForm);
