@@ -21973,7 +21973,7 @@ function renderAtrakHonors(containerId) {
             container.innerHTML = `
                 <div class="atrak-honors-ribbon-empty" role="status">
                     <span aria-hidden="true">✦</span>
-                    در اترک، به مسیر یادگیری، تلاش و شکوفایی استعدادهای دانش‌آموزان افتخار می‌کنیم.
+                    اینترنت ضعیف است؛ افتخارآفرینان در حال بارگذاری هستند...
                 </div>`;
             return;
         }
@@ -22017,7 +22017,7 @@ function renderAtrakHonors(containerId) {
     }
 
     if (!all.length) {
-        container.innerHTML = '<div class="atrak-honors-empty">در اترک، به مسیر یادگیری، تلاش و شکوفایی استعدادهای دانش‌آموزان افتخار می‌کنیم.</div>';
+        container.innerHTML = '<div class="atrak-honors-empty">اینترنت ضعیف است؛ افتخارآفرینان در حال بارگذاری هستند...</div>';
         return;
     }
 
