@@ -227,6 +227,7 @@
     storeLocal(normalized);
     window.__atrakNewsCloudItems = normalized;
     window.dispatchEvent(new CustomEvent('atrak:news-saved', { detail: { count: normalized.length, updatedAt: rows[0].updated_at || updatedAt } }));
+    window.dispatchEvent(new CustomEvent('atrak:news-loaded', { detail: { count: normalized.length, updatedAt: rows[0].updated_at || updatedAt, source: 'supabase' } }));
     return true;
   }
 
@@ -251,6 +252,9 @@
     window.__atrakNewsCloudItems = items;
     storeLocal(items);
     lastLoadAt = Date.now();
+    window.dispatchEvent(new CustomEvent('atrak:news-loaded', {
+      detail: { count: items.length, updatedAt: rows[0].updated_at || '', source: 'supabase' }
+    }));
 
     var shouldMigrate = (!options || options.migrateLegacy !== false) && isAdmin() &&
       items.some(function (item) { return /^data:image\//i.test(String(item && item.image || '')); });
