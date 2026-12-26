@@ -1,0 +1,13 @@
+/* Atrak homepage background — restore the previous soft pink-to-lilac atmosphere.
+   Intentionally affects only the public page canvas in light mode.
+   Existing decorative background shapes remain untouched. */
+html[data-theme="light"],
+body[data-theme="light"] {
+  background-image:
+    radial-gradient(ellipse 39% 88% at 49% 0%, rgba(255,255,255,.78) 0%, rgba(255,255,255,0) 100%),
+    linear-gradient(90deg, #fbe7f5 0%, #f8eef9 42%, #eee9fb 73%, #e5e2f6 100%) !important;
+  background-color: #fbe7f5 !important;
+  background-attachment: fixed !important;
+  background-repeat: no-repeat !important;
+  background-size: cover !important;
+}
