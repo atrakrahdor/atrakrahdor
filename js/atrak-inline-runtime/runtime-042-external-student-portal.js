@@ -624,6 +624,46 @@
   function dashboardDate() {
     try { return new Intl.DateTimeFormat('fa-IR', {weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'Asia/Tehran'}).format(new Date()); } catch(e) { return 'تقویم اترک'; }
   }
+
+  function dashboardMiniCalendar() {
+    try {
+      var now = new Date();
+      var persian = new Intl.DateTimeFormat('en-US-u-ca-persian-nu-latn', {year:'numeric',month:'numeric',day:'numeric',timeZone:'Asia/Tehran'});
+      var gregorian = new Intl.DateTimeFormat('en-US-u-ca-gregory-nu-latn', {year:'numeric',month:'numeric',day:'numeric',timeZone:'Asia/Tehran'});
+      function parts(formatter, date) {
+        var result = {};
+        formatter.formatToParts(date).forEach(function (part) { if (part.type !== 'literal') result[part.type] = Number(part.value); });
+        return result;
+      }
+      var todayParts = parts(persian, now);
+      var todayGregorian = parts(gregorian, now);
+      var first = new Date(Date.UTC(todayGregorian.year, todayGregorian.month - 1, todayGregorian.day - todayParts.day + 1, 12));
+      var monthKey = todayParts.year + '-' + todayParts.month;
+      var weekdayNames = ['شنبه','یکشنبه','دوشنبه','سه‌شنبه','چهارشنبه','پنجشنبه','جمعه'];
+      var weekdayShort = ['Sat','Sun','Mon','Tue','Wed','Thu','Fri'];
+      var weekday = new Intl.DateTimeFormat('en-US', {weekday:'short',timeZone:'Asia/Tehran'}).format(first);
+      var offset = Math.max(0, weekdayShort.indexOf(weekday));
+      var count = 0;
+      for (var n = 0; n < 32; n++) {
+        var candidate = new Date(first.getTime() + n * 86400000);
+        var p = parts(persian, candidate);
+        if (p.year + '-' + p.month !== monthKey) break;
+        count++;
+      }
+      var nf = new Intl.NumberFormat('fa-IR');
+      var cells = '';
+      var total = Math.ceil((offset + count) / 7) * 7;
+      for (var cell = 0; cell < total; cell++) {
+        var day = cell - offset + 1;
+        if (day < 1 || day > count) { cells += '<span class="atrak-ext-mini-day is-empty" aria-hidden="true"></span>'; continue; }
+        cells += '<span class="atrak-ext-mini-day' + (day === todayParts.day ? ' is-today' : '') + '">' + nf.format(day) + '</span>';
+      }
+      return '<div class="atrak-ext-mini-calendar"><div class="atrak-ext-mini-calendar-title"><b>' + escapeHtml(new Intl.DateTimeFormat('fa-IR-u-ca-persian', {month:'long',year:'numeric',timeZone:'Asia/Tehran'}).format(now)) + '</b><small>امروز · ' + nf.format(todayParts.day) + '</small></div><div class="atrak-ext-mini-weekdays">' + weekdayNames.map(function (name) { return '<span>' + name + '</span>'; }).join('') + '</div><div class="atrak-ext-mini-days">' + cells + '</div></div>';
+    } catch (error) {
+      return '<div class="atrak-ext-mini-calendar-fallback">تقویم شمسی اترک در دسترس است. برای مشاهدهٔ تاریخ و مناسبت‌ها، تقویم را باز کن.</div>';
+    }
+  }
+
   function dashboardTool(action, icon, title, caption, cls) {
     return '<button type="button" class="atrak-ext-tool-card ' + (cls || '') + '" data-ext-action="' + action + '"><span class="atrak-ext-tool-glyph">' + icon + '</span><b>' + title + '</b><small>' + caption + '</small></button>';
   }
@@ -664,7 +704,7 @@
       '</div></section><div class="atrak-ext-reference-grid">' +
       '<section class="atrak-ext-reference-panel atrak-ext-progress-panel"><div class="atrak-ext-panel-heading"><div><span class="atrak-ext-eyebrow">LEARNING PROGRESS</span><h2>پیشرفت تحصیلی</h2></div><button type="button" data-ext-action="view-progress">گزارش کامل ←</button></div><div class="atrak-ext-progress-visual"><div class="atrak-ext-progress-ring" style="--progress-angle:'+(progress.percent*3.6)+'deg"><div><b>'+progress.percent+'٪</b><small>پیشرفت منابع</small></div></div><div class="atrak-ext-progress-facts"><div><span class="fact-green">✓</span><span><b>'+progress.completed+'</b><small>منبع تکمیل‌شده</small></span></div><div><span class="fact-violet">✦</span><span><b>'+progress.saved+'</b><small>منبع نشان‌شده</small></span></div><div><span class="fact-gold">▤</span><span><b>'+courses.length+'</b><small>درس در مسیر آموزشی</small></span></div></div></div><div class="atrak-ext-progress-foot"><span>مجموع منابع قابل پیگیری: '+allResources.length+'</span><b>'+(progress.total?progress.percent+'٪ تکمیل‌شده':'آمادهٔ شروع')+'</b></div></section>' +
       '<section class="atrak-ext-reference-panel atrak-ext-news-panel"><div class="atrak-ext-panel-heading"><div><span class="atrak-ext-eyebrow">ATRAK UPDATES</span><h2>آخرین اطلاعیه‌ها</h2></div><button type="button" data-ext-action="view-announcements">مشاهدهٔ همه ←</button></div>'+dashboardNews(news)+'</section>' +
-      '<section class="atrak-ext-reference-panel atrak-ext-calendar-panel"><div class="atrak-ext-panel-heading"><div><span class="atrak-ext-eyebrow">OFFICIAL CALENDAR</span><h2>تقویم و رویدادها</h2></div><span class="atrak-ext-calendar-icon">▦</span></div><div class="atrak-ext-calendar-date"><b>'+escapeHtml(dashboardDate())+'</b><small>ساعت رسمی ایران · Asia/Tehran</small></div><div class="atrak-ext-calendar-preview-art"><span>امروز</span><b>تقویم شمسی و مناسبت‌ها</b><small>تعطیلات رسمی، مناسبت‌ها و تاریخ‌های روز</small></div><button type="button" class="atrak-ext-panel-primary" data-ext-action="tool-calendar">بازکردن تقویم اترک ←</button></section></div>' +
+      '<section class="atrak-ext-reference-panel atrak-ext-calendar-panel"><div class="atrak-ext-panel-heading"><div><span class="atrak-ext-eyebrow">OFFICIAL CALENDAR</span><h2>تقویم و رویدادها</h2></div><span class="atrak-ext-calendar-icon">▦</span></div><div class="atrak-ext-calendar-date"><b>'+escapeHtml(dashboardDate())+'</b><small>ساعت رسمی ایران · Asia/Tehran</small></div>'+dashboardMiniCalendar()+'<button type="button" class="atrak-ext-panel-primary" data-ext-action="tool-calendar">بازکردن تقویم اترک ←</button></section></div>' +
       '<div class="atrak-ext-overview-bottom"><section class="atrak-ext-reference-panel atrak-ext-learning-panel"><div class="atrak-ext-panel-heading"><div><span class="atrak-ext-eyebrow">CONTINUE LEARNING</span><h2>پیشنهاد یادگیری</h2></div><button type="button" data-ext-action="view-courses">همهٔ درس‌ها ←</button></div>'+featured+'</section>' +
       '<section class="atrak-ext-reference-panel atrak-ext-activity-panel"><div class="atrak-ext-panel-heading"><div><span class="atrak-ext-eyebrow">RECENT ACTIVITY</span><h2>آخرین فعالیت‌های آموزشی</h2></div><button type="button" data-ext-action="view-progress">جزئیات</button></div>'+dashboardRecent(progress)+'</section></div>' +
       '<section class="atrak-ext-extra-tools"><div class="atrak-ext-section-heading"><div><span class="atrak-ext-eyebrow">MORE TOOLS</span><h2>ابزارهای تکمیلی</h2></div></div><div class="atrak-ext-extra-tools-grid">'+
