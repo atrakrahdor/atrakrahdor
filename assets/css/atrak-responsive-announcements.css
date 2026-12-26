@@ -458,11 +458,5 @@ html.dark-mode .atrak-responsive-announcement-footer { border-top-color: rgba(23
     border-color:transparent!important;
     box-shadow:none!important;
   }
-
-  /* Keep the main/front notice card, its rounded corners and original shadow. */
-  html body main#mainAppContent #announcementsCarousel > #carouselTrack > .carousel-slide.is-active,
-  html body main#mainAppContent #announcementsCarousel > #carouselTrack > .carousel-slide.is-active .deck-card-face--front {
-    background:initial;
-  }
 }
 
