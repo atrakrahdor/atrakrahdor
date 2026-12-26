@@ -357,7 +357,7 @@
     var gradeText = 'پایهٔ ' + escapeHtml(profile.grade || '—');
     var fieldText = escapeHtml(profile.field_of_study || '—');
     var active = state.accessStatus === 'active';
-    var lock = '<div class="atrak-ext-lock-panel"><span>⌑</span><b>این بخش هنوز فعال نیست</b><p>' + (active ? 'اشتراک شما ثبت شده، اما اتصال محتوای اختصاصی این بخش در حال آماده‌سازی است.' : 'پس از تکمیل اتصال درگاه و تأیید پرداخت، این بخش برای حساب شما فعال می‌شود.') + '</p><button type="button" data-ext-action="subscription">مشاهدهٔ وضعیت اشتراک</button></div>';
+    var lock = '<div class="atrak-ext-lock-panel"><span>⌑</span><b>' + (state.accessStatus === 'preview' ? 'بخش نمایشی' : 'این بخش هنوز فعال نیست') + '</b><p>' + (state.accessStatus === 'preview' ? 'در پیش‌نمایش، فقط چیدمان داشبورد را می‌بینید؛ محتوای واقعی درس‌ها هنوز به این حساب آزمایشی متصل نشده است.' : (active ? 'اشتراک شما ثبت شده، اما اتصال محتوای اختصاصی این بخش در حال آماده‌سازی است.' : 'پس از تکمیل اتصال درگاه و تأیید پرداخت، این بخش برای حساب شما فعال می‌شود.')) + '</p><button type="button" data-ext-action="subscription">مشاهدهٔ وضعیت اشتراک</button></div>';
 
     if (view === 'courses') {
       return '<div class="atrak-ext-view-heading"><span class="atrak-ext-eyebrow">MY LEARNING</span><h1>درس‌های من</h1><p>محتوای متناسب با ' + gradeText + ' · ' + fieldText + '</p></div>' +
