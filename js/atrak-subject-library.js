@@ -548,12 +548,16 @@
       if (typeof window.openQuestionCategories === 'function') window.openQuestionCategories(current.lessonId, current.lessonName);
       return;
     }
+    var url = safeUrl(resource.url || '');
+    // Video embeds stay in the in-page preview; legacy standalone reader pages
+    // are not included in this repository and were returning GitHub Pages 404s.
+    if (resource.type === 'video' || resource.format === 'ویدئو' || /aparat\.com\/video\/video\/embed/i.test(url || '')) {
+      if (url) openPreview(url, resource.title, 'ویدئو');
+      return;
+    }
     var dedicatedPage = safePageUrl(resource.pageUrl || '');
     if (dedicatedPage) { window.location.assign(dedicatedPage); return; }
     if (resource.action === 'question-item' || resource.type === 'question') { storeStandaloneReader('question', resource, current.lessonId, current.lessonName); return; }
-    if (resource.type === 'video' || resource.format === 'ویدئو' || /aparat\.com\/video\/video\/embed/i.test(resource.url || '')) { storeStandaloneReader('video', resource, current.lessonId, current.lessonName); return; }
-    if (!resource.url) return;
-    var url = safeUrl(resource.url);
     if (!url) return;
     if (resource.format === 'PDF' || /\.pdf(?:[?#]|$)|drive\.google\.com\/file/i.test(url) || youtubeEmbed(url)) {
       openPreview(url, resource.title, resource.format);

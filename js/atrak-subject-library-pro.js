@@ -677,11 +677,16 @@
     markRecent(r); refreshView();
     if (r.action === 'videos') { current.category = 'video'; current.questionGroup = ''; renderCategory(); renderResources(); return; }
     if (r.action === 'questions') { current.category = 'question'; current.questionGroup = ''; renderCategory(); renderResources(); var bank = document.getElementById('asl3QuestionBank'); if (bank) bank.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
+    var url = safeUrl(r.url);
+    // Keep videos in the existing preview modal instead of navigating to the
+    // missing legacy library-pages/video-resource.html route.
+    if (r.type === 'video' || r.format === 'ویدئو' || /aparat\.com\/video\/video\/embed/i.test(url || '')) {
+      if (url) openPreview(r);
+      return;
+    }
     var dedicatedPage = safeResourcePage(r.pageUrl || '');
     if (dedicatedPage) { window.location.assign(dedicatedPage); return; }
     if (r.action === 'question-item' || r.type === 'question') { openStandaloneReader('question', r); return; }
-    var url = safeUrl(r.url);
-    if (r.type === 'video' || r.format === 'ویدئو' || /aparat\.com\/video\/video\/embed/i.test(url || '')) { openStandaloneReader('video', r); return; }
     if (!url) return;
     if (r.officialDirect) {
       var download = document.createElement('a');
