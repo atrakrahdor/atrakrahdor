@@ -429,39 +429,6 @@ html.dark-mode .atrak-responsive-announcement-footer { border-top-color: rgba(23
 }
 
 
-/* Desktop: restore the original 3D card stack; make only the rear cards transparent. */
-@media (min-width:761px) {
-  /* Do not resize, reposition, clip, or flatten any slide.
-     Only clear the fill and outline of the cards behind the active notice. */
-  html body main#mainAppContent #announcementsCarousel > #carouselTrack > .carousel-slide.paper-depth-1,
-  html body main#mainAppContent #announcementsCarousel > #carouselTrack > .carousel-slide.paper-depth-2,
-  html body main#mainAppContent #announcementsCarousel > #carouselTrack > .carousel-slide.paper-depth-3,
-  html body main#mainAppContent #announcementsCarousel > #carouselTrack > .carousel-slide.paper-depth-4 {
-    background:transparent!important;
-    background-color:transparent!important;
-    background-image:none!important;
-    border-color:transparent!important;
-    outline-color:transparent!important;
-  }
-
-  html body main#mainAppContent #announcementsCarousel > #carouselTrack > .carousel-slide.paper-depth-1::before,
-  html body main#mainAppContent #announcementsCarousel > #carouselTrack > .carousel-slide.paper-depth-1::after,
-  html body main#mainAppContent #announcementsCarousel > #carouselTrack > .carousel-slide.paper-depth-2::before,
-  html body main#mainAppContent #announcementsCarousel > #carouselTrack > .carousel-slide.paper-depth-2::after,
-  html body main#mainAppContent #announcementsCarousel > #carouselTrack > .carousel-slide.paper-depth-3::before,
-  html body main#mainAppContent #announcementsCarousel > #carouselTrack > .carousel-slide.paper-depth-3::after,
-  html body main#mainAppContent #announcementsCarousel > #carouselTrack > .carousel-slide.paper-depth-4::before,
-  html body main#mainAppContent #announcementsCarousel > #carouselTrack > .carousel-slide.paper-depth-4::after {
-    background:transparent!important;
-    background-color:transparent!important;
-    background-image:none!important;
-    border-color:transparent!important;
-    box-shadow:none!important;
-  }
-}
-
-
-
 /* Desktop width containment: include padding inside the announcement frame width. */
 @media (min-width:761px) {
   html body main#mainAppContent section.atrak-announcements-shell {
@@ -476,6 +443,19 @@ html.dark-mode .atrak-responsive-announcement-footer { border-top-color: rgba(23
     width:100%!important;
     max-width:100%!important;
     min-width:0!important;
+  }
+}
+
+/* Remove only the two upper decorative side-faces behind the active notice.
+   All card faces, borders, shadows, transforms and remaining 3D edges stay original. */
+@media (min-width:761px) {
+  html body main#mainAppContent #announcementsCarousel > #carouselTrack
+  > .carousel-slide.paper-depth-1 > .deck-card-edge--top,
+  html body main#mainAppContent #announcementsCarousel > #carouselTrack
+  > .carousel-slide.paper-depth-2 > .deck-card-edge--top {
+    display:none!important;
+    visibility:hidden!important;
+    opacity:0!important;
   }
 }
 
