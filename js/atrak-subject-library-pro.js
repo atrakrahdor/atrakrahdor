@@ -686,10 +686,9 @@
     if (r.action === 'videos') { current.category = 'video'; current.questionGroup = ''; renderCategory(); renderResources(); return; }
     if (r.action === 'questions') { current.category = 'question'; current.questionGroup = ''; renderCategory(); renderResources(); var bank = document.getElementById('asl3QuestionBank'); if (bank) bank.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
     var url = safeUrl(r.url);
-    // Keep videos in the existing preview modal instead of navigating to the
-    // missing legacy library-pages/video-resource.html route.
+    // Video lessons open in the dedicated reader page, not in an in-page modal.
     if (r.type === 'video' || r.format === 'ویدئو' || /aparat\.com\/video\/video\/embed/i.test(url || '')) {
-      if (url) openPreview(r);
+      if (url) openStandaloneReader('video', r);
       return;
     }
     var dedicatedPage = safeResourcePage(r.pageUrl || '');
