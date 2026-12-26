@@ -971,6 +971,11 @@
       return '<button type="button" class="' + (activeNav === key ? 'is-active' : '') + '" data-ext-view="' + key + '">' +
         '<span class="nav-glyph" aria-hidden="true">' + glyphs[key] + '</span><span>' + viewLabels[key] + '</span><i aria-hidden="true">‹</i></button>';
     }).join('');
+    var siteNav = embeddedSitePages.map(function (item) {
+      var activePage = state.currentView === 'site-page' && state.currentSitePage && state.currentSitePage.route === item.route;
+      return '<button type="button" class="' + (activePage ? 'is-active' : '') + '" data-ext-site-route="' + item.route + '" data-ext-site-title="' + escapeHtml(item.title) + '"><span class="atrak-ext-site-nav-icon">' + item.icon + '</span><span>' + escapeHtml(item.title) + '</span><i>‹</i></button>';
+    }).join('');
+    var topbarTitle = state.currentView === 'site-page' && state.currentSitePage ? state.currentSitePage.title : (viewLabels[state.currentView] || 'داشبورد');
     main.innerHTML =
       '<div class="atrak-ext-dashboard" dir="rtl">' +
         '<button type="button" class="atrak-ext-mobile-nav-backdrop" data-ext-action="close-nav" aria-label="بستن منوی داشبورد"></button>' +
@@ -979,6 +984,8 @@
           '<button type="button" class="atrak-ext-side-profile" data-ext-action="view-profile"><span class="atrak-ext-avatar">' + escapeHtml((profile.full_name || 'د').slice(0,1)) + '</span><span class="atrak-ext-side-profile-copy"><b>' + escapeHtml(profile.full_name || 'دانش‌آموز') + '</b><small>پایه ' + escapeHtml(profile.grade || '—') + ' · ' + escapeHtml(profile.field_of_study || 'متوسطه') + '</small><i>کاربر اترک</i></span><span class="atrak-ext-profile-chevron">‹</span></button>' +
           '<div class="atrak-ext-side-caption">فضای آموزشی</div>' +
           '<nav class="atrak-ext-side-nav" aria-label="منوی داشبورد">' + nav + '</nav>' +
+          '<div class="atrak-ext-side-caption atrak-ext-side-pages-caption">صفحات و خدمات سایت</div>' +
+          '<nav class="atrak-ext-side-pages" aria-label="صفحات داخلی اترک">' + siteNav + '</nav>' +
           '<div class="atrak-ext-side-bottom">' +
             '<button type="button" class="atrak-ext-side-service" data-ext-action="subscription"><span>✦</span><span><b>خدمات و اشتراک اترک</b><small>اطلاعات دسترسی و خدمات آموزشی</small></span><i>‹</i></button>' +
             '<button type="button" class="atrak-ext-side-support" data-ext-action="tool-support">پشتیبانی آنلاین <b>↗</b></button>' +
@@ -991,13 +998,16 @@
             '<button type="button" class="atrak-ext-topbar-notifications" data-ext-action="tool-notifications" aria-label="اعلان‌های اترک"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>' + (unreadCount && unreadCount !== '0' ? '<b>' + escapeHtml(unreadCount) + '</b>' : '') + '</button>' +
             '<button type="button" class="atrak-ext-topbar-theme" data-ext-action="theme-toggle" aria-label="تغییر پوسته" title="تغییر پوسته"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path></svg></button>' +
             '<button type="button" class="atrak-ext-topbar-date" data-ext-action="tool-calendar"><span>' + escapeHtml(dashboardDate()) + '</span><i>▦</i></button>' +
-            '<span class="atrak-ext-topbar-spacer"></span><span class="atrak-ext-topbar-current">' + escapeHtml(viewLabels[state.currentView] || 'داشبورد') + '</span>' +
+            '<span class="atrak-ext-topbar-spacer"></span><span class="atrak-ext-topbar-current">' + escapeHtml(topbarTitle) + '</span>' +
             '<button type="button" class="atrak-ext-topbar-close" data-ext-close aria-label="بازگشت به سایت">×</button>' +
             '<button type="button" class="atrak-ext-third-menu-toggle" data-ext-action="toggle-nav" aria-controls="atrakExtSidebar" aria-expanded="false" aria-label="بازکردن منوی داشبورد"><span><i></i><i></i><i></i></span></button>' +
           '</header>' +
           '<div class="atrak-ext-view-content">' + renderView(state.currentView) + '</div>' +
         '</section>' +
       '</div>';
+    if (state.currentView === 'site-page') {
+      mountEmbeddedSitePage(false);
+    }
     if (state.currentView === 'library') {
       var mount = document.getElementById('atrakExtLearningMount');
       var course = state.currentCourse;
