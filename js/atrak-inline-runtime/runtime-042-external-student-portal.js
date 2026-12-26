@@ -585,8 +585,9 @@
     var main = document.getElementById('atrakExtMain');
     if (!main) return;
     var profile = state.profile || {};
+    var activeNav = state.currentView === 'library' ? 'courses' : state.currentView;
     var nav = dashboardNavKeys.map(function (key) {
-      return '<button type="button" class="' + (state.currentView === key ? 'is-active' : '') + '" data-ext-view="' + key + '">' +
+      return '<button type="button" class="' + (activeNav === key ? 'is-active' : '') + '" data-ext-view="' + key + '">' +
         '<span class="nav-glyph">' + ({overview:'⌂',courses:'▤',resources:'▧',progress:'↗',support:'?',subscription:'∞',profile:'◉'}[key]) + '</span><span>' + viewLabels[key] + '</span></button>';
     }).join('');
     main.innerHTML =
@@ -844,6 +845,12 @@
   }
 
   function handleChange(event) {
+    if (event.target && event.target.id === 'atrakExtResourceType') {
+      var results = document.getElementById('atrakExtResourceResults');
+      var search = document.getElementById('atrakExtResourceSearch');
+      if (results) results.innerHTML = renderResourceResults(search ? search.value : '', event.target.value || 'all');
+      return;
+    }
     if (event.target && event.target.id === 'atrakExtGrade') {
       var field = document.getElementById('atrakExtField');
       if (field) {
