@@ -757,9 +757,10 @@ html body[data-theme="dark"] main#mainAppContent #announcementsCarousel#announce
 html body[data-theme="dark"] main#mainAppContent #announcementsCarousel#announcementsCarousel#announcementsCarousel#announcementsCarousel#announcementsCarousel#announcementsCarousel .deck-card-shadow {
   background:rgba(0,0,0,.22)!important;
 }
+@media (min-width:761px) {
 html body[data-theme="dark"] main#mainAppContent #announcementsCarousel#announcementsCarousel#announcementsCarousel#announcementsCarousel#announcementsCarousel#announcementsCarousel .carousel-btn {
   background:rgba(42,33,51,.82)!important;
   color:#e7d8f0!important;
   border-color:rgba(220,201,232,.16)!important;
 }
-
+}
