@@ -46,8 +46,45 @@
     return /^library-pages\/[A-Za-z0-9_\/-]+\.html$/.test(page) ? page : '';
   }
   function openStandaloneReader(kind, r) {
-    var payload = { kind: kind, id: r.id || '', title: r.title || '', lessonId: current && current.lessonId || '', lessonName: current && current.lessonName || '', chapter: r.chapter || '', format: r.format || '', source: r.source || '', url: safeUrl(r.url || ''), questionText: r.questionText || r.description || '', questionAnswer: r.questionAnswer || '', questionExplanation: r.questionExplanation || '', questionChoices: Array.isArray(r.questionChoices) ? r.questionChoices : [], createdAt: Date.now() };
-    try { sessionStorage.setItem('atrak_library_standalone_reader_v1', JSON.stringify(payload)); } catch (e) {}
+    var fromStudentPortal = !!(current && current.mountElement);
+    var portalContext = window.__atrakExtStudentPortalReturnContext || {};
+    var lessonId = current && current.lessonId || '';
+    var lessonName = current && current.lessonName || '';
+    var payload = {
+      kind: kind,
+      id: r.id || '',
+      title: r.title || '',
+      lessonId: lessonId,
+      lessonName: lessonName,
+      chapter: r.chapter || '',
+      format: r.format || '',
+      source: r.source || '',
+      url: safeUrl(r.url || ''),
+      questionText: r.questionText || r.description || '',
+      questionAnswer: r.questionAnswer || '',
+      questionExplanation: r.questionExplanation || '',
+      questionChoices: Array.isArray(r.questionChoices) ? r.questionChoices : [],
+      returnToStudentPortal: fromStudentPortal,
+      createdAt: Date.now()
+    };
+    try {
+      sessionStorage.setItem('atrak_library_standalone_reader_v1', JSON.stringify(payload));
+      if (fromStudentPortal) {
+        sessionStorage.setItem('atrak-ext-student-portal-return-v1', JSON.stringify({
+          source: 'student-portal',
+          lessonId: lessonId,
+          lessonName: lessonName,
+          category: current.category || '',
+          questionGroup: current.questionGroup || '',
+          chapter: current.chapter || '',
+          profile: portalContext.profile || null,
+          membership: portalContext.membership || null,
+          accessStatus: portalContext.accessStatus || 'preview'
+        }));
+      } else {
+        sessionStorage.removeItem('atrak-ext-student-portal-return-v1');
+      }
+    } catch (e) {}
     window.location.assign(kind === 'video' ? 'library-pages/video-resource.html' : 'library-pages/question-resource.html');
   }
   function readJSON(key, fallback) {

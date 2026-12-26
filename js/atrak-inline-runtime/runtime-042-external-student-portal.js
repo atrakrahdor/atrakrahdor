@@ -43,6 +43,7 @@
 
   // Dashboard-local theme: intentionally independent from the public site's theme.
   var DASHBOARD_THEME_KEY = 'atrak-ext-dashboard-theme-v1';
+  var DASHBOARD_READER_RETURN_KEY = 'atrak-ext-student-portal-return-v1';
   function getDashboardTheme() {
     try { return localStorage.getItem(DASHBOARD_THEME_KEY) === 'dark' ? 'dark' : 'white'; }
     catch (error) { return 'white'; }
@@ -182,6 +183,44 @@
     var trigger = state.lastTrigger;
     state.lastTrigger = null;
     if (trigger && document.documentElement.contains(trigger) && typeof trigger.focus === 'function') trigger.focus();
+  }
+
+  function restoreStudentPortalAfterReader() {
+    var stored = '';
+    try {
+      stored = sessionStorage.getItem(DASHBOARD_READER_RETURN_KEY) || '';
+      if (stored) sessionStorage.removeItem(DASHBOARD_READER_RETURN_KEY);
+    } catch (error) { return; }
+    if (!stored) return;
+
+    var context = null;
+    try { context = JSON.parse(stored); } catch (error) { context = null; }
+    if (!context || context.source !== 'student-portal' || !context.lessonId) return;
+
+    var root = document.getElementById(ROOT_ID);
+    if (root && root.classList.contains('is-open') &&
+        state.currentView === 'library' && state.currentCourse &&
+        String(state.currentCourse.id) === String(context.lessonId)) {
+      return;
+    }
+
+    if (!root || !root.classList.contains('is-open')) openPortal();
+
+    if (context.profile && typeof context.profile === 'object') state.profile = context.profile;
+    if (context.membership && typeof context.membership === 'object') state.membership = context.membership;
+    if (context.accessStatus) state.accessStatus = context.accessStatus;
+
+    if (state.profile && Number(state.profile.grade) >= 7 && Number(state.profile.grade) <= 12) {
+      renderDashboard('overview');
+      window.setTimeout(function () {
+        var course = getCoursesForProfile().find(function (item) {
+          return String(item.id) === String(context.lessonId);
+        });
+        if (course) {
+          openCourseLibrary(course, context.category || '', context.questionGroup || '', context.chapter || '');
+        }
+      }, 180);
+    }
   }
 
   function showMessage(message, type) {
@@ -691,12 +730,25 @@
     return { total:resources.length, completed:completed.length, saved:saved.length, percent:percent, recent:recent, courses:courses };
   }
 
-  function openCourseLibrary(course, category, questionGroup) {
+  function openCourseLibrary(course, category, questionGroup, chapter) {
     if (!course) return;
     state.libraryReturnView = state.currentView === 'resources' ? 'resources' : 'courses';
     state.currentCourse = course;
     state.libraryCategory = category || '';
     state.libraryQuestionGroup = questionGroup || '';
+    state.libraryChapter = chapter || '';
+    window.__atrakExtStudentPortalReturnContext = {
+      profile: state.profile ? {
+        full_name: state.profile.full_name || '',
+        grade: state.profile.grade || '',
+        field_of_study: state.profile.field_of_study || ''
+      } : null,
+      membership: state.membership ? {
+        grade: state.membership.grade || '',
+        field_of_study: state.membership.field_of_study || ''
+      } : null,
+      accessStatus: state.accessStatus || 'preview'
+    };
     renderDashboard('library');
   }
 
@@ -1040,18 +1092,51 @@
         if (!doc.documentElement.dataset.atrakStudentLinkHandler) {
           doc.documentElement.dataset.atrakStudentLinkHandler = '1';
           doc.addEventListener('click', function (event) {
-            var link = event.target && event.target.closest ? event.target.closest('a[href]') : null;
-            if (!link) return;
+            var targetNode = event.target;
+            var link = targetNode && targetNode.closest ? targetNode.closest('a[href]') : null;
+            var nextUrl = null;
             try {
-              var linkUrl = new URL(link.href, child.location.href);
-              if (linkUrl.origin !== window.location.origin || !linkUrl.searchParams.has('page')) return;
+              if (link) {
+                nextUrl = new URL(link.href, child.location.href);
+                if (nextUrl.origin !== window.location.origin || !nextUrl.searchParams.has('page')) return;
+              } else {
+                var routeButton = targetNode && targetNode.closest ? targetNode.closest('[onclick]') : null;
+                var inlineRoute = routeButton && String(routeButton.getAttribute('onclick') || '').match(/^\s*(?:return\s+)?navigateTo\s*\(\s*(['"])([a-z0-9-]+)\1\s*\)\s*;?\s*$/i);
+                if (!inlineRoute) return;
+                nextUrl = new URL(child.location.href);
+                nextUrl.searchParams.set('page', inlineRoute[2]);
+                nextUrl.searchParams.delete('news');
+              }
+
+              var nextRoute = nextUrl.searchParams.get('page');
+              var routeInfo = embeddedSitePages.find(function (item) { return item.route === nextRoute; });
+              if (!routeInfo && nextRoute !== 'news-detail') return;
+
               event.preventDefault();
               event.stopPropagation();
-              var nextRoute = linkUrl.searchParams.get('page');
-              if (typeof child.navigateTo === 'function') child.navigateTo(nextRoute);
-              else frame.src = linkUrl.toString();
-              window.setTimeout(resize,180);
-            } catch (error) {}
+              if (typeof event.stopImmediatePropagation === 'function') event.stopImmediatePropagation();
+
+              nextUrl.searchParams.set('student-frame', '1');
+              state.currentSitePage = {
+                route: nextRoute,
+                title: routeInfo ? routeInfo.title : 'جزئیات خبر'
+              };
+              frame.dataset.route = nextRoute;
+
+              var loading = document.querySelector('#atrakExtMain [data-ext-site-loading]');
+              if (loading) loading.hidden = false;
+              var pageHeading = document.querySelector('#atrakExtMain .atrak-ext-site-embed-head h1');
+              var topHeading = document.querySelector('#atrakExtMain .atrak-ext-topbar-current');
+              if (pageHeading) pageHeading.textContent = state.currentSitePage.title;
+              if (topHeading) topHeading.textContent = state.currentSitePage.title;
+              frame.title = state.currentSitePage.title;
+
+              // Navigate the embedded document itself. Do not route through the
+              // outer page's global navigateTo(), which can replace dashboard state.
+              frame.src = nextUrl.toString();
+            } catch (error) {
+              console.warn('Student embedded route navigation failed:', error);
+            }
           }, true);
         }
         if (route.route === 'services' && child && typeof child.navigateTo === 'function') {
@@ -1134,7 +1219,7 @@
           api.openInContainer(course.id, course.name, mount, function () { renderDashboard(state.libraryReturnView || 'courses'); }, function () {
             var libraryApi = window.AtrakSubjectLibrary;
             if (libraryApi && typeof libraryApi.openSection === 'function') libraryApi.openSection('question', '');
-          }, { category: state.libraryCategory || '', questionGroup: state.libraryQuestionGroup || '' });
+          }, { category: state.libraryCategory || '', questionGroup: state.libraryQuestionGroup || '', chapter: state.libraryChapter || '' });
         } else {
           mount.innerHTML = '<div class="atrak-ext-empty"><b>کتابخانه بارگذاری نشد</b><p>فایل‌های کتابخانهٔ آموزشی هنوز آماده نیستند. صفحه را تازه‌سازی کن.</p></div>';
         }
@@ -1499,6 +1584,8 @@
       renderDashboard(state.currentView);
     }
   });
+
+  window.addEventListener('pageshow', restoreStudentPortalAfterReader);
 
   window.openExternalStudentPortal = openPortal;
   window.closeExternalStudentPortal = closePortal;
