@@ -1785,3 +1785,267 @@ body.atrak-ext-portal-open [data-atrak-notification-button]{visibility:hidden!im
   border-color:#e7edf4!important;
   color:#8793a7!important;
 }
+
+
+/* White theme completion: replace remaining navy dashboard panels and cards. */
+#atrakExternalStudentPortal[data-ext-theme="white"] .atrak-ext-reference-hero {
+  color:#26344b!important;
+  background:linear-gradient(125deg,#fff 0%,#fcf9fc 58%,#f6f7fc 100%)!important;
+  border-color:#e7eaf1!important;
+  box-shadow:0 10px 28px rgba(37,49,72,.055)!important;
+}
+#atrakExternalStudentPortal[data-ext-theme="white"] .atrak-ext-reference-hero-copy>span,
+#atrakExternalStudentPortal[data-ext-theme="white"] .atrak-ext-reference-hero-copy p {
+  color:#78869b!important;
+}
+#atrakExternalStudentPortal[data-ext-theme="white"] .atrak-ext-reference-hero-copy h1 {
+  color:#25334b!important;
+}
+#atrakExternalStudentPortal[data-ext-theme="white"] .atrak-ext-reference-hero-copy h1 em,
+#atrakExternalStudentPortal[data-ext-theme="white"] .atrak-ext-reference-hero-copy>i {
+  color:#b04483!important;
+}
+#atrakExternalStudentPortal[data-ext-theme="white"] .atrak-ext-welcome-line h2 {
+  color:#26344b!important;
+}
+#atrakExternalStudentPortal[data-ext-theme="white"] .atrak-ext-welcome-line p,
+#atrakExternalStudentPortal[data-ext-theme="white"] .atrak-ext-welcome-line-badge {
+  color:#7f8ba0!important;
+}
+#atrakExternalStudentPortal[data-ext-theme="white"] .atrak-ext-section-heading h2,
+#atrakExternalStudentPortal[data-ext-theme="white"] .atrak-ext-panel-heading h2,
+#atrakExternalStudentPortal[data-ext-theme="white"] .atrak-ext-view-heading.compact h2 {
+  color:#293750!important;
+}
+#atrakExternalStudentPortal[data-ext-theme="white"] .atrak-ext-section-heading>small,
+#atrakExternalStudentPortal[data-ext-theme="white"] .atrak-ext-panel-heading small {
+  color:#8793a7!important;
+}
+#atrakExternalStudentPortal[data-ext-theme="white"] .atrak-ext-tool-card {
+  color:#34435b!important;
+  background:linear-gradient(145deg,#fff 0%,#fbfcfe 100%)!important;
+  border:1px solid #e6ebf2!important;
+  box-shadow:0 5px 16px rgba(36,52,78,.045)!important;
+}
+#atrakExternalStudentPortal[data-ext-theme="white"] .atrak-ext-tool-card:hover {
+  color:#8f326b!important;
+  background:#fff7fb!important;
+  border-color:#eacbdd!important;
+  box-shadow:0 8px 20px rgba(120,54,94,.08)!important;
+}
+#atrakExternalStudentPortal[data-ext-theme="white"] .atrak-ext-tool-card b {
+  color:#34435b!important;
+}
+#atrakExternalStudentPortal[data-ext-theme="white"] .atrak-ext-tool-card small {
+  color:#8490a3!important;
+}
+#atrakExternalStudentPortal[data-ext-theme="white"] .atrak-ext-tool-glyph {
+  background:#eef4fc!important;
+  color:#4779b5!important;
+}
+#atrakExternalStudentPortal[data-ext-theme="white"] .atrak-ext-tool-card.tool-gold .atrak-ext-tool-glyph {
+  background:#fff6e5!important;color:#b48636!important;
+}
+#atrakExternalStudentPortal[data-ext-theme="white"] .atrak-ext-tool-card.tool-violet .atrak-ext-tool-glyph {
+  background:#f3efff!important;color:#8062c7!important;
+}
+#atrakExternalStudentPortal[data-ext-theme="white"] .atrak-ext-tool-card.tool-cyan .atrak-ext-tool-glyph,
+#atrakExternalStudentPortal[data-ext-theme="white"] .atrak-ext-tool-card.tool-teal .atrak-ext-tool-glyph {
+  background:#eaf8f8!important;color:#248f92!important;
+}
+#atrakExternalStudentPortal[data-ext-theme="white"] .atrak-ext-reference-panel,
+#atrakExternalStudentPortal[data-ext-theme="white"] .atrak-ext-summary-grid article,
+#atrakExternalStudentPortal[data-ext-theme="white"] .atrak-ext-overview-progress,
+#atrakExternalStudentPortal[data-ext-theme="white"] .atrak-ext-dashboard .atrak-ext-progress-panel,
+#atrakExternalStudentPortal[data-ext-theme="white"] .atrak-ext-dashboard .atrak-ext-news-panel,
+#atrakExternalStudentPortal[data-ext-theme="white"] .atrak-ext-dashboard .atrak-ext-calendar-panel,
+#atrakExternalStudentPortal[data-ext-theme="white"] .atrak-ext-dashboard .atrak-ext-learning-panel,
+#atrakExternalStudentPortal[data-ext-theme="white"] .atrak-ext-dashboard .atrak-ext-activity-panel {
+  background:#fff!important;
+  color:#34435b!important;
+  border:1px solid #e7edf4!important;
+  box-shadow:0 6px 20px rgba(35,51,77,.045)!important;
+}
+#atrakExternalStudentPortal[data-ext-theme="white"] .atrak-ext-progress-ring {
+  background:conic-gradient(#20bd86 0deg var(--progress-angle,0deg),#e8edf4 var(--progress-angle,0deg) 360deg)!important;
+  box-shadow:0 0 0 1px rgba(59,83,115,.06)!important;
+}
+#atrakExternalStudentPortal[data-ext-theme="white"] .atrak-ext-progress-ring>div {
+  background:#fff!important;
+  color:#34435b!important;
+}
+#atrakExternalStudentPortal[data-ext-theme="white"] .atrak-ext-progress-ring b,
+#atrakExternalStudentPortal[data-ext-theme="white"] .atrak-ext-progress-facts b {
+  color:#293750!important;
+}
+#atrakExternalStudentPortal[data-ext-theme="white"] .atrak-ext-progress-ring small,
+#atrakExternalStudentPortal[data-ext-theme="white"] .atrak-ext-progress-facts small,
+#atrakExternalStudentPortal[data-ext-theme="white"] .atrak-ext-progress-foot {
+  color:#8793a7!important;
+}
+#atrakExternalStudentPortal[data-ext-theme="white"] .atrak-ext-progress-foot {
+  border-top-color:#e8edf3!important;
+}
+#atrakExternalStudentPortal[data-ext-theme="white"] .atrak-ext-mini-calendar {
+  background:#fff!important;
+  border-color:#e7edf4!important;
+  box-shadow:inset 0 1px 0 #fff!important;
+}
+#atrakExternalStudentPortal[data-ext-theme="white"] .atrak-ext-mini-calendar-title b,
+#atrakExternalStudentPortal[data-ext-theme="white"] .atrak-ext-calendar-date b {
+  color:#34435b!important;
+}
+#atrakExternalStudentPortal[data-ext-theme="white"] .atrak-ext-mini-calendar-title small,
+#atrakExternalStudentPortal[data-ext-theme="white"] .atrak-ext-calendar-date small {
+  color:#8793a7!important;
+}
+#atrakExternalStudentPortal[data-ext-theme="white"] .atrak-ext-mini-weekdays span {
+  color:#8a96a9!important;
+}
+#atrakExternalStudentPortal[data-ext-theme="white"] .atrak-ext-mini-day {
+  color:#465670!important;
+}
+#atrakExternalStudentPortal[data-ext-theme="white"] .atrak-ext-mini-day.is-today {
+  background:#a7437d!important;color:#fff!important;
+}
+#atrakExternalStudentPortal[data-ext-theme="white"] .atrak-ext-mini-calendar-fallback,
+#atrakExternalStudentPortal[data-ext-theme="white"] .atrak-ext-news-empty,
+#atrakExternalStudentPortal[data-ext-theme="white"] .atrak-ext-dashboard-empty {
+  background:#fbfcfe!important;
+  color:#75839a!important;
+  border-color:#e4eaf2!important;
+}
+#atrakExternalStudentPortal[data-ext-theme="white"] .atrak-ext-news-empty b {
+  color:#34435b!important;
+}
+#atrakExternalStudentPortal[data-ext-theme="white"] .atrak-ext-news-item,
+#atrakExternalStudentPortal[data-ext-theme="white"] .atrak-ext-dashboard-recent-list>button,
+#atrakExternalStudentPortal[data-ext-theme="white"] .atrak-ext-announcement-card {
+  background:#fff!important;
+  color:#34435b!important;
+  border-color:#e6ebf2!important;
+  box-shadow:0 3px 12px rgba(35,51,77,.035)!important;
+}
+#atrakExternalStudentPortal[data-ext-theme="white"] .atrak-ext-news-item:hover,
+#atrakExternalStudentPortal[data-ext-theme="white"] .atrak-ext-dashboard-recent-list>button:hover,
+#atrakExternalStudentPortal[data-ext-theme="white"] .atrak-ext-announcement-card:hover {
+  background:#fff8fc!important;
+  border-color:#e9cbdc!important;
+}
+#atrakExternalStudentPortal[data-ext-theme="white"] .atrak-ext-news-item b,
+#atrakExternalStudentPortal[data-ext-theme="white"] .atrak-ext-announcement-copy>b,
+#atrakExternalStudentPortal[data-ext-theme="white"] .atrak-ext-dashboard-recent-list b {
+  color:#34435b!important;
+}
+#atrakExternalStudentPortal[data-ext-theme="white"] .atrak-ext-news-item p,
+#atrakExternalStudentPortal[data-ext-theme="white"] .atrak-ext-news-item small,
+#atrakExternalStudentPortal[data-ext-theme="white"] .atrak-ext-announcement-copy>small,
+#atrakExternalStudentPortal[data-ext-theme="white"] .atrak-ext-announcement-copy>p,
+#atrakExternalStudentPortal[data-ext-theme="white"] .atrak-ext-dashboard-recent-list small {
+  color:#7e8ba0!important;
+}
+#atrakExternalStudentPortal[data-ext-theme="white"] .atrak-ext-news-item-copy b em,
+#atrakExternalStudentPortal[data-ext-theme="white"] .atrak-ext-announcement-copy>small em {
+  color:#9e3f75!important;
+  background:#faeaf3!important;
+}
+#atrakExternalStudentPortal[data-ext-theme="white"] .atrak-ext-news-open-arrow,
+#atrakExternalStudentPortal[data-ext-theme="white"] .atrak-ext-announcement-copy>strong {
+  color:#a03c77!important;
+}
+#atrakExternalStudentPortal[data-ext-theme="white"] .atrak-ext-news-thumb,
+#atrakExternalStudentPortal[data-ext-theme="white"] .atrak-ext-announcement-image {
+  background:#f2f5fa!important;
+  color:#7a8aa3!important;
+}
+#atrakExternalStudentPortal[data-ext-theme="white"] .atrak-ext-feature-resource-cover {
+  background:#f1f5fa!important;
+  color:#6480a6!important;
+}
+#atrakExternalStudentPortal[data-ext-theme="white"] .atrak-ext-feature-resource-cover i {
+  background:rgba(38,52,75,.78)!important;
+  color:#fff!important;
+}
+#atrakExternalStudentPortal[data-ext-theme="white"] .atrak-ext-feature-resource-copy>span {
+  color:#9b4777!important;
+}
+#atrakExternalStudentPortal[data-ext-theme="white"] .atrak-ext-feature-resource-copy>b {
+  color:#34435b!important;
+}
+#atrakExternalStudentPortal[data-ext-theme="white"] .atrak-ext-feature-resource-copy>small {
+  color:#8490a3!important;
+}
+#atrakExternalStudentPortal[data-ext-theme="white"] .atrak-ext-feature-resource-copy>button,
+#atrakExternalStudentPortal[data-ext-theme="white"] .atrak-ext-panel-primary,
+#atrakExternalStudentPortal[data-ext-theme="white"] .atrak-ext-news-empty button {
+  background:#a63f7e!important;
+  color:#fff!important;
+  border-color:#a63f7e!important;
+}
+#atrakExternalStudentPortal[data-ext-theme="white"] .atrak-ext-dashboard-site-pages-grid>button {
+  background:#fff!important;
+  color:#34435b!important;
+  border-color:#e6ebf2!important;
+  box-shadow:0 4px 14px rgba(35,51,77,.04)!important;
+}
+#atrakExternalStudentPortal[data-ext-theme="white"] .atrak-ext-dashboard-site-pages-grid>button:hover {
+  background:#fff8fc!important;
+  border-color:#e9cbdc!important;
+}
+#atrakExternalStudentPortal[data-ext-theme="white"] .atrak-ext-dashboard-site-pages-grid>button>b {
+  color:#34435b!important;
+}
+#atrakExternalStudentPortal[data-ext-theme="white"] .atrak-ext-dashboard-site-pages-grid>button>i {
+  color:#9e477b!important;
+}
+#atrakExternalStudentPortal[data-ext-theme="white"] .atrak-ext-dashboard-site-pages-grid>button>span,
+#atrakExternalStudentPortal[data-ext-theme="white"] .atrak-ext-site-nav-icon {
+  color:#8e4a77!important;
+  background:#f8edf4!important;
+}
+#atrakExternalStudentPortal[data-ext-theme="white"] .atrak-ext-local-banner,
+#atrakExternalStudentPortal[data-ext-theme="white"] .atrak-ext-dashboard .atrak-ext-local-banner {
+  background:#fff7fb!important;
+  color:#7e3c66!important;
+  border-color:#efd9e7!important;
+}
+#atrakExternalStudentPortal[data-ext-theme="white"] .atrak-ext-local-banner b {
+  color:#943a70!important;
+}
+#atrakExternalStudentPortal[data-ext-theme="white"] .atrak-ext-side-pages>button {
+  color:#64728a!important;
+}
+#atrakExternalStudentPortal[data-ext-theme="white"] .atrak-ext-side-pages>button:hover,
+#atrakExternalStudentPortal[data-ext-theme="white"] .atrak-ext-side-pages>button.is-active {
+  color:#8f326b!important;
+  background:#fbedf5!important;
+  border-color:#f1dce8!important;
+}
+#atrakExternalStudentPortal[data-ext-theme="white"] .atrak-ext-site-nav-icon {
+  color:#974578!important;
+  background:#f8edf4!important;
+}
+#atrakExternalStudentPortal[data-ext-theme="white"] .atrak-ext-site-embed-head {
+  color:#34435b!important;
+  background:#fff!important;
+  border-color:#e5eaf2!important;
+}
+#atrakExternalStudentPortal[data-ext-theme="white"] .atrak-ext-site-embed-head h1 {
+  color:#34435b!important;
+}
+#atrakExternalStudentPortal[data-ext-theme="white"] .atrak-ext-site-embed-head p {
+  color:#8490a3!important;
+}
+#atrakExternalStudentPortal[data-ext-theme="white"] .atrak-ext-site-embed-head button {
+  background:#a6417c!important;
+  color:#fff!important;
+  border-color:#a6417c!important;
+}
+#atrakExternalStudentPortal[data-ext-theme="white"] .atrak-ext-site-embed-head button:first-child {
+  background:#f8edf4!important;
+  color:#974578!important;
+  border-color:#ead6e2!important;
+}
+#atrakExternalStudentPortal[data-ext-theme="white"] .atrak-ext-dashboard-foot {
+  color:#8793a7!important;border-top-color:#e7edf4!important;
+}
