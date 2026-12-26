@@ -8,6 +8,8 @@
   var FUNCTION_NAME = 'external-student-portal';
   var STORAGE_KEY = 'atrak-external-student-auth-v1';
   var ROOT_ID = 'atrakExternalStudentPortal';
+  var PROFILE_STORAGE_KEY = 'atrak_external_student_preview_profile_v1';
+  var LIBRARY_PERSONAL_KEY = 'atrak_subject_library_personal_v1';
   var state = {
     client: null,
     profile: null,
@@ -68,6 +70,7 @@
     root.addEventListener('click', handleClick);
     root.addEventListener('submit', handleSubmit);
     root.addEventListener('change', handleChange);
+    root.addEventListener('input', handleInput);
     root.addEventListener('keydown', function (event) {
       if (event.key === 'Escape') closePortal();
     });
@@ -81,10 +84,12 @@
     root.classList.add('is-open');
     root.setAttribute('aria-hidden', 'false');
     document.body.classList.add('atrak-ext-portal-open');
-    var main = document.getElementById('atrakExtMain');
+    state.profile = readPreviewProfile();
     state.membership = null;
     state.accessStatus = 'preview';
-    renderOnboarding();
+    state.currentCourse = null;
+    if (state.profile && Number(state.profile.grade) >= 7 && Number(state.profile.grade) <= 12) renderDashboard('overview');
+    else renderOnboarding();
     var closeButton = root.querySelector('[data-ext-close]');
     if (closeButton) closeButton.focus();
   }
@@ -310,7 +315,7 @@
         '<span class="atrak-ext-eyebrow">پیش‌نمایش فضای دانش‌آموز آزاد</span>' +
         '<h1>پایه و رشتهٔ تحصیلی‌ات را انتخاب کن</h1>' +
         '<p class="atrak-ext-muted">بدون ورود، ایمیل، رمز عبور یا ساخت حساب؛ فقط دو گزینهٔ آموزشی را انتخاب کن.</p>' +
-        '<div class="atrak-ext-message is-info">این پیش‌نمایش موقت است و اطلاعات پس از بستن یا تازه‌سازی صفحه ذخیره نمی‌شوند.</div>' +
+        '<div class="atrak-ext-message is-info">انتخاب‌ها و پروفایل فقط روی همین مرورگر ذخیره می‌شوند؛ حساب آنلاین، اشتراک یا پرداخت واقعی ایجاد نمی‌شود.</div>' +
         '<form class="atrak-ext-profile-form" data-ext-profile-form>' +
           '<div class="atrak-ext-field-grid">' +
             '<label class="atrak-ext-field"><span>پایهٔ تحصیلی</span><select name="grade" id="atrakExtGrade" required>' +
@@ -319,7 +324,7 @@
             '<label class="atrak-ext-field"><span>رشته / شاخه</span><select name="field_of_study" id="atrakExtField"' + (grade <= 9 ? ' disabled' : '') + ' required>' + trackOptions(grade, field) + '</select></label>' +
           '</div>' +
           '<div class="atrak-ext-message" data-ext-message hidden></div>' +
-          '<div class="atrak-ext-profile-note"><b>حالت پیش‌نمایش</b><span>در این مرحله فقط ظاهر داشبورد را می‌بینید؛ حساب واقعی یا اشتراک خریداری‌شده ایجاد نمی‌شود.</span></div>' +
+          '<div class="atrak-ext-profile-note"><b>پیش‌نمایش محلی</b><span>پس از انتخاب پایه و رشته، درس‌ها و منابع منتشرشدهٔ همان مسیر در LMS اصلی نمایش داده می‌شوند.</span></div>' +
           '<button class="atrak-ext-primary" type="submit"><span>مشاهدهٔ داشبورد</span><b>←</b></button>' +
         '</form>' +
         '<button class="atrak-ext-text-btn" type="button" data-ext-action="close">بازگشت به سایت</button>' +
@@ -351,59 +356,228 @@
     progress: 'پیشرفت تحصیلی',
     support: 'پشتیبانی',
     subscription: 'اشتراک و پرداخت',
-    profile: 'پروفایل آموزشی'
+    profile: 'پروفایل آموزشی',
+    library: 'کتابخانهٔ درس'
   };
+  var dashboardNavKeys = ['overview','courses','resources','progress','support','subscription','profile'];
+
+  function readPreviewProfile() {
+    try {
+      var value = JSON.parse(localStorage.getItem(PROFILE_STORAGE_KEY) || 'null');
+      return value && typeof value === 'object' && !Array.isArray(value) ? value : null;
+    } catch (error) { return null; }
+  }
+
+  function savePreviewProfile() {
+    try {
+      localStorage.setItem(PROFILE_STORAGE_KEY, JSON.stringify(state.profile || {}));
+      return true;
+    } catch (error) { return false; }
+  }
+
+  function getCoursesForProfile() {
+    var profile = state.profile || {};
+    var grade = String(Number(profile.grade || 0));
+    var map = window.ATRAK_EXTERNAL_COURSE_MAP || {};
+    if (Number(grade) >= 7 && Number(grade) <= 9) {
+      return (map.middle && map.middle[grade] || []).slice();
+    }
+    var trackMap = {
+      'ریاضی فیزیک': 'riazi',
+      'ریاضی‌فیزیک': 'riazi',
+      'علوم تجربی': 'tajrobi',
+      'علوم انسانی': 'ensani'
+    };
+    var track = trackMap[String(profile.field_of_study || '')];
+    if (!track) return [];
+    return (((map.upper || {})[grade] || {})[track] || []).slice();
+  }
+
+  function getLessonResources(course) {
+    if (!course || !window.AtrakSubjectLibrary || typeof window.AtrakSubjectLibrary.getResources !== 'function') return [];
+    try {
+      var rows = window.AtrakSubjectLibrary.getResources(course.id, course.name) || [];
+      return rows.filter(function (resource) { return resource && resource.type !== 'audio' && resource.type !== 'worksheet'; });
+    } catch (error) { return []; }
+  }
+
+  function getAllProfileResources() {
+    var all = [];
+    getCoursesForProfile().forEach(function (course) {
+      getLessonResources(course).forEach(function (resource) {
+        all.push({ course: course, resource: resource });
+      });
+    });
+    return all;
+  }
+
+  function readLibraryPersonal() {
+    try {
+      var data = JSON.parse(localStorage.getItem(LIBRARY_PERSONAL_KEY) || 'null');
+      if (!data || typeof data !== 'object' || Array.isArray(data)) data = {};
+      ['favorites','completed','recent','inProgress'].forEach(function (key) {
+        if (!Array.isArray(data[key])) data[key] = [];
+      });
+      return data;
+    } catch (error) {
+      return { favorites: [], completed: [], recent: [], inProgress: [], notes: {} };
+    }
+  }
+
+  function countResourceTypes(resources) {
+    var counts = { book:0, note:0, video:0, question:0, link:0 };
+    (resources || []).forEach(function (item) {
+      if (counts[item.type] !== undefined) counts[item.type] += 1;
+    });
+    return counts;
+  }
+
+  function getCourseById(id) {
+    return getCoursesForProfile().find(function (course) { return course.id === id; }) || null;
+  }
+
+  function formatResourceType(type) {
+    return ({book:'کتاب',note:'جزوه',video:'ویدیو',question:'پرسش',link:'منبع تکمیلی'})[type] || 'منبع';
+  }
+
+  function renderCourseCards(courses) {
+    if (!courses || !courses.length) {
+      var field = String((state.profile || {}).field_of_study || '');
+      var unavailable = /کاردانش|فنی|معارف/.test(field)
+        ? 'برای این شاخه هنوز صفحهٔ درس و منابع قابل‌استفاده‌ای در LMS اصلی منتشر نشده است.'
+        : 'فهرست درس‌های این مسیر در دسترس نیست؛ تنظیمات پایه و رشته را بررسی کنید.';
+      return '<div class="atrak-ext-empty"><span>▤</span><b>محتوای این مسیر هنوز آماده نیست</b><p>' + escapeHtml(unavailable) + '</p><button type="button" data-ext-action="view-profile">بررسی پروفایل آموزشی</button></div>';
+    }
+    return '<div class="atrak-ext-course-grid">' + courses.map(function (course) {
+      var resources = getLessonResources(course);
+      var counts = countResourceTypes(resources);
+      var types = [
+        counts.video ? '<span>ویدیو ' + counts.video + '</span>' : '',
+        counts.note ? '<span>جزوه ' + counts.note + '</span>' : '',
+        counts.question ? '<span>پرسش ' + counts.question + '</span>' : '',
+        counts.book ? '<span>کتاب ' + counts.book + '</span>' : ''
+      ].filter(Boolean).join('');
+      return '<article class="atrak-ext-course-card">' +
+        '<div class="atrak-ext-course-card-top"><span class="atrak-ext-course-mark">' + escapeHtml((course.name || 'د').slice(0,1)) + '</span><small>' + (resources.length ? String(resources.length) + ' منبع ثبت‌شده' : 'صفحهٔ درس') + '</small></div>' +
+        '<h3>' + escapeHtml(course.name) + '</h3><p>' + escapeHtml(Number((state.profile || {}).grade) <= 9 ? 'متوسطهٔ اول' : 'متوسطهٔ دوم · ' + ((state.profile || {}).field_of_study || '')) + '</p>' +
+        '<div class="atrak-ext-course-counts">' + (types || '<span>منبعی در این قفسه ثبت نشده</span>') + '</div>' +
+        '<button type="button" data-ext-course-open data-ext-course-id="' + escapeHtml(course.id) + '">ورود به کتابخانهٔ درس <b>←</b></button></article>';
+    }).join('') + '</div>';
+  }
+
+  function renderResourceResults(query, type) {
+    var rows = getAllProfileResources();
+    var q = String(query || '').trim().toLowerCase();
+    if (type && type !== 'all') rows = rows.filter(function (item) { return item.resource.type === type; });
+    if (q) rows = rows.filter(function (item) {
+      return [item.resource.title,item.resource.description,item.course.name,item.resource.source,item.resource.format]
+        .join(' ').toLowerCase().indexOf(q) !== -1;
+    });
+    if (!rows.length) {
+      return '<div class="atrak-ext-empty"><span>⌕</span><b>منبعی پیدا نشد</b><p>برای این فیلتر، منبع منتشرشده‌ای در کتابخانهٔ درس‌های انتخابی وجود ندارد.</p></div>';
+    }
+    return '<div class="atrak-ext-resource-grid">' + rows.map(function (item) {
+      return '<article class="atrak-ext-resource-card">' +
+        '<span class="atrak-ext-resource-type">' + escapeHtml(formatResourceType(item.resource.type)) + '</span>' +
+        '<h3>' + escapeHtml(item.resource.title || 'منبع آموزشی') + '</h3>' +
+        '<p>' + escapeHtml(item.course.name) + (item.resource.chapter ? ' · درس ' + escapeHtml(item.resource.chapter) : '') + '</p>' +
+        '<small>' + escapeHtml(item.resource.source || item.resource.format || 'کتابخانهٔ اترک') + '</small>' +
+        '<button type="button" data-ext-resource-open data-ext-course-id="' + escapeHtml(item.course.id) + '" data-ext-resource-type="' + escapeHtml(item.resource.type) + '" data-ext-question-group="' + escapeHtml(item.resource.questionGroup || 'textbook') + '">بازکردن منبع <b>←</b></button></article>';
+    }).join('') + '</div>';
+  }
+
+  function getProgressSummary() {
+    var personal = readLibraryPersonal();
+    var courses = getCoursesForProfile();
+    var resources = [];
+    courses.forEach(function (course) {
+      getLessonResources(course).forEach(function (item) {
+        resources.push({ id:item.id, lessonId:course.id, courseName:course.name, title:item.title || 'منبع آموزشی' });
+      });
+    });
+    var completed = resources.filter(function (item) { return personal.completed.indexOf(item.id) !== -1; });
+    var saved = resources.filter(function (item) { return personal.favorites.indexOf(item.id) !== -1; });
+    var percent = resources.length ? Math.round((completed.length / resources.length) * 100) : 0;
+    var recent = (personal.recent || []).slice().reverse().filter(function (item) {
+      return item && courses.some(function (course) { return course.id === item.lessonId; });
+    }).slice(0,5);
+    return { total:resources.length, completed:completed.length, saved:saved.length, percent:percent, recent:recent, courses:courses };
+  }
+
+  function openCourseLibrary(course, category, questionGroup) {
+    if (!course) return;
+    state.currentCourse = course;
+    state.libraryCategory = category || '';
+    state.libraryQuestionGroup = questionGroup || '';
+    renderDashboard('library');
+  }
 
   function renderView(view) {
     var profile = state.profile || {};
     var gradeText = 'پایهٔ ' + escapeHtml(profile.grade || '—');
     var fieldText = escapeHtml(profile.field_of_study || '—');
     var active = state.accessStatus === 'active';
-    var lock = '<div class="atrak-ext-lock-panel"><span>⌑</span><b>' + (state.accessStatus === 'preview' ? 'بخش نمایشی' : 'این بخش هنوز فعال نیست') + '</b><p>' + (state.accessStatus === 'preview' ? 'در پیش‌نمایش، فقط چیدمان داشبورد را می‌بینید؛ محتوای واقعی درس‌ها هنوز به این حساب آزمایشی متصل نشده است.' : (active ? 'اشتراک شما ثبت شده، اما اتصال محتوای اختصاصی این بخش در حال آماده‌سازی است.' : 'پس از تکمیل اتصال درگاه و تأیید پرداخت، این بخش برای حساب شما فعال می‌شود.')) + '</p><button type="button" data-ext-action="subscription">مشاهدهٔ وضعیت اشتراک</button></div>';
+    var courses = getCoursesForProfile();
+    var allResources = getAllProfileResources();
+    var progress = getProgressSummary();
 
     if (view === 'courses') {
-      return '<div class="atrak-ext-view-heading"><span class="atrak-ext-eyebrow">MY LEARNING</span><h1>درس‌های من</h1><p>محتوای متناسب با ' + gradeText + ' · ' + fieldText + '</p></div>' +
-        '<div class="atrak-ext-feature-grid"><article><i>01</i><b>ویدیوهای آموزشی</b><span>جلسه‌ها و آموزش‌های درس‌به‌درس</span></article><article><i>02</i><b>درس‌نامه و جزوه</b><span>یادداشت‌ها و منابع تکمیلی</span></article><article><i>03</i><b>پرسش‌های کتاب</b><span>تمرین و پرسش‌های آموزشی</span></article></div>' + lock;
+      return '<div class="atrak-ext-view-heading"><span class="atrak-ext-eyebrow">MY LEARNING</span><h1>درس‌های من</h1><p>' + gradeText + ' · ' + fieldText + ' · تمام صفحه‌های درسی ثبت‌شده در LMS اصلی</p></div>' +
+        '<div class="atrak-ext-course-summary"><span><b>' + courses.length + '</b><small>درس در این مسیر</small></span><span><b>' + allResources.length + '</b><small>منبع ثبت‌شده</small></span><span><b>' + courses.filter(function (c) { return getLessonResources(c).length > 0; }).length + '</b><small>درس دارای منبع</small></span></div>' +
+        renderCourseCards(courses) +
+        '<p class="atrak-ext-local-note">کتابخانهٔ هر درس از همان داده‌ها و منابع منتشرشدهٔ LMS اترک استفاده می‌کند. مواردی که هنوز منبعی ندارند، خالی نشان داده می‌شوند.</p>';
     }
     if (view === 'resources') {
-      return '<div class="atrak-ext-view-heading"><span class="atrak-ext-eyebrow">LEARNING LIBRARY</span><h1>منابع آموزشی</h1><p>کتاب‌ها، جزوه‌ها، واژه‌نامه و فایل‌های موردنیاز</p></div>' +
-        '<div class="atrak-ext-feature-grid"><article><i>PDF</i><b>کتاب‌ها و جزوه‌ها</b><span>دسترسی به منابع درسی</span></article><article><i>VID</i><b>ویدیو و کلاس</b><span>محتوای چندرسانه‌ای آموزشی</span></article><article><i>Q/A</i><b>بانک پرسش‌ها</b><span>تمرین و مرور درس‌ها</span></article></div>' + lock;
+      return '<div class="atrak-ext-view-heading"><span class="atrak-ext-eyebrow">LEARNING LIBRARY</span><h1>همهٔ منابع آموزشی</h1><p>جست‌وجو در کتاب‌ها، جزوه‌ها، ویدیوها، پرسش‌ها و منابع تکمیلی درس‌های انتخابی</p></div>' +
+        '<div class="atrak-ext-resource-toolbar"><label><span>جست‌وجو</span><input id="atrakExtResourceSearch" type="search" placeholder="نام درس یا منبع را بنویس…"></label><label><span>نوع منبع</span><select id="atrakExtResourceType"><option value="all">همهٔ منابع</option><option value="book">کتاب درسی</option><option value="note">جزوه</option><option value="video">ویدیو</option><option value="question">پرسش و آزمون</option><option value="link">منابع تکمیلی</option></select></label></div>' +
+        '<div class="atrak-ext-resource-total"><b>' + allResources.length + '</b> منبع در درس‌های انتخابی</div><div id="atrakExtResourceResults">' + renderResourceResults('', 'all') + '</div>';
     }
     if (view === 'progress') {
-      return '<div class="atrak-ext-view-heading"><span class="atrak-ext-eyebrow">LEARNING ANALYTICS</span><h1>پیشرفت تحصیلی</h1><p>گزارش فعالیت و روند یادگیری شما</p></div>' +
-        '<div class="atrak-ext-progress-empty"><span>↗</span><b>گزارش‌های آموزشی پس از فعال شدن سامانه ثبت فعالیت نمایش داده می‌شوند.</b><small>در این بخش، فقط داده‌های واقعی حساب شما نمایش داده خواهد شد.</small></div>' + lock;
+      return '<div class="atrak-ext-view-heading"><span class="atrak-ext-eyebrow">LEARNING ANALYTICS</span><h1>پیشرفت تحصیلی</h1><p>فعالیت‌های ثبت‌شده در همین مرورگر و همین دستگاه</p></div>' +
+        '<div class="atrak-ext-progress-grid"><article><small>منابع قابل‌شمارش</small><b>' + progress.total + '</b></article><article><small>تکمیل‌شده</small><b>' + progress.completed + '</b></article><article><small>نشان‌شده‌ها</small><b>' + progress.saved + '</b></article></div>' +
+        '<section class="atrak-ext-progress-card"><div><b>درصد پیشرفت منابع ثبت‌شده</b><strong>' + progress.percent + '٪</strong></div><i><em style="width:' + progress.percent + '%"></em></i><small>این گزارش از دکمه‌های «مطالعه‌شده» و «نشان‌کردن» در کتابخانهٔ درس‌ها ساخته می‌شود.</small></section>' +
+        '<section class="atrak-ext-recent-card"><h2>آخرین فعالیت‌ها</h2>' + (progress.recent.length ? '<div class="atrak-ext-recent-list">' + progress.recent.map(function (item) {
+          var course = getCourseById(item.lessonId);
+          return '<button type="button" data-ext-course-open data-ext-course-id="' + escapeHtml(item.lessonId) + '"><span><b>' + escapeHtml(item.title || 'منبع آموزشی') + '</b><small>' + escapeHtml(course ? course.name : '') + '</small></span><i>بازکردن ←</i></button>';
+        }).join('') + '</div>' : '<p class="atrak-ext-muted">هنوز فعالیتی در کتابخانه ثبت نشده است. با بازکردن یک منبع، سابقهٔ مطالعه ساخته می‌شود.</p>') + '</section>';
     }
     if (view === 'support') {
-      return '<div class="atrak-ext-view-heading"><span class="atrak-ext-eyebrow">STUDENT SUPPORT</span><h1>پشتیبانی دانش‌آموز</h1><p>راهنمای ورود، پروفایل و استفاده از سامانه</p></div>' +
-        '<div class="atrak-ext-support-card"><b>نیاز به راهنمایی دارید؟</b><p>برای پیگیری درخواست‌های آموزشی و مشکلات حساب، از بخش پشتیبانی سایت اترک استفاده کنید.</p><button type="button" data-ext-action="open-support">رفتن به پشتیبانی سایت</button></div>';
+      return '<div class="atrak-ext-view-heading"><span class="atrak-ext-eyebrow">STUDENT SUPPORT</span><h1>پشتیبانی دانش‌آموز</h1><p>ارتباط با مدرسه و راهنمایی درباره سامانه</p></div>' +
+        '<div class="atrak-ext-support-card"><b>مرکز ارتباط با اترک</b><p>برای پیگیری پرسش‌های آموزشی، مشکل دسترسی به منابع یا راهنمایی درباره ثبت‌نام، وارد مرکز پشتیبانی سایت شو.</p><button type="button" data-ext-action="open-support">رفتن به مرکز پشتیبانی <b>←</b></button><button type="button" class="atrak-ext-secondary-action" data-ext-action="open-school-support">مشاهدهٔ مشاورهٔ آموزشی</button></div>';
     }
     if (view === 'subscription') {
       var statusClass = active ? 'is-active' : 'is-pending';
-      return '<div class="atrak-ext-view-heading"><span class="atrak-ext-eyebrow">MEMBERSHIP</span><h1>اشتراک و پرداخت</h1><p>مدیریت دسترسی حساب دانش‌آموز آزاد</p></div>' +
-        '<article class="atrak-ext-plan-card"><div class="atrak-ext-plan-top"><span class="atrak-ext-plan-tag">ATRAK · LIFETIME</span><span class="atrak-ext-plan-icon">∞</span></div>' +
-          '<h2>اشتراک مادام‌العمر</h2><p>یک‌بار فعال‌سازی برای دسترسی بلندمدت به محتوای آموزشیِ پایه و رشتهٔ انتخاب‌شده.</p>' +
-          '<div class="atrak-ext-plan-facts"><span><small>پایه</small><b>' + escapeHtml(profile.grade || '—') + '</b></span><span><small>رشته / شاخه</small><b>' + fieldText + '</b></span><span><small>وضعیت</small><b>' + escapeHtml(membershipLabel()) + '</b></span></div>' +
-          '<div class="atrak-ext-payment-placeholder"><div><b>درگاه پرداخت هنوز متصل نشده است</b><small>قیمت و روش پرداخت پس از معرفی درگاه مشخص خواهد شد. هیچ تراکنشی در حال حاضر انجام نمی‌شود.</small></div><button type="button" disabled aria-disabled="true">پرداخت به‌زودی فعال می‌شود</button></div>' +
-          '<div class="atrak-ext-discount"><label for="atrakExtDiscountCode">کد تخفیف آمادهٔ ثبت</label><div><input id="atrakExtDiscountCode" type="text" readonly value="atrak.lms.schol.31173159"><button type="button" data-ext-action="copy-discount">کپی کد</button></div><small>کد در سامانه ثبت شده، اما درصد یا مبلغ تخفیف هنوز تعیین و فعال نشده است؛ اعتبار آن هنگام اتصال درگاه به‌صورت سروری بررسی می‌شود.</small></div>' +
+      return '<div class="atrak-ext-view-heading"><span class="atrak-ext-eyebrow">MEMBERSHIP</span><h1>اشتراک و پرداخت</h1><p>وضعیت فعلی این پیش‌نمایش و شرایط دسترسی</p></div>' +
+        '<article class="atrak-ext-plan-card"><div class="atrak-ext-plan-top"><span class="atrak-ext-plan-tag">ATRAK · STUDENT ACCESS</span><span class="atrak-ext-plan-icon">∞</span></div>' +
+          '<h2>پروفایل آزمایشی دانش‌آموز آزاد</h2><p>انتخاب پایه و رشته در این مرحله صرفاً برای بررسی داشبورد و محتوای موجود است و به معنای خرید یا فعال‌شدن اشتراک نیست.</p>' +
+          '<div class="atrak-ext-plan-facts"><span><small>پایه</small><b>' + escapeHtml(profile.grade || '—') + '</b></span><span><small>رشته / شاخه</small><b>' + fieldText + '</b></span><span><small>وضعیت</small><b>پیش‌نمایش محلی</b></span></div>' +
+          '<div class="atrak-ext-payment-placeholder"><div><b>درگاه پرداخت هنوز متصل نشده است</b><small>پرداخت و فعال‌سازی اشتراک تا زمان اتصال و تأیید امن سمت سرور غیرفعال است.</small></div><button type="button" disabled aria-disabled="true">پرداخت غیرفعال</button></div>' +
+          '<button type="button" class="atrak-ext-secondary-action" data-ext-action="open-store">مشاهدهٔ اشتراک‌های سایت اترک <b>←</b></button>' +
+          '<div class="atrak-ext-discount"><label for="atrakExtDiscountCode">کد تخفیف اعلام‌شده</label><div><input id="atrakExtDiscountCode" type="text" readonly value="atrak.lms.schol.31173159"><button type="button" data-ext-action="copy-discount">کپی کد</button></div><small>کد تخفیف هنوز درصد یا مبلغ فعال‌شده ندارد؛ هیچ تخفیفی در این پیش‌نمایش اعمال نمی‌شود.</small></div>' +
         '</article><div class="atrak-ext-message ' + statusClass + '" data-ext-message hidden></div>';
     }
     if (view === 'profile') {
-      return '<div class="atrak-ext-view-heading"><span class="atrak-ext-eyebrow">MY PROFILE</span><h1>پروفایل آموزشی</h1><p>مشخصات آموزشی حساب خود را مدیریت کنید.</p></div>' +
-        '<div class="atrak-ext-profile-card"><div class="atrak-ext-message" data-ext-message hidden></div>' +
+      return '<div class="atrak-ext-view-heading"><span class="atrak-ext-eyebrow">MY PROFILE</span><h1>تنظیمات پروفایل آموزشی</h1><p>مشخصات نمایشی و مسیر تحصیلی‌ات را مدیریت کن.</p></div>' +
+        '<div class="atrak-ext-profile-card"><div class="atrak-ext-message is-info">این پروفایل فقط در حافظهٔ همین مرورگر ذخیره می‌شود و هنوز به حساب آنلاین متصل نیست.</div><div class="atrak-ext-message" data-ext-message hidden></div>' +
         '<form data-ext-edit-profile class="atrak-ext-profile-form">' +
-          '<label class="atrak-ext-field"><span>نام و نام خانوادگی</span><input name="full_name" required minlength="3" maxlength="80" value="' + escapeHtml(profile.full_name || '') + '"></label>' +
-          '<div class="atrak-ext-field-grid"><label class="atrak-ext-field"><span>پایه</span><select name="grade" id="atrakExtGrade" ' + (active ? 'disabled' : '') + '>' + [7,8,9,10,11,12].map(function(n){return '<option value="'+n+'"'+(Number(profile.grade)===n?' selected':'')+'>پایهٔ '+['هفتم','هشتم','نهم','دهم','یازدهم','دوازدهم'][n-7]+'</option>';}).join('') + '</select></label>' +
-          '<label class="atrak-ext-field"><span>رشته / شاخه</span><select name="field_of_study" id="atrakExtField" ' + (active || Number(profile.grade) <= 9 ? 'disabled' : '') + '>' + trackOptions(profile.grade, profile.field_of_study) + '</select></label></div>' +
-          '<label class="atrak-ext-field"><span>نام مدرسه (اختیاری)</span><input name="school_name" maxlength="100" value="' + escapeHtml(profile.school_name || '') + '"></label>' +
-          (active ? '<p class="atrak-ext-inline-note">برای حفظ تطابق اشتراک، تغییر پایه و رشته پس از فعال‌سازی قفل شده است.</p>' : '') +
-          '<button class="atrak-ext-primary" type="submit"><span>ذخیرهٔ تغییرات</span><b>←</b></button></form></div>';
+          '<label class="atrak-ext-field"><span>نام و نام خانوادگی (اختیاری)</span><input name="full_name" maxlength="80" value="' + escapeHtml(profile.full_name || '') + '" placeholder="نام نمایشی"></label>' +
+          '<div class="atrak-ext-field-grid"><label class="atrak-ext-field"><span>پایهٔ تحصیلی</span><select name="grade" id="atrakExtGrade" required>' + [7,8,9,10,11,12].map(function(n){return '<option value="'+n+'"'+(Number(profile.grade)===n?' selected':'')+'>پایهٔ '+['هفتم','هشتم','نهم','دهم','یازدهم','دوازدهم'][n-7]+'</option>';}).join('') + '</select></label>' +
+          '<label class="atrak-ext-field"><span>رشته / شاخه</span><select name="field_of_study" id="atrakExtField"' + (Number(profile.grade) <= 9 ? ' disabled' : '') + ' required>' + trackOptions(profile.grade, profile.field_of_study) + '</select></label></div>' +
+          '<label class="atrak-ext-field"><span>نام مدرسه (اختیاری)</span><input name="school_name" maxlength="100" value="' + escapeHtml(profile.school_name || '') + '" placeholder="نام مدرسه"></label>' +
+          '<button class="atrak-ext-primary" type="submit"><span>ذخیرهٔ پروفایل</span><b>←</b></button></form>' +
+          '<button type="button" class="atrak-ext-danger-action" data-ext-action="reset-profile">پاک‌کردن پروفایل از این دستگاه</button></div>';
     }
-    return '<div class="atrak-ext-welcome"><div class="atrak-ext-welcome-top"><div><span class="atrak-ext-eyebrow">STUDENT DASHBOARD</span><h1>سلام ' + escapeHtml((profile.full_name || 'دانش‌آموز').split(/\s+/)[0]) + '، خوش آمدید.</h1><p>فضای اختصاصی یادگیری شما در اترک</p></div><span class="atrak-ext-welcome-emblem">A</span></div>' +
-      membershipNotice() +
-      '<div class="atrak-ext-summary-grid"><article><small>پایهٔ تحصیلی</small><b>' + gradeText + '</b></article><article><small>رشته / شاخه</small><b>' + fieldText + '</b></article><article><small>نوع حساب</small><b>دانش‌آموز آزاد</b></article></div>' +
-      '<div class="atrak-ext-view-heading compact"><span class="atrak-ext-eyebrow">YOUR LEARNING SPACE</span><h2>فضای یادگیری شما</h2></div>' +
-      '<div class="atrak-ext-feature-grid"><article><i>01</i><b>درس‌های من</b><span>محتوای مخصوص پایه و رشته</span><button type="button" data-ext-action="view-courses">مشاهده</button></article><article><i>02</i><b>منابع آموزشی</b><span>کتاب، جزوه و ویدیو</span><button type="button" data-ext-action="view-resources">مشاهده</button></article><article><i>03</i><b>پیشرفت تحصیلی</b><span>گزارش فعالیت‌های یادگیری</span><button type="button" data-ext-action="view-progress">مشاهده</button></article></div>' +
-      '<div class="atrak-ext-dashboard-foot"><span>پروفایل مستقل دانش‌آموز آزاد</span><button type="button" data-ext-action="subscription">وضعیت اشتراک <b>←</b></button></div></div>';
+    if (view === 'library') {
+      return '<div class="atrak-ext-library-heading"><button type="button" data-ext-action="back-courses">← بازگشت به درس‌ها</button><span>ATRAK · SUBJECT LIBRARY</span></div><div id="atrakExtLearningMount" class="atrak-ext-library-mount"><div class="atrak-ext-empty"><b>در حال بازکردن کتابخانهٔ درس…</b></div></div>';
+    }
+    var progressTitle = progress.total ? progress.percent + '٪ تکمیل منابع ثبت‌شده' : 'آمادهٔ شروع یادگیری';
+    return '<div class="atrak-ext-welcome"><div class="atrak-ext-welcome-top"><div><span class="atrak-ext-eyebrow">ATRAK STUDENT SPACE</span><h1>سلام ' + escapeHtml((profile.full_name || 'دانش‌آموز').split(/\s+/)[0]) + '، خوش آمدی.</h1><p>' + gradeText + ' · ' + fieldText + '</p></div><span class="atrak-ext-welcome-emblem">A</span></div>' +
+      '<div class="atrak-ext-local-banner"><b>پیش‌نمایش محلی</b><span>منابع از LMS اصلی خوانده می‌شوند؛ پروفایل و پیشرفت فقط روی همین دستگاه نگهداری می‌شوند.</span></div>' +
+      '<div class="atrak-ext-summary-grid"><article><small>پایهٔ تحصیلی</small><b>' + gradeText + '</b></article><article><small>درس‌های این مسیر</small><b>' + courses.length + '</b></article><article><small>منابع ثبت‌شده</small><b>' + allResources.length + '</b></article></div>' +
+      '<section class="atrak-ext-overview-progress"><div><b>پیشرفت یادگیری</b><span>' + progressTitle + '</span></div><i><em style="width:' + progress.percent + '%"></em></i></section>' +
+      '<div class="atrak-ext-view-heading compact"><span class="atrak-ext-eyebrow">YOUR LEARNING SPACE</span><h2>دسترسی سریع</h2></div>' +
+      '<div class="atrak-ext-feature-grid"><article><i>01</i><b>درس‌های من</b><span>فهرست کامل درس‌های پایه و رشته</span><button type="button" data-ext-action="view-courses">مشاهدهٔ درس‌ها</button></article><article><i>02</i><b>همهٔ منابع</b><span>جست‌وجو در محتوای منتشرشدهٔ LMS</span><button type="button" data-ext-action="view-resources">جست‌وجوی منابع</button></article><article><i>03</i><b>پیشرفت تحصیلی</b><span>نشان‌شده‌ها و منابع تکمیل‌شده</span><button type="button" data-ext-action="view-progress">گزارش پیشرفت</button></article><article><i>04</i><b>پروفایل آموزشی</b><span>تنظیم پایه، رشته و مشخصات نمایشی</span><button type="button" data-ext-action="view-profile">تنظیم پروفایل</button></article></div>' +
+      '<div class="atrak-ext-dashboard-foot"><span>اطلاعات محلی · ' + escapeHtml(profile.full_name || 'دانش‌آموز آزاد') + '</span><button type="button" data-ext-action="subscription">وضعیت اشتراک <b>←</b></button></div></div>';
   }
 
   function renderDashboard(view) {
@@ -411,22 +585,37 @@
     var main = document.getElementById('atrakExtMain');
     if (!main) return;
     var profile = state.profile || {};
-    var email = state.email || '';
-    var nav = Object.keys(viewLabels).map(function (key) {
+    var nav = dashboardNavKeys.map(function (key) {
       return '<button type="button" class="' + (state.currentView === key ? 'is-active' : '') + '" data-ext-view="' + key + '">' +
         '<span class="nav-glyph">' + ({overview:'⌂',courses:'▤',resources:'▧',progress:'↗',support:'?',subscription:'∞',profile:'◉'}[key]) + '</span><span>' + viewLabels[key] + '</span></button>';
     }).join('');
     main.innerHTML =
       '<div class="atrak-ext-dashboard" dir="rtl">' +
         '<aside class="atrak-ext-sidebar" dir="ltr"><div class="atrak-ext-side-brand"><span class="atrak-ext-brand-mark">A</span><span><b>ATRAK</b><small>STUDENT PORTAL</small></span></div>' +
-          '<div class="atrak-ext-side-profile" dir="rtl"><span class="atrak-ext-avatar">' + escapeHtml((profile.full_name || 'د').slice(0,1)) + '</span><div><b>' + escapeHtml(profile.full_name || 'دانش‌آموز') + '</b><small>' + (state.accessStatus === 'preview' ? 'پیش‌نمایش موقت' : 'دانش‌آموز آزاد') + '</small></div></div>' +
+          '<div class="atrak-ext-side-profile" dir="rtl"><span class="atrak-ext-avatar">' + escapeHtml((profile.full_name || 'د').slice(0,1)) + '</span><div><b>' + escapeHtml(profile.full_name || 'دانش‌آموز آزاد') + '</b><small>پیش‌نمایش محلی</small></div></div>' +
           '<nav class="atrak-ext-side-nav" aria-label="منوی داشبورد">' + nav + '</nav>' +
-          '<div class="atrak-ext-side-bottom"><span class="atrak-ext-sidebar-status"><i></i>' + (state.accessStatus === 'active' ? 'اشتراک فعال' : (state.accessStatus === 'preview' ? 'پیش‌نمایش موقت' : 'حساب آماده‌سازی')) + '</span><button type="button" data-ext-action="logout"><span>↪</span> بازگشت به مشخصات</button></div>' +
+          '<div class="atrak-ext-side-bottom"><span class="atrak-ext-sidebar-status"><i></i>ذخیره روی همین دستگاه</span><button type="button" data-ext-action="view-profile"><span>◉</span> تنظیم پروفایل</button></div>' +
         '</aside>' +
-        '<section class="atrak-ext-dashboard-content"><header class="atrak-ext-dashboard-header"><div><span>ATRAK / ' + (viewLabels[state.currentView] || 'داشبورد') + '</span><b>' + (state.accessStatus === 'preview' ? 'پیش‌نمایش موقت · اطلاعات ذخیره نمی‌شود' : escapeHtml(email)) + '</b></div><button type="button" class="atrak-ext-icon-btn" data-ext-close aria-label="بستن داشبورد">×</button></header>' +
+        '<section class="atrak-ext-dashboard-content"><header class="atrak-ext-dashboard-header"><div><span>ATRAK / ' + (viewLabels[state.currentView] || 'داشبورد') + '</span><b>پیش‌نمایش محلی · بدون حساب آنلاین</b></div><button type="button" class="atrak-ext-icon-btn" data-ext-close aria-label="بستن داشبورد">×</button></header>' +
           '<div class="atrak-ext-view-content">' + renderView(state.currentView) + '</div>' +
         '</section>' +
       '</div>';
+    if (state.currentView === 'library') {
+      var mount = document.getElementById('atrakExtLearningMount');
+      var course = state.currentCourse;
+      if (mount && course) {
+        var api = window.AtrakSubjectLibrary;
+        if (api && typeof api.openInContainer === 'function') {
+          api.openInContainer(course.id, course.name, mount, function () { renderDashboard('courses'); }, function () {
+            var notice = 'مرکز آزمون اصلی اترک در این پیش‌نمایش مستقل اجرا نمی‌شود؛ منابع همین درس در کتابخانه قابل مشاهده‌اند.';
+            if (typeof window.showToast === 'function') window.showToast(notice);
+            else window.alert(notice);
+          }, { category: state.libraryCategory || '', questionGroup: state.libraryQuestionGroup || '' });
+        } else {
+          mount.innerHTML = '<div class="atrak-ext-empty"><b>کتابخانه بارگذاری نشد</b><p>فایل‌های کتابخانهٔ آموزشی هنوز آماده نیستند. صفحه را تازه‌سازی کن.</p></div>';
+        }
+      }
+    }
   }
 
   async function handleAuthSubmit(form) {
@@ -511,7 +700,7 @@
     var grade = Number(data.get('grade'));
     var field = String(data.get('field_of_study') || '');
     var fullName = normalizeDisplayName(data.get('full_name'));
-    var schoolName = String(data.get('school_name') || '').trim().replace(/\s+/g, ' ').slice(0, 100);
+    var schoolName = String(data.get('school_name') || (state.profile && state.profile.school_name) || '').trim().replace(/\s+/g, ' ').slice(0, 100);
 
     if (!Number.isInteger(grade) || grade < 7 || grade > 12) {
       showMessage('لطفاً پایهٔ تحصیلی را انتخاب کنید.', 'error');
@@ -524,13 +713,17 @@
     }
 
     state.profile = {
-      full_name: fullName || 'دانش‌آموز',
+      full_name: fullName || (state.profile && state.profile.full_name) || '',
       grade: grade,
       field_of_study: field,
       school_name: schoolName || null
     };
     state.membership = null;
     state.accessStatus = 'preview';
+    if (!savePreviewProfile()) {
+      showMessage('ذخیره‌سازی محلی ممکن نشد؛ فضای ذخیره‌سازی مرورگر را بررسی کن.', 'error');
+      return;
+    }
     renderDashboard('overview');
   }
 
@@ -546,12 +739,27 @@
         if (typeof window.promptStudentLogin === 'function') window.promptStudentLogin();
         return;
       }
-      if (action === 'logout') {
-        state.profile = null;
-        state.membership = null;
-        state.email = '';
-        state.accessStatus = 'preview';
-        renderOnboarding();
+      if (action === 'logout') { renderOnboarding(); return; }
+      if (action === 'reset-profile') {
+        if (window.confirm('پروفایل آزمایشی و تنظیمات ذخیره‌شده فقط از این مرورگر پاک شود؟')) {
+          try { localStorage.removeItem(PROFILE_STORAGE_KEY); } catch (error) {}
+          state.profile = null;
+          state.currentCourse = null;
+          renderOnboarding();
+        }
+        return;
+      }
+      if (action === 'back-courses') { renderDashboard('courses'); return; }
+      if (action === 'open-school-support') {
+        closePortal();
+        if (typeof window.navigateTo === 'function') window.navigateTo('support');
+        else window.location.href = '?page=support';
+        return;
+      }
+      if (action === 'open-store') {
+        closePortal();
+        if (typeof window.navigateTo === 'function') window.navigateTo('store');
+        else window.location.href = '?page=store';
         return;
       }
       if (action === 'close') {
@@ -595,6 +803,12 @@
         return;
       }
     }
+    var resourceButton = event.target.closest('[data-ext-course-open], [data-ext-resource-open]');
+    if (resourceButton) {
+      var course = getCourseById(resourceButton.getAttribute('data-ext-course-id'));
+      if (course) openCourseLibrary(course, resourceButton.getAttribute('data-ext-resource-type') || '', resourceButton.getAttribute('data-ext-question-group') || '');
+      return;
+    }
     var viewButton = event.target.closest('[data-ext-view]');
     if (viewButton) { renderDashboard(viewButton.dataset.extView); return; }
   }
@@ -616,6 +830,16 @@
     if (profileForm) {
       event.preventDefault();
       await handleProfileSave(profileForm);
+    }
+  }
+
+  function handleInput(event) {
+    if (!event.target) return;
+    if (event.target.id === 'atrakExtResourceSearch' || event.target.id === 'atrakExtResourceType') {
+      var results = document.getElementById('atrakExtResourceResults');
+      var search = document.getElementById('atrakExtResourceSearch');
+      var type = document.getElementById('atrakExtResourceType');
+      if (results) results.innerHTML = renderResourceResults(search ? search.value : '', type ? type.value : 'all');
     }
   }
 
