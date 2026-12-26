@@ -630,30 +630,32 @@
     }
   }
 
-  function installDirectPreviewEntry() {
-    var links = document.querySelector('.atrak-second-navbar-links');
-    if (!links || document.getElementById('atrakExternalStudentEntry')) return;
-    var button = document.createElement('button');
-    button.type = 'button';
-    button.id = 'atrakExternalStudentEntry';
-    button.className = 'atrak-second-nav-item atrak-ext-preview-menu-entry';
-    button.setAttribute('aria-haspopup', 'dialog');
-    button.innerHTML = 'انتخاب پایه و رشته';
-    button.addEventListener('click', function () {
-      var focusTarget = button;
-      if (window.matchMedia && window.matchMedia('(max-width: 760px)').matches) {
-        if (typeof window.closeAtrakMobileMenu === 'function') window.closeAtrakMobileMenu();
-        focusTarget = document.getElementById('atrakMobileMenuToggle') || button;
-      }
-      openPortal(focusTarget);
-    });
-    var firstNavItem = links.querySelector('.atrak-second-nav-item');
-    if (firstNavItem && firstNavItem.parentNode === links) firstNavItem.insertAdjacentElement('afterend', button);
-    else links.appendChild(button);
+  function installHomePreviewEntry() {
+    var host = document.getElementById('mainAppContent');
+    if (!host) return;
+    var hero = host.querySelector('#atrakHero');
+    if (!hero || document.getElementById('atrakExternalStudentEntry')) return;
+    var section = document.createElement('section');
+    section.id = 'atrakExternalStudentEntry';
+    section.className = 'atrak-ext-home-preview';
+    section.setAttribute('dir', 'rtl');
+    section.setAttribute('aria-labelledby', 'atrakExtHomePreviewTitle');
+    section.innerHTML =
+      '<div class="atrak-ext-home-preview-copy"><span class="atrak-ext-home-preview-kicker">ATRAK · OPEN LEARNING</span>' +
+      '<h2 id="atrakExtHomePreviewTitle">دانش‌آموز آزاد هستی؟</h2>' +
+      '<p>پایه و رشتهٔ تحصیلی‌ات را انتخاب کن و پیش‌نمایش فضای آموزشی اترک را ببین.</p></div>' +
+      '<button type="button" class="atrak-ext-home-preview-button" aria-haspopup="dialog"><span>انتخاب پایه و رشته</span><b aria-hidden="true">←</b></button>';
+    var button = section.querySelector('button');
+    button.addEventListener('click', function () { openPortal(button); });
+    hero.insertAdjacentElement('afterend', section);
   }
 
   function boot() {
-    installDirectPreviewEntry();
+    installHomePreviewEntry();
+    var host = document.getElementById('mainAppContent');
+    if (!host || !window.MutationObserver) return;
+    var observer = new MutationObserver(function () { installHomePreviewEntry(); });
+    observer.observe(host, { childList: true, subtree: true });
   }
 
   window.openExternalStudentPortal = openPortal;
