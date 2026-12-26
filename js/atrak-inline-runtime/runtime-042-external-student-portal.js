@@ -735,6 +735,8 @@
     if (!main) return;
     setMobileNavOpen(false);
     var profile = state.profile || {};
+    var unreadBadge = document.querySelector('.atrak-notification-badge');
+    var unreadCount = unreadBadge && !unreadBadge.hidden ? dashboardText(unreadBadge.textContent || '', 4) : '';
     var activeNav = state.currentView === 'library' ? 'courses' : state.currentView;
     var glyphs = { overview:'⌂', courses:'▤', resources:'▧', progress:'▥', announcements:'◉', support:'☏', profile:'⚙' };
     var nav = dashboardNavKeys.map(function (key) {
@@ -758,7 +760,7 @@
         '<section class="atrak-ext-dashboard-content">' +
           '<header class="atrak-ext-dashboard-topbar" id="atrakExtThirdNavbar">' +
             '<button type="button" class="atrak-ext-topbar-account" data-ext-action="view-profile" aria-label="پروفایل دانش‌آموز"><span>' + escapeHtml((profile.full_name || 'د').slice(0,1)) + '</span></button>' +
-            '<button type="button" class="atrak-ext-topbar-notifications" data-ext-action="tool-notifications" aria-label="اعلان‌های اترک"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>' +
+            '<button type="button" class="atrak-ext-topbar-notifications" data-ext-action="tool-notifications" aria-label="اعلان‌های اترک"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>' + (unreadCount && unreadCount !== '0' ? '<b>' + escapeHtml(unreadCount) + '</b>' : '') + '</button>' +
             '<button type="button" class="atrak-ext-topbar-theme" data-ext-action="theme-toggle" aria-label="تغییر پوسته" title="تغییر پوسته"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path></svg></button>' +
             '<button type="button" class="atrak-ext-topbar-date" data-ext-action="tool-calendar"><span>' + escapeHtml(dashboardDate()) + '</span><i>▦</i></button>' +
             '<span class="atrak-ext-topbar-spacer"></span><span class="atrak-ext-topbar-current">' + escapeHtml(viewLabels[state.currentView] || 'داشبورد') + '</span>' +
@@ -796,13 +798,17 @@
           var calendar = document.getElementById('atrakCalendarLauncher'); if (calendar) calendar.click();
         } else if (feature === 'age') {
           if (window.AtrakAgeCalculator && typeof window.AtrakAgeCalculator.open === 'function') window.AtrakAgeCalculator.open();
+          else { var age = document.getElementById('atrakAgeLauncher'); if (age) age.click(); }
         } else if (feature === 'calculator') {
           if (window.AtrakMathToolbox && typeof window.AtrakMathToolbox.open === 'function') window.AtrakMathToolbox.open();
           else if (window.AtrakEngineeringCalculator && typeof window.AtrakEngineeringCalculator.open === 'function') window.AtrakEngineeringCalculator.open();
+          else { var calculator = document.getElementById('atrakEngineeringCalculatorLauncher'); if (calculator) calculator.click(); }
         } else if (feature === 'math-center') {
           if (window.AtrakMathCenter && typeof window.AtrakMathCenter.open === 'function') window.AtrakMathCenter.open();
+          else { var math = document.getElementById('atrakMathCenterLauncher'); if (math) math.click(); }
         } else if (feature === 'lab') {
           if (window.AtrakVirtualLab && typeof window.AtrakVirtualLab.open === 'function') window.AtrakVirtualLab.open();
+          else { var lab = document.getElementById('atrakVirtualLabLauncher'); if (lab) lab.click(); }
         } else if (feature === 'route') {
           if (typeof window.atrakOpenRouteFinder === 'function') window.atrakOpenRouteFinder();
           else { var route = document.getElementById('atrakRouteOpen'); if (route) route.click(); }
