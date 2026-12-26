@@ -549,8 +549,9 @@
       return;
     }
     var url = safeUrl(resource.url || '');
-    // Use the dedicated video reader page instead of the in-page preview modal.
-    if (resource.type === 'video' || resource.format === 'ویدئو' || /aparat\.com\/video\/video\/embed/i.test(url || '')) {
+    // All video sources, including plain YouTube links, use the dedicated reader page.
+    var directVideoUrl = /\.(mp4|webm|ogg|mov|m4v)(?:[?#]|$)/i.test(url || '');
+    if (resource.type === 'video' || resource.format === 'ویدئو' || /aparat\.com\/video\/video\/embed/i.test(url || '') || youtubeEmbed(url) || directVideoUrl) {
       if (url) storeStandaloneReader('video', resource, current.lessonId, current.lessonName);
       return;
     }
