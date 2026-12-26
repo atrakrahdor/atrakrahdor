@@ -1338,3 +1338,18 @@ html[data-theme="dark"] .atrak-ext-dashboard-hero{background:radial-gradient(ell
 @media(prefers-reduced-motion:reduce){
   .atrak-ext-dashboard *,.atrak-ext-dashboard *:before,.atrak-ext-dashboard *:after{transition-duration:.01ms!important;animation-duration:.01ms!important}
 }
+
+
+/* Compact Persian calendar preview in the dashboard home page. */
+.atrak-ext-mini-calendar{padding:10px 8px 8px;border:1px solid rgba(119,168,239,.16);border-radius:11px;background:rgba(8,24,52,.54)}
+.atrak-ext-mini-calendar-title{display:flex;align-items:center;justify-content:space-between;gap:7px;margin-bottom:9px}
+.atrak-ext-mini-calendar-title b{color:#edf4ff;font-size:10px}
+.atrak-ext-mini-calendar-title small{color:#f1c65b;font-size:8px}
+.atrak-ext-mini-weekdays,.atrak-ext-mini-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;text-align:center}
+.atrak-ext-mini-weekdays{margin-bottom:5px}
+.atrak-ext-mini-weekdays span{padding:3px 0;color:#7f9dc9;font-size:7px}
+.atrak-ext-mini-day{aspect-ratio:1;min-width:0;display:grid;place-items:center;border-radius:7px;color:#c7d8f1;font-size:8px}
+.atrak-ext-mini-day.is-today{background:#0870e7;color:#fff;font-weight:900;box-shadow:0 3px 9px rgba(0,93,207,.28)}
+.atrak-ext-mini-day.is-empty{visibility:hidden}
+.atrak-ext-mini-calendar-fallback{min-height:90px;padding:12px;display:grid;place-items:center;border:1px solid rgba(119,168,239,.16);border-radius:11px;color:#a8bedf;font-size:9px;line-height:1.9;text-align:center}
+@media(max-width:700px){.atrak-ext-mini-calendar{padding:9px 7px}.atrak-ext-mini-day{font-size:8px}.atrak-ext-mini-weekdays span{font-size:7px}}
