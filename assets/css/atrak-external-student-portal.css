@@ -860,3 +860,28 @@ html[data-theme="dark"] .atrak-ext-local-banner{border-color:rgba(225,144,191,.1
     animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important;
   }
 }
+
+
+/* Match the original site third navbar structure and keep its controls aligned. */
+.atrak-ext-dashboard-header>.atrak-ext-third-brand{flex-direction:row;align-items:center;gap:10px}
+.atrak-ext-dashboard-header>.atrak-ext-third-crumb{flex-direction:row;align-items:center;justify-content:flex-start;gap:10px}
+.atrak-ext-dashboard-header>.atrak-ext-third-actions{flex-direction:row;align-items:center;gap:12px}
+.atrak-ext-dashboard-header .atrak-ext-third-crumb>span{display:inline;color:#a0a9b8;font-size:9px;letter-spacing:0;direction:rtl;text-align:right}
+.atrak-ext-dashboard-header .atrak-ext-third-crumb>b{color:#4b5870;font-size:10px;font-weight:850;letter-spacing:0;direction:rtl}
+.atrak-ext-third-theme{
+  width:34px;height:34px;padding:0;display:grid;place-items:center;
+  border:1px solid #e9edf3;border-radius:10px;background:#fff;color:#7c8798;cursor:pointer;
+  transition:background .2s,border-color .2s,color .2s,transform .2s;
+}
+.atrak-ext-third-theme svg{width:17px;height:17px}
+.atrak-ext-third-theme:hover{color:#a53576;background:#fff5fa;border-color:#e9c8da;transform:rotate(12deg)}
+html[data-theme="dark"] .atrak-ext-third-theme{background:#292e45;border-color:rgba(255,255,255,.1);color:#e5c4d7}
+@media(max-width:700px){
+  .atrak-ext-third-navbar{grid-template-columns:40px minmax(0,1fr) 77px}
+  .atrak-ext-dashboard-header>.atrak-ext-third-brand{flex-direction:row;align-items:center}
+  .atrak-ext-dashboard-header>.atrak-ext-third-crumb{flex-direction:row;align-items:center}
+  .atrak-ext-dashboard-header>.atrak-ext-third-actions{flex-direction:row;align-items:center;justify-content:flex-end;gap:6px}
+  .atrak-ext-third-theme{width:33px;height:33px}
+  .atrak-ext-third-navbar .atrak-ext-icon-btn{width:33px;height:33px}
+  .atrak-ext-third-crumb{margin-right:47px}
+}
