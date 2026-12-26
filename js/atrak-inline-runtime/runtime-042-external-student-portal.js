@@ -714,10 +714,10 @@
     document.body.classList.toggle('atrak-ext-mobile-nav-open', !!open);
   }
 
-  function loadDashboardNews() {
+  function loadDashboardNews(force) {
     if (state.newsFetchAttempted) return;
     state.newsFetchAttempted = true;
-    if (Array.isArray(window.__atrakNewsCloudItems) && window.__atrakNewsCloudItems.length) return;
+    if (!force && Array.isArray(window.__atrakNewsCloudItems) && window.__atrakNewsCloudItems.length) return;
     if (typeof window.loadAtrakNewsFromCloud !== 'function') return;
     Promise.resolve(window.loadAtrakNewsFromCloud({ migrateLegacy: false })).then(function () {
       var root = document.getElementById(ROOT_ID);
@@ -956,7 +956,7 @@
       }
       if (action === 'back-courses') { renderDashboard(state.libraryReturnView || 'courses'); return; }
       if (action === 'theme-toggle') { if (typeof window.toggleTheme === 'function') window.toggleTheme(event); return; }
-      if (action === 'refresh-news') { state.newsFetchAttempted = false; loadDashboardNews(); return; }
+      if (action === 'refresh-news') { state.newsFetchAttempted = false; loadDashboardNews(true); return; }
       var featureActions = {
         'tool-ai':'ai','tool-calendar':'calendar','tool-age':'age','tool-calculator':'calculator',
         'tool-math-center':'math-center','tool-lab':'lab','tool-route':'route','tool-honors':'honors',
