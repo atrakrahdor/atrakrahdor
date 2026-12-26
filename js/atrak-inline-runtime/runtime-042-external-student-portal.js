@@ -1288,7 +1288,7 @@
         return;
       }
       if (action === 'close-nav') { setMobileNavOpen(false); return; }
-      if (action === 'open-school-support') { openSitePage('support'); return; }
+      if (action === 'open-school-support') { openSitePage('support-center'); return; }
       if (action === 'open-store') { openSitePage('store'); return; }
       if (action === 'open-support') { openSitePage('support-center'); return; }
       if (action === 'close') {
@@ -1313,12 +1313,6 @@
         return;
       }
       if (action === 'subscription') { renderDashboard('subscription'); return; }
-      if (action === 'open-support') {
-        closePortal();
-        if (typeof window.navigateTo === 'function') window.navigateTo('support-center');
-        else window.location.href = '?page=support-center';
-        return;
-      }
       if (action.indexOf('view-') === 0) { setMobileNavOpen(false); renderDashboard(action.slice(5)); return; }
       if (action === 'copy-discount') {
         var code = 'atrak.lms.schol.31173159';
