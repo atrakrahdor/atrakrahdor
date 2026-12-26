@@ -676,3 +676,23 @@ html.dark-mode .atrak-responsive-announcement-footer { border-top-color: rgba(23
   }
 }
 
+
+
+/* Desktop announcement width nudge only — preserve exact height. */
+@media (min-width:761px) {
+  html body main#mainAppContent #announcementsCarousel#announcementsCarousel#announcementsCarousel#announcementsCarousel
+  > #carouselTrack#carouselTrack#carouselTrack#carouselTrack > .carousel-slide,
+  html body main#mainAppContent #announcementsCarousel#announcementsCarousel#announcementsCarousel#announcementsCarousel
+  > #carouselTrack#carouselTrack#carouselTrack#carouselTrack > .carousel-slide.is-active {
+    left:-1.5%!important;
+    right:auto!important;
+    width:103%!important;
+    min-width:103%!important;
+    max-width:103%!important;
+    height:100%!important;
+    min-height:100%!important;
+    max-height:100%!important;
+    aspect-ratio:auto!important;
+  }
+}
+
