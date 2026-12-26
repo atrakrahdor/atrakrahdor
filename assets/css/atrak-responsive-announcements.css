@@ -447,19 +447,83 @@ html.dark-mode .atrak-responsive-announcement-footer { border-top-color: rgba(23
 }
 
 
-/* Hide only the upper protruding strips of the rear announcement slides.
-   The active card and its original 3D styling are not modified. */
+
+/* Desktop full-bleed poster: the artwork fills the entire face while the
+   physical card, stack, shadow, side edges and 3D transitions remain intact. */
 @media (min-width:761px) {
-  html body main#mainAppContent #announcementsCarousel > #carouselTrack
-  > .carousel-slide.paper-depth-1:not(.paper-leaving-next):not(.paper-leaving-prev):not(.paper-coming-next):not(.paper-coming-prev),
-  html body main#mainAppContent #announcementsCarousel > #carouselTrack
-  > .carousel-slide.paper-depth-2:not(.paper-leaving-next):not(.paper-leaving-prev):not(.paper-coming-next):not(.paper-coming-prev),
-  html body main#mainAppContent #announcementsCarousel > #carouselTrack
-  > .carousel-slide.paper-depth-3:not(.paper-leaving-next):not(.paper-leaving-prev):not(.paper-coming-next):not(.paper-coming-prev),
-  html body main#mainAppContent #announcementsCarousel > #carouselTrack
-  > .carousel-slide.paper-depth-4:not(.paper-leaving-next):not(.paper-leaving-prev):not(.paper-coming-next):not(.paper-coming-prev) {
-    clip-path:inset(32px 0 0 0)!important;
-    -webkit-clip-path:inset(32px 0 0 0)!important;
+  html body main#mainAppContent #announcementsCarousel .deck-card-face--front {
+    background:transparent!important;
+    overflow:hidden!important;
+  }
+
+  /* Remove the decorative top title and short accent line so they do not
+     reserve any visible area above the uploaded poster. */
+  html body main#mainAppContent #announcementsCarousel .deck-card-face--front::before,
+  html body main#mainAppContent #announcementsCarousel .deck-card-face--front::after {
+    content:none!important;
+    display:none!important;
+    visibility:hidden!important;
+  }
+
+  /* The <picture> itself occupies the entire front face. */
+  html body main#mainAppContent #announcementsCarousel .deck-card-face--front picture.atrak-announcement-picture {
+    position:absolute!important;
+    inset:0!important;
+    display:block!important;
+    width:100%!important;
+    min-width:100%!important;
+    max-width:100%!important;
+    height:100%!important;
+    min-height:100%!important;
+    max-height:100%!important;
+    margin:0!important;
+    padding:0!important;
+    border:0!important;
+    border-radius:inherit!important;
+    overflow:hidden!important;
+    background:transparent!important;
+    z-index:1!important;
+  }
+
+  /* Full-bleed poster image: no reserved header strip or inset margins. */
+  html body main#mainAppContent #announcementsCarousel .deck-card-face--front picture.atrak-announcement-picture > img,
+  html body main#mainAppContent #announcementsCarousel .deck-card-face--front picture.atrak-announcement-picture > video {
+    position:absolute!important;
+    inset:0!important;
+    display:block!important;
+    width:100%!important;
+    min-width:100%!important;
+    max-width:100%!important;
+    height:100%!important;
+    min-height:100%!important;
+    max-height:100%!important;
+    margin:0!important;
+    padding:0!important;
+    border:0!important;
+    border-radius:inherit!important;
+    clip-path:none!important;
+    -webkit-clip-path:none!important;
+    object-fit:cover!important;
+    object-position:center center!important;
+    background:transparent!important;
+    box-shadow:none!important;
+    z-index:1!important;
+  }
+
+  /* Keep the upload hit-area aligned with the full poster for admins. */
+  html body main#mainAppContent #announcementsCarousel .deck-card-face--front .img-upload-overlay {
+    position:absolute!important;
+    inset:0!important;
+    width:100%!important;
+    height:100%!important;
+    margin:0!important;
+    padding:0!important;
+    border:0!important;
+    border-radius:inherit!important;
+    clip-path:none!important;
+    -webkit-clip-path:none!important;
+    background:transparent!important;
+    z-index:8!important;
   }
 }
 
